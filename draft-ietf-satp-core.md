@@ -333,8 +333,6 @@ SATP recognizes the following cryptographic keys which are intended for distinct
 
 - Gateway signature public key-pair: This is the key-pair utilized by a gateway to digitally sign assertions and receipts.
 
-- Gateway secure channel establishment public key-pair: See {{<transport-secure-channel}}.
-
 - Gateway identity public key pair: This is the key-pair that uniquely identifies a gateway.
 
 - Gateway-owner identity public key pair: This is the key-pair that identifies the owner (e.g. legal entity) who is the legal owner of a gateway.
@@ -342,6 +340,8 @@ SATP recognizes the following cryptographic keys which are intended for distinct
 When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK) format [RFC7517].
 
 This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanisms to obtain X.509 certificates is outside the scope of this specification.
+
+The gateway secure channel establishment also uses a public key-pair, but this is not on the SATP protocol level. See {{<transport-secure-channel}}.
 
 # SATP Message Format, identifiers and Descriptors
 
@@ -480,27 +480,6 @@ SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth2.0 [RFC674
 A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g. config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
 
 
-### Gateway Supported TLS Schemes
-
-TODO [#79](https://github.com/ietf-satp/draft-ietf-satp-core/issues/79): Move? Why negotiate this at L7?
-
-Gateways MUST support TLS1.3 [RFC9846].
-
-The TLS scheme is used by peer gateways to establish the TLS session prior to the commencement of an asset transfer. Gateways MUST support cryptographic schemes at least as secure AES-128 in GCM mode with SHA-256 (TLS_AES_128_GCM_SHA256).
-
-If the sender gateway transmits a list of supported credential schemes, the recipient gateway selects one acceptable credential scheme from the offered schemes.
-
-If no acceptable credential scheme was offered, a "unsupported
-gatewayTlsScheme" (err_1.1.34) reject error message is returned by the recipient gateway
-(see section {{<satp-stage1-init-reject}}).
-
-### Client Offers Other Supported TLS Schemes
-
-{: #satp-client-offers-sec}
-
-If a sender gateway wishes to use TLS schemes other than the basic scheme (AES-128 in GCM mode with SHA-256), then the sender gateway may may choose to send a JSON object listing the sender gateway's supported TLS schemes.
-
-These must be selected from those defined in TLS1.3 [RFC9846].
 
 ### Gateway Identifier
 
@@ -830,8 +809,6 @@ The gateway capabilities list is as follows:
 
 - networkLockExpirationTime REQUIRED: The duration of time (in integer seconds) for a lock to expire in the network.
 
-- gatewayTlsScheme REQUIRED: Specify the TLS1.3 scheme.
-
 Here is an example representation in JSON format:
 
 ```
@@ -839,8 +816,7 @@ Here is an example representation in JSON format:
   "gatewayDefaultSignatureAlgorithm": "ES256",
   "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
   "networkLockType": "HASH_TIME_LOCK",
-  "networkLockExpirationTime": 120,
-  "gatewayTlsScheme": "TLS_AES_128_GCM_SHA256"
+  "networkLockExpirationTime": 120
 }
 ```
 
@@ -904,8 +880,7 @@ Here is an example of the message request body (with the public keys in JWK bein
       "gatewayDefaultSignatureAlgorithm": "ES256",
       "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
       "networkLockType": "HASH_TIME_LOCK",
-      "networkLockExpirationTime": 120,
-      "gatewayTlsScheme": "TLS_AES_128_GCM_SHA256"
+      "networkLockExpirationTime": 120
   }
 }
 ```
@@ -986,7 +961,7 @@ The parameters of this message consist of the following:
 - hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
   Transfer Proposal Receipt message. The default hash algorithm is SHA256.
 
-For example, the sender gateway makes the following HTTP request using TLS: # TODO
+For example, the sender gateway sends the following request:
 
 {
     "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
@@ -1037,10 +1012,8 @@ The messages in this stage pertain to the sender gateway providing
 the recipient gateway with a signed assertion that the asset in the origin network
 has been locked or disabled and under the control of the sender gateway.
 
-# TODO
-
 The flow follows a request-response model.
-The sender gateway makes a request (POST) to the Lock-Assertion Endpoint at the recipient gateway.
+The sender gateway sends a request to the Lock-Assertion Endpoint at the recipient gateway.
 
 
 
@@ -1390,9 +1363,9 @@ Any data received after the session termination message MUST be ignored.
 
 {: #satp-errors-connection-section}
 
-Errors may occur at the connection layer, independent of the flows at the SATP layer and errors there.
+Errors may occur at the connection layer, independent of the flows at the SATP layer and errors there. TLS error codes should be reported-up to the gateway level.
 
-(a) connectionError: There is an error in the TLS session establishment (TLS error codes should be reported-up to the gateway level)
+(a) connectionError: There is an error in the TLS session establishment
 
 (b) badCertificate: The gateway TLS certificate was corrupt, contained signatures, that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).
 
@@ -1501,9 +1474,8 @@ In the following table, each entry consists of:
 | err_1.1.31 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayDefaultSignatureAlgorithm | 415 |
 | err_1.1.32 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockType | 415 |
 | err_1.1.33 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockExpirationTime | 415 |
-| err_1.1.34 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayTlsScheme | 415 |
-| err_1.1.35 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayLoggingProfile | 415 |
-| err_1.1.36 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayAccessControlProfile | 415 |
+| err_1.1.34 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayLoggingProfile | 415 |
+| err_1.1.35 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayAccessControlProfile | 415 |
 | err_1.2.1 | Transfer Proposal/Receipt errors | badly formed message | mismatch transferContextId | 404 |
 | err_1.2.2 | Transfer Proposal/Receipt errors | badly formed message | mismatch sessionId | 404 |
 | err_1.2.3 | Transfer Proposal/Receipt errors | badly formed message | mismatch hashTransferInitClaim | 404 |
@@ -1574,7 +1546,7 @@ Gateways may be of interest to attackers because they enable the transferal of d
 
 - Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway-operators may take-on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned) the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times-out, then G2 may suffer financial loss due to roll-back costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time-out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utlize relevant tools to detect possible dishonest behavior of certain gateways, and select to have their gateways peer with other reliable gateways.
 
-- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment (TLS1.3) and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway-operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
+- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway-operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
 
 - Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such a X509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
 

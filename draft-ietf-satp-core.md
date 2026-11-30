@@ -155,6 +155,7 @@ normative:
   RFC5280: RFC5280
   RFC9457: RFC9457
   RFC6838: RFC6838
+  RFC9266: RFC9266
 
 --- abstract
 
@@ -554,9 +555,9 @@ The following properties are required from the transport that carries SATP messa
 
 - SATP messages between peer gateways are assumed to run over a secure transport which provides gateway mutual authentication and confidentiality.
 - For each SATP session, the secure transport is assumed to have cryptographic binding to the SATP messages within that session.
-- The secure transport is assumed to provide message sequencing, message  retransmissions, and replay attack detection.
+- The secure transport is assumed to provide message sequencing, message retransmissions, and replay attack detection.
 
-In this specification, HTTP on top of TLS provide the secure transport. SATP messages are exchanged as HTTP requests
+In this specification, HTTP on top of TLS provides the secure transport. SATP messages are exchanged as HTTP requests
 between peer gateways, using https as the URI scheme.
 
 ## Requests
@@ -567,11 +568,10 @@ Gateways MUST support the use of the https POST method to receive messages. It i
 of the https GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
 
 All successful POST requests return an empty response with HTTP status code 204. Note that the replies from the gateway
-receiving the request is always a separate request to the original sender gateway, rather than a response to the original
+receiving the request are always a separate request to the original sender gateway, rather than a response to the original
 requests. This prevents problems with timeouts on requests that take long to process.
 
 If there is an error, an error status code and message are returned as the response (see {{<satp-error-messages}}).
-
 
 
 
@@ -600,20 +600,38 @@ Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP se
 
 ## Channel binding
 
-TODO [#74]: Discussion of Channel Binding (Specify Channel Binding as RECOMMENDED option (SECDIR review)
+TODO [#74](https://github.com/ietf-satp/draft-ietf-satp-core/issues/74) _This section is still a draft_
+
+TLS Channel Binding [RFC9266] links the lower-layer secure transport channel (TLS) with a higher-layer authentication protocol.
+It proves to the higher-layer protocol that the parties authenticating at the application layer are the same endpoints
+terminating the lower-layer secure channel.
+It stops attackers from intercepting a lower-layer tunnel (Man-in-the-Middle) and relaying or tunneling authentication
+credentials to a different session.
+
+Gateways SHOULD implement TLS Channel Binding.
+
+
+If a gateway implements TLS Channel Binding:
+
+- the gateway must use the tls-exporter with Channel-binding type 'unique' to obtain the Exported Keying Material (EKM).
+- for each request being sent, it must include the EKM as the 'tls_exporter' field in the JSON payload
+- for each received request, it must obtain the EKM itself and compare the value to the field received in the request.
+- if there is no match, the receiving gateway must raise an err_0.1.4 error ({{<error-code-table}}) and terminate the connection.
+- if the received request does not contain the field, the receiving gateway may raise an err_0.1.5 error ({{<error-code-table}}) and terminate the connection.
+
+If the receiving gateway implements TLS Channel Binding but the sending gateway does not, the receiving gateway may still choose to accept
+the request, bypassing TLS Channel Binding.
+
 
 ## Reliability considerations
 
-While HTTP ensures that requests arrive in sequence, a connection may drop or a component may stop working while a request is being transmitted or processed.
+While HTTP ensures that requests arrive in sequence, a connection may drop, or a component may stop working while a request is being transmitted or processed.
 Gateways should use long timeouts of at least 60 seconds to detect such failures. In case of a timeout or a failure, gateways should terminate the session and not retransmit the request.
 
-If a duplicate or out of sequence request is detected by the gateway, the SATP protocol will terminate the session.
+If a duplicate or out-of-sequence request is detected by the gateway, the SATP protocol will terminate the session.
 
 If a session terminates or a gateway crashes, the assets on a network may be left in an inconsistent state, requiring crash recovery.
 Crash recovery is described in [BELC], but is outside the scope of this specification.
-
-
-
 
 # Overview of Message Flows
 
@@ -1458,6 +1476,8 @@ In the following table, each entry consists of:
 | err_0.1.1 | General errors | badly formed message | invalid message type | 400 |
 | err_0.1.2 | General errors | authorization error | insufficient permissions | 403 |
 | err_0.1.3 | General errors | badly formed message | bad signature | 422 |
+| err_0.1.4 | General errors | badly formed message | mismatched channel binding | 422 |
+| err_0.1.5 | General errors | badly formed message | channel binding required | 403 |
 | err_1.1.1 | Transfer Proposal/Receipt errors | badly formed message | invalid transferContextId | 422 |
 | err_1.1.2 | Transfer Proposal/Receipt errors | badly formed message | invalid sessionId | 422 |
 | err_1.1.3 | Transfer Proposal/Receipt errors | badly formed message | incorrect transferInitClaimFormat | 422 |

@@ -119,7 +119,7 @@ informative:
     - ins: T. Hardjono
     date: April 2024
     target: https://doi.org/10.1016/j.future.2021.11.004
-    title: Hermes: A Fault-tolerant Middleware for Blockchain Interoperability
+    title: Hermes - A Fault-tolerant Middleware for Blockchain Interoperability
 
   W3CVC:
     author:

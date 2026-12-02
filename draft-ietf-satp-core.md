@@ -64,6 +64,12 @@ author:
     organization: Quant Network
     email: alexandru.chiriac@quant.network
 
+  -
+    ins: M. Gfeller
+    name: Martin Gfeller
+    organization: Swisscom
+    email: mgf@acm.org
+
 informative:
   NIST:
     author:
@@ -1631,15 +1637,19 @@ Denis Avrilionis,
 Rafael Belchior,
 Alexandru Chiriac,
 Anthony Culligan,
+David Dong,
 Claire Facer,
 Martin Gfeller,
+Joel Halpern,
 Wes Hardaker,
+Ionuț Mihalcea,
 David Millman,
 Krishnasuri Narayanam,
 Andy Newton,
 Anais Ofranc,
 Luke Riley,
 John Robotham,
+Kyle Rose,
 Orie Steele,
 Yaron Scheffer,
 Peter Somogyvari,

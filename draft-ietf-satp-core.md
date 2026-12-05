@@ -348,7 +348,7 @@ When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK
 
 This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanisms to obtain X.509 certificates is outside the scope of this specification.
 
-The gateway secure channel establishment also uses a public key-pair, but this is not on the SATP protocol level. See {{<transport-secure-channel}}.
+The gateway secure channel establishment also uses a public key-pair, but this is not on the SATP protocol level. See section {{<transport-secure-channel}}.
 
 # SATP Message Format, Identifiers, and Descriptors
 
@@ -509,7 +509,7 @@ For example, the hash of the Transfer Proposal message from the sender gateway i
 
 {: #satp-hash-algo-supported}
 
-All cryptographic hash operations in the current specification follow that used for JSON structures, which includes the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
+All cryptographic hash operations in the current specification follow those used for JSON structures, which includes the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
 
 The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
 
@@ -559,7 +559,7 @@ format as specified by the corresponding Lock Assertion Claim Format value.
 
 The following properties are required from the transport that carries SATP messages between gateways:
 
-- SATP messages between peer gateways are assumed to run over a secure transport which provides gateway mutual authentication and confidentiality.
+- SATP messages between peer gateways are assumed to run over a secure transport, which provides gateway mutual authentication and confidentiality.
 - For each SATP session, the secure transport is assumed to have cryptographic binding to the SATP messages within that session.
 - The secure transport is assumed to provide message sequencing, message retransmissions, and replay attack detection.
 
@@ -573,11 +573,11 @@ A gateway MUST use the https POST method to send messages to another gateway.
 Gateways MUST support the use of the https POST method to receive messages. It is NOT RECOMMENDED to support the use
 of the https GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
 
-All successful POST requests return an empty response with HTTP status code 204. Note that the replies from the gateway
-receiving the request are always a separate request to the original sender gateway, rather than a response to the original
-requests. This prevents problems with timeouts on requests that take long to process.
+All successful POST requests return an empty response with HTTP status code 204. Note that the reply from the gateway
+receiving the request is always a separate request to the original sender gateway, rather than a response to the original
+request. This prevents problems with timeouts on requests that take long to process.
 
-If there is an error, an error status code and message are returned as the response (see {{<satp-error-messages}}).
+If there is an error, an error status code and message are returned as the response (see section {{<satp-error-messages}}).
 
 
 
@@ -622,10 +622,10 @@ If a gateway implements TLS Channel Binding:
 - the gateway must use the tls-exporter with Channel-binding type 'unique' to obtain the Exported Keying Material (EKM).
 - for each request being sent, it must include the EKM as the 'tls_exporter' field in the JSON payload
 - for each received request, it must obtain the EKM itself and compare the value to the field received in the request.
-- if there is no match, the receiving gateway must raise an err_0.1.4 error ({{<error-code-table}}) and terminate the connection.
-- if the received request does not contain the field, the receiving gateway may raise an err_0.1.5 error ({{<error-code-table}}) and terminate the connection.
+- if there is no match, the receiving gateway must raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
+- if the received request does not contain the field, the receiving gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
 
-If the receiving gateway implements TLS Channel Binding but the sending gateway does not, the receiving gateway may still choose to accept
+If the receiving gateway implements TLS Channel Binding but the sending gateway does not, the receiving gateway MAY still choose to accept
 the request, bypassing TLS Channel Binding.
 
 
@@ -643,7 +643,7 @@ Crash recovery is described in [BELC], but is outside the scope of this specific
 
 {: #satp-flows-overview-section}
 
-The SATP message flows are logically divided into three (3) stages {{ARCH}}, with the preparatory stage denoted as Stage-0. How the tasks are achieved in Stage-0 is out of the scope of this specification.
+The SATP message flows are logically divided into three stages {{ARCH}}, with the preparatory stage denoted as Stage-0. How the tasks are achieved in Stage-0 is out of the scope of this specification.
 
 The Stage-1 flows pertains to the initialization of the transfer between the two gateways.
 
@@ -786,7 +786,7 @@ The Transfer Initialization Claim consists of the following:
 
 - senderGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the sender gateway.
 
-- recipientGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the recipient gateway
+- recipientGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the recipient gateway.
 
 - senderGatewayOwnerId OPTIONAL: This is the identity information of the owner or operator of the sender gateway.
 
@@ -827,7 +827,7 @@ The gateway capabilities list is as follows:
 - gatewayDefaultSignatureAlgorithm REQUIRED: The default digital signature algorithm (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry used by a gateway to sign claims.
 
 
-- gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry supported by a gateway to sign claims
+- gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry supported by a gateway to sign claims.
 
 - networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
 
@@ -1036,10 +1036,6 @@ The messages in this stage pertain to the sender gateway providing
 the recipient gateway with a signed assertion that the asset in the origin network
 has been locked or disabled and under the control of the sender gateway.
 
-The flow follows a request-response model.
-The sender gateway sends a request to the Lock-Assertion Endpoint at the recipient gateway.
-
-
 
 ## Lock Assertion Message
 
@@ -1174,7 +1170,7 @@ Example:
 ## Commit Ready Message (Commit-Ready)
 
 {: #satp-commit-ready-section}
-The purpose The purpose of this message is for the recipient gateway to indicate to the sender gateway that:
+The purpose of this message is for the recipient gateway to indicate to the sender gateway that:
 (i) the recipient gateway has created (minted) an equivalent asset in the destination
 network;
 (ii) that the newly minted asset has been self-assigned to the recipient gateway;
@@ -1361,11 +1357,11 @@ The reader interested in this topic is directed to [BELC] for further discussion
 
 {: #satp-error-messages}
 
-SATP distinguishes between session termination initiated by the user at the application layer from session termination cased by errors at the SATP protocol layer.
+SATP distinguishes between session termination initiated by the user at the application layer from session termination caused by errors at the SATP protocol layer.
 
 A gateway can transmit an error message at any point in the SATP protocol flow to its peer gateway.
 
-The default action to be taken by the transitting gateway is to terminate the session immediately.
+The default action to be taken by the transmitting gateway is to terminate the session immediately.
 
 Error messages at the SATP protocol layer is distinct from time-outs due to gateway crashes.
 
@@ -1570,9 +1566,12 @@ Gateways may be of interest to attackers because they enable the transferal of d
 
 - Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by network). Denial-of-service attacks by third parties to a run of the protocol may result in the termination of the current run (e.g., time-outs at the SATP layer), and for new attempts to be conducted.
 
-- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway-operators may take-on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned) the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times-out, then G2 may suffer financial loss due to roll-back costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time-out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utlize relevant tools to detect possible dishonest behavior of certain gateways, and select to have their gateways peer with other reliable gateways.
+- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take-on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  
 
-- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway-operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
+  Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned)
+the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times-out, then G2 may suffer financial loss due to roll-back costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time-out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utlize relevant tools to detect possible dishonest behavior of certain gateways, and select to have their gateways peer with other reliable gateways.
+
+- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
 
 - Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such a X509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
 

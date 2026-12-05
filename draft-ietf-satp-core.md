@@ -434,7 +434,7 @@ The digital asset identifier is a value that is derived by the applications util
 
 The mechanism used to derive the digital asset identifier is outside the scope of the current document.
 
-The digital asset identifier is a JSON object, which may be encoded as a string in base64 [RFC4648].
+The digital asset identifier is a JSON object, which may be encoded as a string in base64 encoding [RFC4648].
 
 
 ### Asset Profile Identifier
@@ -443,7 +443,7 @@ This is the unique identifier of the asset schema or asset profile which defines
 
 In some cases the profile identifier may be needed by the recipient gateway at the destination network to evaluate whether the asset is permitted to enter the destination network.
 
-The default format of the asset profile identifier is JSON, with base64 encoding.
+The default format of the asset profile identifier is JSON, encoded as a string in base64 encoding [RFC4648].
 
 The formal specification of asset profiles and their identification is outside the scope of this document.
 
@@ -465,7 +465,7 @@ This is the unique immutable identifier representing the application layer conte
 
 The transfer-context may be a complex data structure that contains all information related to a SATP execution instance. Examples of information contained in a transfer-context may include identifiers of sessions, gateways, networks, or assets related to the specific SATP execution instance. The sender gateway provides this value to the recipient gateway.
 
-The default format of the transfer context identifier is JSON, with base64 encoding.
+The default format of the transfer context identifier is JSON, encoded as a string in base64 encoding [RFC4648].
 
 The Transfer Context ID (transferContextId) value is established by the sender application (possibly with the assistance of the sender gateway) in the origin network. The value is then communicated to the receiving application in the destination network prior to the commencement of the SATP protocol.  Both the sender gateway and recipient gateway must understand how to process the transferContextId value. The value is used in the Transfer Proposal Message
 (with message type satp:core:msgtype:transfer-proposal-msg) between the two gateways.
@@ -539,7 +539,7 @@ The exact definitions of these asset locking mechanisms are network-dependent an
 
 ### Lock assertion Claim Format
 This is the format of the claim regarding the state of the asset in the origin network.
-The default format is JSON, with parts being base64 encoded as needed.
+The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed.
 
 If the sender gateway offers multiple choices of other formats to the recipient gateway,
 the selection must occur prior to the establishment of the session.
@@ -601,7 +601,7 @@ The TLS session continues until the transfer is completed at the end of the comm
 
 TLS 1.3 [RFC9846] or later must be used.
 
-Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server must request a certificate from the HTTP client [RFC9846, section 4.4.2].
+Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server must request a certificate from the HTTP client and validate it [RFC9846, section 4.4.2].
 
 
 ## Channel binding
@@ -636,7 +636,8 @@ Gateways should use long timeouts of at least 60 seconds to detect such failures
 
 If a duplicate or out-of-sequence request is detected by the gateway, the SATP protocol will terminate the session.
 
-If a session terminates or a gateway crashes, the assets on a network may be left in an inconsistent state, requiring crash recovery.
+If a session terminates or a gateway crashes, the assets on a network may be left in an inconsistent state,
+requiring crash recovery (see section {{<satp-abort-effectiveness-section}}).
 Crash recovery is described in [BELC], but is outside the scope of this specification.
 
 # Overview of Message Flows
@@ -865,7 +866,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- transferInitClaimFormat REQUIRED: The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
+- transferInitClaimFormat REQUIRED: The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed.
+The default format is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
 
 - transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer.
 
@@ -1064,7 +1066,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- lockAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 
@@ -1190,7 +1192,7 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- mintAssertionFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
+- mintAssertionFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
 - mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway.
 
@@ -1231,7 +1233,7 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- burnAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
+- burnAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
 
 - burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway.
 
@@ -1268,7 +1270,7 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- assignmentAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
+- assignmentAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
 
 - assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient gateway to the intended beneficiary.
 
@@ -1567,7 +1569,7 @@ Gateways may be of interest to attackers because they enable the transfer of dig
 
 - Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by the network). Denial-of-service attacks by third parties against a run of the protocol may result in the termination of the current run (e.g., time-outs at the SATP layer) and the need for new attempts to be conducted.
 
-- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  
+- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].
 
   Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned)
 the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times out, then G2 may suffer financial loss due to rollback costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utilize relevant tools to detect possible dishonest behavior of certain gateways, and choose to have their gateways peer with other reliable gateways.

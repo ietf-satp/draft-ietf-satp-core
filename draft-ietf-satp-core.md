@@ -389,7 +389,7 @@ Additional signature algorithms and keying parameters may be negotiated by peer 
 
 This refers to SATP protocol Version, encoded as "major.minor" (separated by a period symbol).
 
-The current version is "1.0" defined in this specification. Implementations not understanding a future option value should return an appropriate error response and cease the negotiation.
+The current version is "1.0" defined in this specification. Implementations not understanding a future option value should raise an err_1.1.4 error (section {{<error-code-table}})  and cease the negotiation.
 
 ### Message Type
 
@@ -1483,6 +1483,7 @@ In the following table, each entry consists of:
 | err_1.1.1 | Transfer Proposal/Receipt errors | badly formed message | invalid transferContextId | 422 |
 | err_1.1.2 | Transfer Proposal/Receipt errors | badly formed message | invalid sessionId | 422 |
 | err_1.1.3 | Transfer Proposal/Receipt errors | badly formed message | incorrect transferInitClaimFormat | 422 |
+| err_1.1.4 | Transfer Proposal/Receipt errors | badly formed message | incompatible protocol version | 426 |
 | err_1.1.11 | Transfer Proposal/Receipt errors | badly formed claim | invalid digitalAssetId | 422 |
 | err_1.1.12 | Transfer Proposal/Receipt errors | badly formed claim | invalid assetProfileId | 422 |
 | err_1.1.13 | Transfer Proposal/Receipt errors | badly formed claim | invalid verifiedOriginatorEntityId | 422 |

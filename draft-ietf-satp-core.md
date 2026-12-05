@@ -79,21 +79,21 @@ informative:
     - ins: K. Scarfone
     date: October 2018
     target: https://doi.org/10.6028/NIST.IR.8202
-    title: NIST Blockchain Technology Overview (NISTR-8202)
+    title: NIST Blockchain Technology Overview (NISTIR-8202)
 
   ETH:
     author:
     - ins: V. Buterin
     date: 2018
     target: https://ethereum.org
-    title: Ethereum A next-generation smart contract and decentralized application platform
+    title: Ethereum - A next-generation smart contract and decentralized application platform
 
   BTC:
     author:
     - ins: S. Nakamoto
     date: 2008
     target: https://bitcoin.org/bitcoin.pdf
-    title: Bitcoin A Peer-to-Peer Electronic Cash System
+    title: Bitcoin - A Peer-to-Peer Electronic Cash System
 
   XRP:
     author:
@@ -165,7 +165,7 @@ normative:
 
 --- abstract
 
-This memo describes the Secure Asset Transfer Protocol (SATP) for digital assets. SATP is a protocol operating between two gateways that conducts the transfer of a digital asset from one gateway to another, each representing their corresponding digital asset networks. The protocol establishes a secure channel between the endpoints and implements a 2-phase commit (2PC) to ensure the properties of transfer atomicity, consistency, isolation, and durability.
+This memo describes the Secure Asset Transfer Protocol (SATP) for digital assets. SATP is a protocol that operates between two gateways and transfers a digital asset from one gateway to another, each representing its corresponding digital asset network. The protocol establishes a secure channel between the endpoints and implements a 2-phase commit (2PC) to ensure the properties of transfer atomicity, consistency, isolation, and durability.
 
 --- middle
 
@@ -190,7 +190,7 @@ handling the unidirectional transfer at the respective networks.
 A gateway is assumed to be trusted to perform the tasks involved in the asset transfer.
 
 The overall aim of the protocol is to ensure that the state of assets
-in the origin and destination networks remain consistent,
+in the origin and destination networks remains consistent,
 and that asset movements into (out of) networks via gateways can be accounted for.
 
 There are several desirable technical properties of the protocol.
@@ -213,13 +213,13 @@ no other state changes can occur to the asset.
 
 The property of durability means that once
 the transfer has been committed by both gateways,
-that this commitment must hold regardless of subsequent
+this commitment must hold regardless of subsequent
 unavailability (e.g., crash) of the gateways implementing the SATP protocol.
 
 
 The endpoints at the respective gateways should provide access to credentials
 (or other identification mechanisms) to prove the legal owner (or operator) of the gateway.
-An example of credentials include X509 certificates.
+An example of credentials includes X.509 certificates.
 
 
 
@@ -239,7 +239,7 @@ interpreted as carrying significance described in RFC 2119.
 
 {: #terminology-doc}
 
-The following are some terminology used in the current document, some borrowed from {{NIST}}:
+The following is some terminology used in the current document, some borrowed from {{NIST}}:
 
 - Digital asset: digital representation of a value or of a right that is able to be
   transferred and stored electronically using distributed ledger technology or similar technology {{MICA}}.
@@ -265,7 +265,7 @@ The following are some terminology used in the current document, some borrowed f
   condition of resources (e.g., assets, public keys, etc.)
   accessible to that gateway (e.g., within its asset network or system).
 
-In the remainder of this document, for brevity of description the term “asset network” will often be shorted to "network".
+In the remainder of this document, for brevity of description, the term “asset network” will often be shortened to "network".
 
 # The Secure Asset Transfer Protocol
 
@@ -306,9 +306,9 @@ The current document pertains to the interaction between gateways through API2 {
 {: #the-satp-model}
 
 The model for SATP is shown in Figure 1 {{ARCH}}.
-The Client (application) interacts with its local gateway (G1) over an interface (API1) in order to provide instructions to the gateway with regards to actions to assets and related resources located in the local system or network (NW1).
+The Client (application) interacts with its local gateway (G1) over an interface (API1) in order to provide instructions to the gateway with regard to actions on assets and related resources located in the local system or network (NW1).
 
-Gateways interact with each other over a gateway interface (API2). A given gateway may be required to access resources that are not located in network NW1 or network NW2. Access to these types of resources are performed over an off-network interface (API3).
+Gateways interact with each other over a gateway interface (API2). A given gateway may be required to access resources that are not located in network NW1 or network NW2. Access to these types of resources is performed over an off-network interface (API3).
 
 ## Required Gateway Operations on Asset Networks
 
@@ -322,7 +322,7 @@ See section {{<lock-mechanism}} for the locking mechanism.
 
 The SATP protocol defines three (3) stages for a unidirectional asset transfer:
 
-- Transfer Initiation stage (Stage-1): These flows deal with commencing a transfer from one gateway to another. In this stage the sender gateway delivers a proposal containing the parameters agreed upon in Stage-0.
+- Transfer Initiation stage (Stage-1): These flows deal with commencing a transfer from one gateway to another. In this stage, the sender gateway delivers a proposal containing the parameters agreed upon in Stage-0.
 
 - Lock-Assertion stage (Stage-2):
   These flows deal with the conveyance of signed assertions from the sender gateway to the recipient gateway regarding the locked status of an asset at the origin network.
@@ -330,7 +330,7 @@ The SATP protocol defines three (3) stages for a unidirectional asset transfer:
 - Commitment Preparation and Finalization stage (Stage-3):
   These flows deal with the asset transfer and commitment establishment between two gateways.
 
-In order to clarify discussion, the interactions between the peer gateways prior to the transfer initiation stage is referred to as the setup stage (Stage-0), which is outside the scope of the current specification.
+To clarify the discussion, the interactions between the peer gateways before the transfer initiation stage are referred to as the setup stage (Stage-0), which is outside the scope of the current specification.
 
 The Stage-1, Stage-2, and Stage-3 flows will be discussed below.
 
@@ -338,7 +338,7 @@ The Stage-1, Stage-2, and Stage-3 flows will be discussed below.
 
 SATP recognizes the following cryptographic keys which are intended for distinct purposes within the different stages of the protocol.
 
-- Gateway signature public key-pair: This is the key-pair utilized by a gateway to digitally sign assertions and receipts.
+- Gateway signature public key-pair: This is the key-pair utilized by a gateway to sign assertions and receipts digitally.
 
 - Gateway identity public key pair: This is the key-pair that uniquely identifies a gateway.
 
@@ -346,9 +346,9 @@ SATP recognizes the following cryptographic keys which are intended for distinct
 
 When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK) format [RFC7517].
 
-This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanisms to obtain X.509 certificates is outside the scope of this specification.
+This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanism to obtain X.509 certificates is outside the scope of this specification.
 
-The gateway secure channel establishment also uses a public key-pair, but this is not on the SATP protocol level. See section {{<transport-secure-channel}}.
+The gateway secure channel establishment also uses a public key-pair, but this is not at the SATP protocol level. See section {{<transport-secure-channel}}.
 
 # SATP Message Format, Identifiers, and Descriptors
 
@@ -372,9 +372,9 @@ All SATP messages exchanged between gateways MUST be signed [ECDSA], using the J
 Signature algorithms used by gateways for SATP messages SHOULD be selected from those defined in
 the JSON Web Algorithms (JWA) specification [RFC7518], with key types defined in JSON Web Key (JWK) specification [RFC7517].
 
-The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session. The agreed values are then included within the Transfer Initialization Claim body in Transfer Proposal Message.
+The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session. The agreed values are then included within the Transfer Initialization Claim body in the Transfer Proposal Message.
 
-All SATP implementations MUST implement at minimal the ECDSA signature algorithm with the P-256 curve and the SHA-256 hash function.
+All SATP implementations MUST implement at a minimum the ECDSA signature algorithm with the P-256 curve and the SHA-256 hash function.
 
 Additional signature algorithms and keying parameters may be negotiated by peer gateways. However, the negotiation protocol is outside the scope of this specification.
 
@@ -397,7 +397,7 @@ The current version is "1.0" defined in this specification. Implementations not 
 
 This refers to the type of request or response to be conveyed in the message.
 
-The possible values are defined in the urn:ietf:params:satp:core:msgtype namespace under the IANA SATP registered
+The possible values are defined in the urn:ietf:params:satp:core:msgtype namespace under the IANA SATP-registered
 namespace urn:ietf:params:satp (see section {{<satp-iana-consideration}}):
 
 - transfer-proposal-msg: This is the transfer proposal message from the sender gateway carrying the set of proposed parameters for the transfer.
@@ -422,7 +422,7 @@ namespace urn:ietf:params:satp (see section {{<satp-iana-consideration}}):
 
 - commit-transfer-complete-msg: Sender gateway indicates closure of the current transfer session.
 
-- error-msg: This message is used to indicate that an error has occured at the SATP layer. It can be transmitted by either gateways.
+- error-msg: This message is used to indicate that an error has occurred at the SATP layer. It can be transmitted by either gateway.
 
 - session-abort-msg: This message is used by a gateway to abort the current session.
 
@@ -441,7 +441,7 @@ The digital asset identifier is a JSON object, which may be encoded as a string 
 
 This is the unique identifier of the asset schema or asset profile which defines the class or type of asset in question. The asset profile is relevant from a regulatory perspective.
 
-In some cases the profile identifier may be needed by the recipient gateway at the destination network in order to evaluate whether the asset is permitted to enter the destination network.
+In some cases the profile identifier may be needed by the recipient gateway at the destination network to evaluate whether the asset is permitted to enter the destination network.
 
 The default format of the asset profile identifier is JSON, with base64 encoding.
 
@@ -450,12 +450,12 @@ The formal specification of asset profiles and their identification is outside t
 ### Gateway Network ID (NetworkID)
 
 The network identifier (NetworkID) is the unique alphanumeric string representing the asset network behind a gateway.
-A gateway may simultaneously stand in front of multiple asset networks.  As such, for a specific asset transfer instance both the sender gateway and recipient gateway must indicate which asset networks are the origin network and destination network respectively.
+A gateway may simultaneously stand in front of multiple asset networks.  As such, for a specific asset transfer instance, both the sender gateway and recipient gateway must indicate which asset networks are the origin network and destination network, respectively.
 
 The network identifier values of the origin network (senderGatewayNetworkId) and destination network (recipientGatewayNetworkId) must be communicated and agreed upon prior to the commencement of the asset transfer.
-This selection is confirmed by peer gateways in the Transfer Initialization Claim that is transmitted within Transfer Proposal Message.
+This selection is confirmed by peer gateways in the Transfer Initialization Claim that is transmitted within the Transfer Proposal Message.
 
-The mechanism to allocate globally unique network identifier is outside the scope of the current specification.
+The mechanism to allocate a globally unique network identifier is outside the scope of the current specification.
 
 
 
@@ -463,7 +463,7 @@ The mechanism to allocate globally unique network identifier is outside the scop
 
 This is the unique immutable identifier representing the application layer context of a single unidirectional transfer. The method to generate the transfer-context ID is outside the scope of the current document.
 
-The transfer-context may be a complex data structure that contains all information related to a SATP execution instance. Examples of information contained in a transfer-context may include identifiers of sessions, gateways, networks or assets related to the specific SATP execution instance. The sender gateway provides this value to the recipient gateway.
+The transfer-context may be a complex data structure that contains all information related to a SATP execution instance. Examples of information contained in a transfer-context may include identifiers of sessions, gateways, networks, or assets related to the specific SATP execution instance. The sender gateway provides this value to the recipient gateway.
 
 The default format of the transfer context identifier is JSON, with base64 encoding.
 
@@ -482,9 +482,9 @@ The sender gateway provides this value to the recipient gateway.
 
 ### Client Credential Types Supported by Gateways
 
-SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth2.0 [RFC6749] as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).
+SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth 2.0 [RFC6749] as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).
 
-A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g., config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
+A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g., a config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
 
 
 
@@ -496,7 +496,7 @@ This gateway identifier is distinct from the gateway operator business identifie
 A gateway operator may operate multiple gateways. Each of the gateways
 within an asset network MUST be identified by a unique gateway identifier.
 
-The mechanisms to establish the gateway identifier or the operator identifier is outside the scope of this specification.
+The mechanisms to establish the gateway identifier or the operator identifier are outside the scope of this specification.
 
 ### Payload Hash
 
@@ -509,7 +509,7 @@ For example, the hash of the Transfer Proposal message from the sender gateway i
 
 {: #satp-hash-algo-supported}
 
-All cryptographic hash operations in the current specification follow those used for JSON structures, which includes the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
+All cryptographic hash operations in the current specification follow those used for JSON structures, which include the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
 
 The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
 
@@ -526,15 +526,15 @@ See section {{<satp-message-signatures}}.
 {: #lock-mechanism}
 
 
-SATP gateways may be providing service to multiple types of asset networks, each of which may utilize different local mechanisms to immobile (lock) a given asset as way to provide exclusion in the case of multiple attempts to change the state of the asset.
+SATP gateways may be providing service to multiple types of asset networks, each of which may utilize different local mechanisms to immobilize (lock) a given asset as a way to provide exclusion in the case of multiple attempts to change the state of the asset.
 
-The origin network and the destination network may in fact utilize distinct asset locking mechanisms and the type of mechanisms to immobile (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.
+The origin network and the destination network may in fact utilize distinct asset locking mechanisms, and the types of mechanisms to immobilize (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of the asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.
 
-Currently, the most common type of mechanisms (NetworkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
+Currently, the most common types of mechanisms (NetworkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
 
-Some examples of the use of lock mechanisms are follows. Bitcoin [BTC] utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum [ETH] uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple [XRP] uses Hashed Time-lock in their contracts (HTLC).
+Some examples of the use of lock mechanisms are as follows: Bitcoin [BTC] utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum [ETH] uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple [XRP] use Hashed Time-lock in their contracts (HTLC).
 
-The exact definition of these asset locking mechanisms are network-dependent, and such are out of the scope of the current work.
+The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work.
 
 
 ### Lock assertion Claim Format
@@ -590,7 +590,7 @@ All SATP messages exchanged between gateways MUST use the JSON format [RFC8259],
 
 ### Headers
 
-The standard HTTP headers are used. There are no additional headers required by this specification.
+The standard HTTP headers are used. This specification requires no additional headers.
 
 ## Secure channel
 
@@ -631,7 +631,7 @@ the request, bypassing TLS Channel Binding.
 
 ## Reliability considerations
 
-While HTTP ensures that requests arrive in sequence, a connection may drop or a component may stop working while a request is being transmitted or processed.
+While HTTP ensures that requests arrive in sequence, a connection may drop, or a component may stop working while a request is being transmitted or processed.
 Gateways should use long timeouts of at least 60 seconds to detect such failures. In case of a timeout or a failure, gateways should terminate the session and not retransmit the request.
 
 If a duplicate or out-of-sequence request is detected by the gateway, the SATP protocol will terminate the session.
@@ -645,11 +645,11 @@ Crash recovery is described in [BELC], but is outside the scope of this specific
 
 The SATP message flows are logically divided into three stages {{ARCH}}, with the preparatory stage denoted as Stage-0. How the tasks are achieved in Stage-0 is out of the scope of this specification.
 
-The Stage-1 flows pertains to the initialization of the transfer between the two gateways.
+The Stage-1 flows pertain to the initialization of the transfer between the two gateways.
 
 After both gateways agree to commence the transfer at the start of Stage-2, the sender gateway G1 must deliver a signed assertion that it has correctly performed the relevant action on the asset within the origin network (NW1). Examples of actions by G1 include performing a temporary lock on the asset, or performing a permanent disablement (burn) of the asset in NW1.
 
-If that signed assertion is accepted by gateway G2, it must in return transmit a signed receipt to gateway G1 that it has correctly performed the relevant corresponding action on destination network (NW2). Examples of actions by G2 include creating (minting) a temporary asset under its control in NW2.
+If that signed assertion is accepted by gateway G2, it must in return transmit a signed receipt to gateway G1 that it has correctly performed the relevant corresponding action on the destination network (NW2). Examples of actions by G2 include creating (minting) a temporary asset under its control in NW2.
 
 The Stage-3 flows commit gateways G1 and G2 to the burn and mint in Stage-2. The sender gateway G1 must make the lock on the asset in the origin network NW1 to be permanent (burn). The recipient gateway G2 must assign (mint) the asset in the destination network NW2 to the correct beneficiary.
 
@@ -709,12 +709,12 @@ The reader is directed to {{ARCH}} for further discussion of this model.
 {: #satp-Stage0-section}
 
 Prior to commencing the asset transfer from the sender gateway to the recipient gateway,
-both gateways must perform a number of verification steps.
+both gateways must perform several verification steps.
 The types of information required by both the sender and recipient are use-case dependent and asset-type dependent.
 
-The verifications include, but not limited to, the following:
+The verifications include, but are not limited to, the following:
 
-- Verification of the gateway signature public key: The sender gateway and recipient gateway must validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X509 certificates of these keys.
+- Verification of the gateway signature public key: The sender gateway and recipient gateway must validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X.509 certificates of these keys.
 
 - Gateway owner verification:
   This is the verification of the identity (e.g., LEI) of the owners of the gateways.
@@ -749,7 +749,7 @@ If the recipient gateway accepts the proposal, it returns a signed receipt messa
 ## Transfer Initialization Claim
 
 {: #satp-stage1-init-claim}
-This is set of artifacts pertaining to the asset that
+This is a set of artifacts pertaining to the asset that
 must be agreed upon between the sender gateway and the recipient gateway.
 
 The format of the identity fields in this message, unless otherwise stated, is a JSON string.
@@ -829,7 +829,7 @@ The gateway capabilities list is as follows:
 
 - gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry supported by a gateway to sign claims.
 
-- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
+- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
 
 - networkLockExpirationTime REQUIRED: The duration of time (in integer seconds) for a lock to expire in the network.
 
@@ -849,7 +849,7 @@ Here is an example representation in JSON format:
 
 {: #satp-stage1-init-transfer-proposal}
 
-The purpose of this message is for the sender gateway as the sender gateway to initiate an asset transfer session with the recipient gateway.
+The purpose of this message is for the sender gateway to initiate an asset transfer session with the recipient gateway.
 
 The sender gateway transmits a proposal message that carries the claim related to the asset to be transferred. This message MUST be signed by the sender gateway.
 
@@ -967,7 +967,7 @@ The purpose of this message is for the sender gateway to signal to
 the recipient gateway that the sender gateway is ready to start the transfer of the
 digital asset. This message must be signed by the sender gateway.
 
-This message is sent by the sender gateway as a response to the Transfer Proposal Receipt Message previously
+The sender gateway sends this message as a response to the Transfer Proposal Receipt Message previously
 received from the recipient gateway.
 
 This message is sent by the sender gateway to the Transfer Commence Endpoint at the recipient gateway.
@@ -1034,7 +1034,7 @@ An example of a success response could be as follows:
 
 The messages in this stage pertain to the sender gateway providing
 the recipient gateway with a signed assertion that the asset in the origin network
-has been locked or disabled and under the control of the sender gateway.
+has been locked or disabled and is under the control of the sender gateway.
 
 
 ## Lock Assertion Message
@@ -1290,7 +1290,7 @@ Example:
 The purpose of this message is for the sender gateway to indicate to the recipient gateway that
 the asset transfer session (identified by sessionId)
 has been completed and no further messages are to be
-expected from the sender gateway in regards to this transfer instance.
+expected from the sender gateway regarding this transfer instance.
 
 The message closes the first message of Stage 2 (Transfer Commence Message).
 
@@ -1324,7 +1324,7 @@ Example:
 
 {: #satp-error-msg-payloads}
 
-The purpose of this message is for either the sender or the recipient gateways to indicate to its peer that an error has occurred within the transfer protocol flow.
+The purpose of this message is for either the sender or the recipient gateway to indicate to its peer that an error has occurred within the transfer protocol flow.
 
 The default action upon receiving an error message is the immediate termination of the session.
 
@@ -1347,7 +1347,7 @@ The effect of session aborts on the state of the asset is discussed below.
 
 {: #satp-session-resume-section}
 
-Session recovery and resumption is not supported in the current version of the SATP protocol.
+Session recovery and resumption are not supported in the current version of the SATP protocol.
 These may be addressed in a future version of SATP, or be defined in a separate specification.
 
 The reader interested in this topic is directed to [BELC] for further discussion.
@@ -1357,13 +1357,13 @@ The reader interested in this topic is directed to [BELC] for further discussion
 
 {: #satp-error-messages}
 
-SATP distinguishes between session termination initiated by the user at the application layer from session termination caused by errors at the SATP protocol layer.
+SATP distinguishes between session termination initiated by the user at the application layer and session termination caused by errors at the SATP protocol layer.
 
 A gateway can transmit an error message at any point in the SATP protocol flow to its peer gateway.
 
 The default action to be taken by the transmitting gateway is to terminate the session immediately.
 
-Error messages at the SATP protocol layer is distinct from time-outs due to gateway crashes.
+Error messages at the SATP protocol layer are distinct from time-outs due to gateway crashes.
 
 ## Session Termination Notification
 
@@ -1373,9 +1373,9 @@ Session closure initiated at the application layer is not considered to be an er
 
 The message type used for application-initiated session termination: session-abort-msg.
 
-The message type used to indicate protocols errors: error-msg.
+The message type used to indicate protocol errors: error-msg.
 
-A gateway can transmit the session abort message at any point in the SATP protocol flow. No further messages will be sent by the gateway.
+A gateway can transmit the session abort message at any point in the SATP protocol flow. The gateway will send no further messages.
 
 Any data received after the session termination message MUST be ignored.
 
@@ -1383,14 +1383,14 @@ Any data received after the session termination message MUST be ignored.
 
 {: #satp-errors-connection-section}
 
-Errors may occur at the connection layer, independent of the flows at the SATP layer and errors there. TLS error codes should be reported-up to the gateway level.
+Errors may occur at the connection layer, independent of the flows at the SATP layer and errors there. TLS error codes should be reported up to the gateway level.
 
 (a) connectionError: There is an error in the TLS session establishment
 
-(b) badCertificate: The gateway TLS certificate was corrupt, contained signatures, that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).
+(b) badCertificate: The gateway TLS certificate was corrupt, contained signatures that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).
 
 Connection errors resulting in the time-out of the session MUST result in the termination of the transfer session.
-In the case of a transfer session termination, gateways SHOULD release its local computing resources and release asset-locks in their respective networks.
+In the case of a transfer session termination, gateways SHOULD release their local computing resources and release asset-locks in their respective networks.
 
 ## SATP Protocol Errors
 
@@ -1399,8 +1399,8 @@ In the case of a transfer session termination, gateways SHOULD release its local
 The errors at the SATP level pertain to protocol flow and the information carried within each message. These are enumerated in {{error-code-table}}.
 
 Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
-the execution of the SATP protocol because these identifiers depart from those agreed-upon in Transfer Initialization Claim in the transfer proposal message.
-The validity of these identifiers must be verified by the gateways during set-up stage (Stage-0), which is beyond the scope of the current specification.
+the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
+The gateways must verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section {{<satp-Stage0-section}} on the Identity and Asset Verification Stage.
 
 SATP error messages MUST be encoded as Problem Details objects as defined in {{RFC9457}}, with content type `application/problem+json`. The `type` field of the Problem Details object MUST be set to a URN of the form `urn:ietf:params:satp:core:error:<code>`, where `<code>` is the error code from the error code table in section {{<error-code-table}}. The `status` field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.
@@ -1461,8 +1461,8 @@ The table below defines the error codes used in SATP protocol messages. The erro
 in this document.
 
 Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
-the execution of the SATP protocol because these identifiers depart from those agreed-upon in Transfer Initialization Claim in the transfer proposal message.
-The validity of these identifiers must be verified by the gateways during set-up stage (Stage-0), which is beyond the scope of the current specification.
+the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
+The gateways must verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section {{<satp-Stage0-section}}{: format="counter"} on the Identity and Asset Verification Stage.
 
 In the following table, each entry consists of:
@@ -1545,11 +1545,11 @@ In the following table, each entry consists of:
 
 The effectiveness of a session-abort message on the state of the asset depends on where the abort message occurs in the SATP protocol flow in Figure 2.
 
-Note that a session-abort message maybe lost and never be received by the peer gateway. Gateways can crash prior to receiving an abort message.
+Note that a session-abort message may be lost and never be received by the peer gateway. Gateways can crash prior to receiving an abort message.
 
 If gateway G2 transmits a session-abort message after gateway G1 performs a lock (msgtype:lock-assert-msg) on the asset in network NW1, the gateway G1 can always unlock the asset and restore its state.
 
-If either gateway G1 or gateway G2 transmits a session-abort message after gateway G1 sends a lock-assert message (msgtype:lock-assert-msg) but before G2 sends the commit ready message (msgtype:commit-ready-msg), the gateway G1 can always unlock the asset and restore its state in network NW1.
+If either gateway G1 or gateway G2 transmits a session-abort message after gateway G1 sends a lock-assert message (msgtype:lock-assert-msg) but before G2 sends the commit ready message (msgtype:commit-ready-msg), gateway G1 can always unlock the asset and restore its state in network NW1.
 
 Similarly, if either gateway G1 or gateway G2 transmits a session-abort message immediately after gateway G1 sends a commit-prepare message (msgtype:commit-prepare-msg) but before G2 sends the commit ready message (msgtype:commit-ready-msg), the gateway G2 can always reverse the changes made by G2 to NW2 (i.e., reverse the assignment-to-self of the minted asset).
 
@@ -1562,20 +1562,20 @@ In general, the termination of sessions or aborts occurring before the sender ga
 
 {: #satp-Security-Consideration-section}
 
-Gateways may be of interest to attackers because they enable the transferal of digital assets across networks and therefore are an important function in the digital economy.
+Gateways may be of interest to attackers because they enable the transfer of digital assets across networks and therefore are an important function in the digital economy.
 
-- Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by network). Denial-of-service attacks by third parties to a run of the protocol may result in the termination of the current run (e.g., time-outs at the SATP layer), and for new attempts to be conducted.
+- Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by the network). Denial-of-service attacks by third parties against a run of the protocol may result in the termination of the current run (e.g., time-outs at the SATP layer) and the need for new attempts to be conducted.
 
-- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take-on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  
+- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  
 
   Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned)
-the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times-out, then G2 may suffer financial loss due to roll-back costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time-out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utlize relevant tools to detect possible dishonest behavior of certain gateways, and select to have their gateways peer with other reliable gateways.
+the asset in the origin network, and (ii) the ack-prepare-msg where the recipient gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times out, then G2 may suffer financial loss due to rollback costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utilize relevant tools to detect possible dishonest behavior of certain gateways, and choose to have their gateways peer with other reliable gateways.
 
-- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
+- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway operator. Gateway implementations should consider using tamper-resistant hardware to store and manage the keys required for gateway operations.
 
-- Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such a X509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
+- Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such as X.509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
 
-- Identification of networks: There needs to be mechanism for gateways to declare or disclose the asset networks it current serves. Combined with strong gateway identification, this allows remote gateways to quickly locate suitable gateways to peer with for the purposes of asset transfers.
+- Identification of networks: There needs to be a mechanism for gateways to declare or disclose the asset networks they currently serve. Combined with strong gateway identification, this allows remote gateways to quickly locate suitable gateways to peer with for the purposes of asset transfers.
 
 
 # IANA Consideration

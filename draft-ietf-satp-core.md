@@ -367,9 +367,9 @@ The mandatory fields are determined by the message type exchanged between the tw
 
 {: #satp-message-encoding}
 
-All SATP messages exchanged between gateways MUST use the JSON format [RFC8259]. 
+All SATP messages exchanged between gateways MUST use the JSON format [RFC8259].
 
-All JSON structures must be in canonical form as descibed in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible. 
+All JSON structures must be in canonical form as descibed in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
 
 ### Structures encoded as base64 strings
 
@@ -1210,7 +1210,7 @@ The parameters of this message consist of the following:
 
 - mintAssertionFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
-- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway, as JSON structure. 
+- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway, as JSON structure.
 
 Example:
 
@@ -1251,7 +1251,7 @@ The parameters of this message consist of the following:
 
 - burnAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
 
-- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway, as JSON structure. 
+- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway, as JSON structure.
 
 Example:
 
@@ -1289,7 +1289,7 @@ The parameters of this message consist of the following:
 - assignmentAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
 
 - assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient
-  gateway to the intended beneficiary, as JSON structure. 
+  gateway to the intended beneficiary, as JSON structure.
 
 Example:
 

@@ -163,6 +163,7 @@ normative:
   RFC6838: RFC6838
   RFC9266: RFC9266
   RFC8785: RFC8785
+  RFC9864: RFC9864
 
 --- abstract
 
@@ -386,18 +387,18 @@ is converted to canonical form [RFC8785] and then encoded as base64 [RFC4648]. B
 
 All SATP messages exchanged between gateways MUST be signed [ECDSA], using the JSON Web Signatures mechanism [RFC7515].
 
-Signature algorithms used by gateways for SATP messages SHOULD be selected from those defined in
-the JSON Web Algorithms (JWA) specification [RFC7518], with key types defined in JSON Web Key (JWK) specification [RFC7517].
-The Algorithm Name must correspond to an entry in the IANA "JSON Web Signature and Encryption Algorithms" registry.
+Signature algorithms used by gateways for SATP messages MUST be selected from the JSON Web Algorithms (JWA) specification [RFC7518]
+and SHOULD be restricuted to "Fully-Specified Algorithms" as defined in [RFC9864].
+The 'alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry MUST be used as the Algorithm Name.
+
+The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be used.
 
 The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session.
 The agreed values are then included within the Transfer Initialization Claim body in the Transfer Proposal Message.
 
-All SATP implementations MUST implement at a minimum the ECDSA signature algorithm with the P-256 curve and the SHA-256 hash function.
+All SATP implementations MUST implement at a minimum the ECDSA signature algorithm ES256 and the SHA256 hash function.
 
-Additional signature algorithms and keying parameters may be negotiated by peer gateways. However, the negotiation protocol is outside the scope of this specification.
 
-The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
 
 
 ## SATP Message Format and Payloads
@@ -616,6 +617,8 @@ Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP se
 
 ## Channel binding
 
+{: #tls-channel-binding}
+
 TODO [#74](https://github.com/ietf-satp/draft-ietf-satp-core/issues/74) _This section is still a draft_
 
 TLS Channel Binding [RFC9266] links the lower-layer secure transport channel (TLS) with a higher-layer authentication protocol.
@@ -630,7 +633,8 @@ Gateways SHOULD implement TLS Channel Binding.
 If a gateway implements TLS Channel Binding:
 
 - the gateway must use the tls-exporter with Channel-binding type 'unique' to obtain the Exported Keying Material (EKM).
-- for each request being sent, it must include the EKM as the 'tls_exporter' field in the JSON payload
+  The binary value is base64 encoded [RFC4648] into a string.
+- for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
 - for each received request, it must obtain the EKM itself and compare the value to the field received in the request.
 - if there is no match, the receiving gateway must raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
 - if the received request does not contain the field, the receiving gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
@@ -877,6 +881,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - transferInitClaimFormat REQUIRED: The default format described in section {{<satp-stage1-init-claim}} is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
 
 - transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer. See {{<satp-stage1-init-claim}}.
@@ -892,6 +898,7 @@ Here is an example of the message request body (with the public keys in JWK bein
   "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "transferInitClaimFormat": "TRANSFER_INIT_CLAIM_FORMAT_1",
   "transferInitClaim": {
       "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
@@ -943,6 +950,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim received in the Transfer Proposal Message.
 
 - timestamp REQUIRED: timestamp referring to when the Initialization Request Message was received.
@@ -954,6 +963,7 @@ Here is an example of the message request body:
   "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
   "timestamp": "2024-10-03T12:02+00Z",
 }
@@ -993,6 +1003,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim in the Transfer Proposal message.
 
 - hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
@@ -1004,6 +1016,7 @@ For example, the sender gateway sends the following request:
     "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
     "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
     "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+    "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
     "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
     "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66",
 }
@@ -1030,6 +1043,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section {{<satp-message-signatures}}.
 
 An example of a success response could be as follows:
@@ -1038,6 +1053,7 @@ An example of a success response could be as follows:
   "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89",
 }
 
@@ -1077,6 +1093,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - lockAssertionClaimFormat REQUIRED. The default format described in section  is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
@@ -1091,6 +1109,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
   "lockAssertionClaim": {},
   "lockAssetionExpiration": "2024-12-23T23:59:59.999Z",
@@ -1115,6 +1134,8 @@ The parameters of this message consist of the following:
 
 - sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
@@ -1125,6 +1146,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0",
 }
 
@@ -1167,6 +1189,8 @@ The parameters of this message consist of the following:
 
 - sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
@@ -1177,6 +1201,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa",
 }
 
@@ -1199,6 +1224,8 @@ The parameters of this message consist of the following:
 
 - sessionId REQUIRED: A unique identifier chosen earlier by sender gateway in the Initialization Request Message.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
@@ -1213,6 +1240,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
   "mintAssertionClaim": {},
@@ -1242,6 +1270,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 - burnAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
@@ -1254,6 +1284,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
   "burnAssertionClaim": {},
@@ -1279,6 +1310,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 - assignmentAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
@@ -1292,6 +1325,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
   "assignmentAssertionClaim": {},
@@ -1320,6 +1354,8 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
+
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message.
 
 - hashTransferCommence REQUIRED: The hash of the Transfer Commence message at the start of Stage 2.
@@ -1330,6 +1366,7 @@ Example:
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b",
 }
@@ -1418,6 +1455,8 @@ The gateways must verify the validity of these identifiers during the set-up sta
 See section {{<satp-Stage0-section}} on the Identity and Asset Verification Stage.
 
 SATP error messages MUST be encoded as Problem Details objects as defined in {{RFC9457}}, with content type `application/problem+json`. The `type` field of the Problem Details object MUST be set to a URN of the form `urn:ietf:params:satp:core:error:<code>`, where `<code>` is the error code from the error code table in section {{<error-code-table}}. The `status` field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.
+
+Error messages are not signed, and there is no channel binding, so that signature and channel binding issues can always be reported.
 
 The parameters of error messages consist of the following:
 

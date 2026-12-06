@@ -371,7 +371,7 @@ The mandatory fields are determined by the message type exchanged between the tw
 
 All SATP messages exchanged between gateways MUST use the JSON format [RFC8259].
 
-All JSON structures must be in canonical form as descibed in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
+All JSON structures must be in canonical form as described in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
 
 ### Structures encoded as base64 strings
 
@@ -388,7 +388,7 @@ is converted to canonical form [RFC8785] and then encoded as base64 [RFC4648]. B
 All SATP messages exchanged between gateways MUST be signed [ECDSA], using the JSON Web Signatures mechanism [RFC7515].
 
 Signature algorithms used by gateways for SATP messages MUST be selected from the JSON Web Algorithms (JWA) specification [RFC7518]
-and SHOULD be restricuted to "Fully-Specified Algorithms" as defined in [RFC9864].
+and SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864].
 The 'alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry MUST be used as the Algorithm Name.
 
 The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be used.
@@ -613,8 +613,6 @@ Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP se
 
 {: #tls-channel-binding}
 
-TODO [#74](https://github.com/ietf-satp/draft-ietf-satp-core/issues/74) _This section is still a draft_
-
 TLS Channel Binding [RFC9266] links the lower-layer secure transport channel (TLS) with a higher-layer authentication protocol.
 It proves to the higher-layer protocol that the parties authenticating at the application layer are the same endpoints
 terminating the lower-layer secure channel.
@@ -627,7 +625,7 @@ Gateways SHOULD implement TLS Channel Binding.
 If a gateway implements TLS Channel Binding:
 
 - the gateway must use the tls-exporter with label "EXPORTER-Channel-Binding" and no context value to obtain the Exported Keying Material (EKM).
-  The 32 bytes result must be base64 encoded [RFC4648] into a string.
+  The 32-byte result must be base64 encoded [RFC4648] into a string.
 - for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
 - for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.
 - if there is no match, the receiving gateway must raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.

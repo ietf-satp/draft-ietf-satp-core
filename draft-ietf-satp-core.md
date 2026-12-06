@@ -508,8 +508,6 @@ SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth 2.0 [RFC67
 
 A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g., a config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
 
-
-
 ### Gateway Identifier
 
 This is the unique identifier of the gateway service.  The gateway identifier MUST be uniquely bound to its SATP endpoint (e.g., via X.509 certificates).
@@ -530,12 +528,9 @@ Lock Assertion Receipt Message (sent in response by the gateway at the destinati
 
 See section {{<satp-message-signatures}} for the hash algorithms supported.
 
-
-
 ### Asset Lock Mechanism within a Network
 
 {: #lock-mechanism}
-
 
 SATP gateways may be providing service to multiple types of asset networks, each of which may utilize different local mechanisms to immobilize (lock) a given asset as a way to provide exclusion in the case of multiple attempts to change the state of the asset.
 
@@ -591,7 +586,6 @@ request. This prevents problems with timeouts on requests that take long to proc
 If there is an error, an error status code and message are returned as the response (see section {{<satp-error-messages}}).
 
 
-
 ### Payload
 
 {: #satp-message-format}
@@ -632,10 +626,10 @@ Gateways SHOULD implement TLS Channel Binding.
 
 If a gateway implements TLS Channel Binding:
 
-- the gateway must use the tls-exporter with Channel-binding type 'unique' to obtain the Exported Keying Material (EKM).
-  The binary value is base64 encoded [RFC4648] into a string.
+- the gateway must use the tls-exporter with label "EXPORTER-Channel-Binding" and no context value to obtain the Exported Keying Material (EKM).
+  The 32 bytes result must be base64 encoded [RFC4648] into a string.
 - for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
-- for each received request, it must obtain the EKM itself and compare the value to the field received in the request.
+- for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.
 - if there is no match, the receiving gateway must raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
 - if the received request does not contain the field, the receiving gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
 

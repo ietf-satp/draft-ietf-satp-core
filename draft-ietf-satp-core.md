@@ -162,6 +162,7 @@ normative:
   RFC9457: RFC9457
   RFC6838: RFC6838
   RFC9266: RFC9266
+  RFC8785: RFC8785
 
 --- abstract
 
@@ -362,6 +363,21 @@ This section describes the SATP message types, the format of the messages exchan
 
 The mandatory fields are determined by the message type exchanged between the two gateways (see section {{<satp-Stage0-section}}).
 
+## Message structure and encoding
+
+{: #satp-message-encoding}
+
+All SATP messages exchanged between gateways MUST use the JSON format [RFC8259]. 
+
+All JSON structures must be in canonical form as descibed in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible. 
+
+### Structures encoded as base64 strings
+
+{: #satp-base64-encoding}
+
+Certain identifiers and attestations may be JSON structures or binary strings. If SATP messages specify a string field, the JSON structure
+is converted to canonical form [RFC8785] and then encoded as base64 [RFC4648]. Binary strings are encoded as base64.
+
 
 ## SATP Message Digital Signatures and Key Types
 
@@ -434,7 +450,7 @@ The digital asset identifier is a value that is derived by the applications util
 
 The mechanism used to derive the digital asset identifier is outside the scope of the current document.
 
-The digital asset identifier is a JSON object, which may be encoded as a string in base64 encoding [RFC4648].
+The digital asset identifier is a JSON object, which is encoded to a string as described in section {{<satp-base64-encoding}}.
 
 
 ### Asset Profile Identifier
@@ -443,7 +459,7 @@ This is the unique identifier of the asset schema or asset profile which defines
 
 In some cases the profile identifier may be needed by the recipient gateway at the destination network to evaluate whether the asset is permitted to enter the destination network.
 
-The default format of the asset profile identifier is JSON, encoded as a string in base64 encoding [RFC4648].
+The asset profile identifier is a JSON object, which is encoded to a string as described in section {{<satp-base64-encoding}}.
 
 The formal specification of asset profiles and their identification is outside the scope of this document.
 
@@ -465,7 +481,7 @@ This is the unique immutable identifier representing the application layer conte
 
 The transfer-context may be a complex data structure that contains all information related to a SATP execution instance. Examples of information contained in a transfer-context may include identifiers of sessions, gateways, networks, or assets related to the specific SATP execution instance. The sender gateway provides this value to the recipient gateway.
 
-The default format of the transfer context identifier is JSON, encoded as a string in base64 encoding [RFC4648].
+The transfer context identifier is a JSON object, which is encoded to a string as described in section {{<satp-base64-encoding}}.
 
 The Transfer Context ID (transferContextId) value is established by the sender application (possibly with the assistance of the sender gateway) in the origin network. The value is then communicated to the receiving application in the destination network prior to the commencement of the SATP protocol.  Both the sender gateway and recipient gateway must understand how to process the transferContextId value. The value is used in the Transfer Proposal Message
 (with message type satp:core:msgtype:transfer-proposal-msg) between the two gateways.
@@ -509,7 +525,7 @@ For example, the hash of the Transfer Proposal message from the sender gateway i
 
 {: #satp-hash-algo-supported}
 
-All cryptographic hash operations in the current specification follow those used for JSON structures, which include the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
+All cryptographic hash operations in the current specification follow those used for JSON structures, as described in section {{<satp-message-encoding}}.
 
 The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
 
@@ -539,7 +555,7 @@ The exact definitions of these asset locking mechanisms are network-dependent an
 
 ### Lock assertion Claim Format
 This is the format of the claim regarding the state of the asset in the origin network.
-The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed.
+The default format is JSON.
 
 If the sender gateway offers multiple choices of other formats to the recipient gateway,
 the selection must occur prior to the establishment of the session.
@@ -866,12 +882,12 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- transferInitClaimFormat REQUIRED: The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed.
-The default format is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
+- transferInitClaimFormat REQUIRED: The default format described in section {{<satp-stage1-init-claim}} is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
 
-- transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer.
+- transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer. See {{<satp-stage1-init-claim}}.
 
 - gatewayAndNetworkCapabilities REQUIRED: The set of origin gateway and network parameters reported by the sender gateway to the recipient gateway.
+  JSON structure; see {{<satp-stage1-conveyance}}.
 
 Here is an example of the message request body (with the public keys in JWK being replaced with hexadecimal for brevity):
 
@@ -1066,7 +1082,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- lockAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format described in section  is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 
@@ -1192,9 +1208,9 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- mintAssertionFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
+- mintAssertionFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
-- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway.
+- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway, as JSON structure. 
 
 Example:
 
@@ -1233,9 +1249,9 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- burnAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
+- burnAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
 
-- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway.
+- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway, as JSON structure. 
 
 Example:
 
@@ -1270,9 +1286,10 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
 
-- assignmentAssertionClaimFormat REQUIRED. The default format is JSON, with parts being encoded as a string in base64 encoding [RFC4648] as needed. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
+- assignmentAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
 
-- assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient gateway to the intended beneficiary.
+- assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient
+  gateway to the intended beneficiary, as JSON structure. 
 
 Example:
 

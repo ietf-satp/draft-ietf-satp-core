@@ -340,6 +340,7 @@ The Stage-1, Stage-2, and Stage-3 flows will be discussed below.
 SATP recognizes the following cryptographic keys which are intended for distinct purposes within the different stages of the protocol.
 
 - Gateway signature public key-pair: This is the key-pair utilized by a gateway to sign assertions and receipts digitally.
+  These are described in section {{<satp-message-signatures}}.
 
 - Gateway identity public key pair: This is the key-pair that uniquely identifies a gateway.
 
@@ -379,7 +380,7 @@ Certain identifiers and attestations may be JSON structures or binary strings. I
 is converted to canonical form [RFC8785] and then encoded as base64 [RFC4648]. Binary strings are encoded as base64.
 
 
-## SATP Message Digital Signatures and Key Types
+## SATP Message Digital Hashes, Signatures, and Key Types
 
 {: #satp-message-signatures}
 
@@ -387,12 +388,16 @@ All SATP messages exchanged between gateways MUST be signed [ECDSA], using the J
 
 Signature algorithms used by gateways for SATP messages SHOULD be selected from those defined in
 the JSON Web Algorithms (JWA) specification [RFC7518], with key types defined in JSON Web Key (JWK) specification [RFC7517].
+The Algorithm Name must correspond to an entry in the IANA "JSON Web Signature and Encryption Algorithms" registry.
 
-The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session. The agreed values are then included within the Transfer Initialization Claim body in the Transfer Proposal Message.
+The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session.
+The agreed values are then included within the Transfer Initialization Claim body in the Transfer Proposal Message.
 
 All SATP implementations MUST implement at a minimum the ECDSA signature algorithm with the P-256 curve and the SHA-256 hash function.
 
 Additional signature algorithms and keying parameters may be negotiated by peer gateways. However, the negotiation protocol is outside the scope of this specification.
+
+The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
 
 
 ## SATP Message Format and Payloads
@@ -518,23 +523,12 @@ The mechanisms to establish the gateway identifier or the operator identifier ar
 
 This is the hash of the current message payload. This is utilized in some crucial messages within the SATP message flows to detect errors or attacks, where the payload-hash of the previously received message (from a sender gateway) is included in the response message to that sender gateway.
 
-For example, the hash of the Transfer Proposal message from the sender gateway is included in the Transfer Commence message. Similarly, the hash of the lock-assertion message (from the gateway at the origin network) is included in the Lock Assertion Receipt Message (sent in response by the gateway at the destination network).
+For example, the hash of the Transfer Proposal message from the sender gateway is included in the Transfer Commence message.
+Similarly, the hash of the lock-assertion message (from the gateway at the origin network) is included in the
+Lock Assertion Receipt Message (sent in response by the gateway at the destination network).
 
+See section {{<satp-message-signatures}} for the hash algorithms supported.
 
-### Hash Algorithm Supported
-
-{: #satp-hash-algo-supported}
-
-All cryptographic hash operations in the current specification follow those used for JSON structures, as described in section {{<satp-message-encoding}}.
-
-The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
-
-### Signature Algorithms Supported
-
-This is a JSON list of digital signature algorithms supported by a
-gateway. Each entry in the list should be either an Algorithm Name value registered in the IANA "JSON Web Signature and Encryption Algorithms" registry established by [RFC7518] or be a value that contains a Collision-Resistant Name.
-
-See section {{<satp-message-signatures}}.
 
 
 ### Asset Lock Mechanism within a Network
@@ -841,10 +835,11 @@ For example, if the duration of the lock-time (networkLockExpirationTime) in the
 
 The gateway capabilities list is as follows:
 
-- gatewayDefaultSignatureAlgorithm REQUIRED: The default digital signature algorithm (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry used by a gateway to sign claims.
+- gatewayDefaultSignatureAlgorithm REQUIRED: The default digital signature algorithm (algorithm-id)  used by a gateway to sign claims. See section {{<satp-message-signatures}}.
 
 
-- gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry supported by a gateway to sign claims.
+- gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) supported by a gateway to sign claims, as a list of strings.
+  See section {{<satp-message-signatures}}.
 
 - networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
 
@@ -1001,7 +996,7 @@ The parameters of this message consist of the following:
 - hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim in the Transfer Proposal message.
 
 - hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
-  Transfer Proposal Receipt message. The default hash algorithm is SHA256.
+  Transfer Proposal Receipt message. See section {{<satp-message-signatures}}.
 
 For example, the sender gateway sends the following request:
 
@@ -1035,7 +1030,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section {{<satp-message-signatures}}.
 
 An example of a success response could be as follows:
 
@@ -1088,7 +1083,7 @@ The parameters of this message consist of the following:
 
 - lockAssertionExpiration REQUIRED. The expiration date and time {{DATETIME}} of the lock or escrow upon the asset on the origin network.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 Example:
 
@@ -1122,7 +1117,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 Example:
 
@@ -1174,7 +1169,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 Example:
 
@@ -1206,7 +1201,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 - mintAssertionFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
@@ -1247,7 +1242,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 - burnAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
 
@@ -1284,7 +1279,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
 - assignmentAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
 
@@ -1325,7 +1320,7 @@ The parameters of this message consist of the following:
 
 - transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED. The cryptographic hash of the last message.
 
 - hashTransferCommence REQUIRED: The hash of the Transfer Commence message at the start of Stage 2.
 
@@ -1450,7 +1445,7 @@ This should assist in diagnosing problems when different versions of the standar
 
 - prevMsgType OPTIONAL: The message type of the previous SATP message that triggered the error. This is a SATP-specific extension field (see {{RFC9457}}).
 
-- hashPrevMessage REQUIRED: The cryptographic hash of the last message that caused the rejection to occur. The default hash algorithm is SHA256.
+- hashPrevMessage REQUIRED: The cryptographic hash of the last message that caused the rejection to occur. See section {{<satp-message-signatures}}.
 
 - timestamp REQUIRED: timestamp of this message.
 

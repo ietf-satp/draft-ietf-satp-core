@@ -1,1621 +1,694 @@
+# SATP Core (-17) Last-Call Review — Reviewer Feedback
+
+Reviewer feedback received during IETF Last Call on `draft-ietf-satp-core-17` (LC ended 2026-10-09).
+
+
+| Reviewer | Role | Verdict | Date |
+|---|---|---|---|
+| Kyle Rose | TSVART | Not Ready | 2026-10-04 |
+| Joel Halpern | GEN-ART | On the Right Track | 2026-10-05 |
+| David Dong | IANA (ticket #1460479) | Review ok; 1 question | 2026-10-09 |
+| Ionuț Mihalcea | SECDIR | Not Ready | 2026-10-16 |
+
 ---
 
-stand_alone: yes
-pi:
-  rfcedstyle: yes
-  toc: yes
-  tocindent: yes
-  tocdepth: 4
-  sortrefs: yes
-  symrefs: yes
-  strict: yes
-  comments: yes
-  inline: yes
-  text-list-symbols: o-*+
-  compact: yes
-  subcompact: no
-
-title: Secure Asset Transfer Protocol (SATP) Core
-abbrev: SATP Core
-docname: draft-ietf-satp-core-latest
-category: std
-
-ipr: trust200902
-area: "Applications and Real-Time"
-workgroup: "Secure Asset Transfer Protocol"
-
-stream: IETF
-keyword: Internet-Draft
-consensus: true
-
-venue:
-  group: "Secure Asset Transfer Protocol"
-  type: "Working Group"
-  mail: "sat@ietf.org"
-  arch: "https://mailarchive.ietf.org/arch/browse/sat/"
-  github: "ietf-satp/draft-ietf-satp-core"
-  latest: "https://ietf-satp.github.io/draft-ietf-satp-core/draft-ietf-satp-core.html"
-
-author:
-
-  -
-    ins: M. Hargreaves
-    name: Martin Hargreaves
-    organization: Quant Network
-    email: martin.hargreaves@quant.network
-  -
-    ins: T. Hardjono
-    name: Thomas Hardjono
-    organization: MIT
-    email: hardjono@mit.edu
-  -
-    ins: R. Belchior
-    name: Rafael Belchior
-    organization: INESC-ID
-    email: rafael.belchior@tecnico.ulisboa.pt
-  -
-    ins: V. Ramakrishna
-    name: Venkatraman Ramakrishna
-    organization: IBM
-    email: vramakr2@in.ibm.com
-  -
-    ins: A. Chiriac
-    name: Alex Chiriac
-    organization: Quant Network
-    email: alexandru.chiriac@quant.network
-
-informative:
-  NIST:
-    author:
-    - ins: D. Yaga
-    - ins: P. Mell
-    - ins: N. Roby
-    - ins: K. Scarfone
-    date: October 2018
-    target: https://doi.org/10.6028/NIST.IR.8202
-    title: NIST Blockchain Technology Overview (NISTR-8202)
-
-  ETH:
-    author:
-    - ins: V. Buterin
-    date: 2018
-    target: https://ethereum.org
-    title: Ethereum A next-generation smart contract and decentralized application platform
-
-  BTC:
-    author:
-    - ins: S. Nakamoto
-    date: 2008
-    target: https://bitcoin.org/bitcoin.pdf
-    title: Bitcoin A Peer-to-Peer Electronic Cash System
-
-  XRP:
-    author:
-    - ins: D. Schwartz
-    - ins: N. Youngs
-    - ins: A. Britto
-    date: 2014
-    target: https://ripple.com/files/ripple-consensus-whitepaper.pdf
-    title: The Ripple Protocol Consensus Algorithm
-
-  ECDSA:
-    author:
-    date: February 2023
-    target: https://doi.org/10.6028/NIST.FIPS.186-5
-    title: Digital Signature Standard (FIPS 186-5)
-
-  MICA:
-    author:
-    - ins: European Commission
-    date: June 2023
-    target: https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica
-    title: EU Directive on Markets in Crypto-Assets Regulation (MiCA)
-
-  BELC:
-    author:
-    - ins: R. Belchior
-    - ins: A. Vasconcelos
-    - ins: M. Correia
-    - ins: T. Hardjono
-    date: April 2024
-    target: https://doi.org/10.1016/j.future.2021.11.004
-    title: Hermes a Fault-tolerant middleware for blockchain interoperability
-
-  W3CVC:
-    author:
-    - ins: W3C
-    date: September 2025
-    target: https://www.w3.org/TR/vc-overview/
-    title: Verifiable Credentials Overview
-
-  ARCH:
-    author:
-    - ins: T. Hardjono
-    - ins: M. Hargreaves
-    - ins: N. Smith
-    - ins: V. Ramakrishna
-    date: June 2024
-    target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
-    title: Secure Asset Transfer (SAT) Interoperability Architecture
-
-  RFC9334: RFC9334
-
-normative:
-  RFC7519: RFC7519
-  RFC8259: RFC8259
-  RFC7515: RFC7515
-  RFC7517: RFC7517
-  RFC6749: RFC6749
-  RFC7518: RFC7518
-  REQ-LEVEL: RFC2119
-  RFC8446: RFC8446
-  RFC4648: RFC4648
-  DATETIME: RFC3339
-  RFC9110: RFC9110
-  RFC5280: RFC5280
-  RFC9457: RFC9457
-  RFC6838: RFC6838
+# 1. Kyle Rose — TSVART
+
+- **Subject:** [Sat] draft-ietf-satp-core-17 ietf last call Tsvart review
+- **Review result:** Not Ready
+- **Archive:** <https://mailarchive.ietf.org/arch/msg/sat/dBzecDU_LYm607PZPLnPjv4MEXM/>
+
+## Review (verbatim)
+
+Document: draft-ietf-satp-core
+Title: Secure Asset Transfer Protocol (SATP) Core
+Reviewer: Kyle Rose
+Review result: Not Ready
+
+This document has been reviewed as part of the transport area review team's
+ongoing effort to review key IETF documents. These comments were written
+primarily for the transport area directors, but are copied to the document's
+authors and WG to allow them to address any issues raised and also to the IETF
+discussion list for information.
+
+When done at the time of IETF Last Call, the authors should consider this
+review as part of the last-call comments they receive. Please always CC
+tsv-art@ietf.org if you reply to or forward this review.
+
+This document is Not Ready.
+
+- It's entirely unclear to me why the acceptable TLS parameters are not simply
+  regarded as a black box to this protocol. Adding a separate validation step
+  instead of preconfiguring the TLS stack with the appropriate parameters and
+  relying on it to do the right thing seems like unnecessary complexity.
+
+- The protocol uses HTTP POSTs under the covers, but (to cite just two
+  examples) does not define (a) what headers might or might not be present, if
+  any, or for what purpose; or (b) what an acceptable response to a POST is.
+
+- The gateway-to-gateway protocol uses HTTP under the covers for
+  request/response, but only in the most trivial sense: it sounds from section
+  8.7 that the actual high-level protocol flow is each gateway POSTing to the
+  other with a trivial and/or boolean response, which may come with (both
+  obvious and non-obvious) operational complications with respect to
+  discoverability, firewalls, and NATing, none of which are explored here.
+
+- There is sufficient ambiguity in the use of client (app or sending gateway?)
+  and server (GW1 or GW2?) that I have to guess at what is intended. At several
+  points, there are statements of the form "This message is sent from the server
+  to the such-and-such endpoint at the client", which blows my mind based on the
+  mental model that a client/server architecture involves the client reaching
+  out to the server at a pre-established rendezvous point, not the other way
+  around, and that endpoints in HTTP APIs are typically URLs/paths. In one
+  place, the draft states "Servers MUST support the use of the HTTPS POST
+  method for the endpoint". Stipulated; but then what about when the server is
+  (I think?) POSTing a message to a client? "Clients MUST support..."? At the
+  very least, cleaning up the terminology here would improve comprehensibility.
+
+- HTTP implementations over real networks have behaviors that may interfere
+  with the correctness properties this protocol is trying to achieve. As a
+  fellow IETFer said some years ago, "The web doesn't work without retries."
+  What happens if someone tries to implement this protocol atop an HTTP
+  library that silently retries POSTs on some classes of network failure? It
+  might help to expand the security considerations section to systematically
+  walk through all the possible failure modes at various stages of the
+  protocol, and then to draw lines from those failure modes to various network-
+  and transport-related issues that might trigger them.
+
+- More generally, I'm skeptical that HTTP is the right substrate for something
+  that is a natural fit for an RPC protocol. With HTTP, you have to deal with a
+  ton of complexity from the messy history of web protocol evolution without
+  ever wanting to leverage any of it. I'm all for not building a custom tool
+  for every single job, but there is some level of complexity below which the
+  overhead of dealing with the giant convoluted gun with a hundred buttons, one
+  of which is "fire" and another of which is "reverse barrel", is far too
+  costly and/or risky.
+
+- Has there been any attempt to independently produce multiple interoperating
+  implementations of this protocol? The draft doesn't seem concrete enough for
+  that: too many details are left unspecified.
+
+As a final note, I'm glad I'm reviewing this for transport issues, not
+security issues. For instance:
+
+- What does "at least as secure as TLS_AES_128_GCM_SHA256" mean?
+
+- What about groups and acceptable certificate signature algorithms? Both
+  are critical elements of the confidentiality guarantees provided by TLS.
+  Either be redundantly prescriptive about all of it, or black box all of it.
+
+- The security considerations section should probably reference a library
+  of research into the pitfalls of distributed consensus, even under the
+  assumption that all participants are honest. There are a ton of potential
+  failure cases (e.g., network partitions and indefinitely delayed messages)
+  that need a well-defined disposition allowing a third-party observer (e.g.,
+  the legal system) to construct some consistent descendant state. It seems
+  like the use cases for which this protocol has been designed should have
+  such a property as a core requirement if it is to be useful.
+
+## Follow-up replies from the reviewer (verbatim)
+
+Kyle Rose, reply 1 — Mon, 05 October 2026 14:49 UTC
+<https://mailarchive.ietf.org/arch/msg/sat/S0DA-lbuGN2s8Dpl2qAtVMLQYhw/>
+
+> With the stipulation that I know basically nothing about what you are trying
+> to achieve beyond what I've read during the review, this sounds right. Since
+> the protocol is not readily implementable as-is from just the existing spec
+> (since there are gaps that need to be filled in, like HTTP endpoints), it
+> might be better to describe it as a JSON message-based protocol under some
+> given assumptions about the substrate, but with all the transport details
+> left as an exercise to a future spec or to individual implementations. Then,
+> the document can focus on a systemic analysis of the potential failure modes
+> at a higher level of abstraction (e.g., "What if message X is lost or delayed
+> indefinitely?"), which I suspect already exist as durable informative
+> references to research analysis in this area.
+>
+> To minimize duplication of effort, and to minimize distractions for
+> implementors who go into this exercise accepting the known risks, you may
+> want to limit the security discussion in the draft to your implied threat
+> model (gateways/clients/ledgers are trusted ⇒ threats are all third parties)
+> and only highlight those vulnerabilities that such a third party could
+> exploit to disrupt (delay, prevent, etc.) settlement in some way.
+>
+> Both changes I think would make the document cleaner, easier to read and
+> comprehend, and would allow you to work at a level of abstraction that makes
+> crystal clear to the reader that there are implementation details to be
+> filled in, but without constraining implementors beyond what is minimally
+> required to achieve the ACID guarantees. Maintaining clear separation of
+> layers in the protocol design will make everyone's lives easier.
+
+Kyle Rose, reply 2 — Mon, 05 October 2026 23:04 UTC
+<https://mailarchive.ietf.org/arch/msg/sat/ubJlrKO5LjkWNtQVJ0sygOqtWrM/>
+(in reply to: "Could we specify that SATP-Core must run over TLS1.3 and just stop there (without requiring HTTP)? Is that acceptable for an IETF RFC document?")
+
+> I think once you are specifying TLS (or any other transport-layer security
+> protocol by name) instead of stating the properties your specific business
+> logic requires from the communication channel, you are necessarily in the
+> business of prescribing a complete protocol stack. I think this is both too
+> complex and too constraining, given some of the other replies on this
+> thread.
+>
+> I think it's going to be easier to make sense of a draft describing a
+> pseudo-wire image protocol for your business logic atop a transport
+> abstraction satisfying some set of requirements around
+> confidentiality/integrity/authenticity/privacy/non-replayability/etc,
+> leaving the details for mapping your protocol to a given transport stack to
+> a future draft or to experimental implementations.
+
+---
+
+# 2. Joel Halpern — GEN-ART
+
+- **Subject:** [Sat] draft-ietf-satp-core-17 ietf last call Genart review
+- **Review result:** On the Right Track
+- **Archive:** <https://mailarchive.ietf.org/arch/msg/sat/zBx3PRyDGL7L3RD8bNhmcpevM74/>
+
+## Review (verbatim)
+
+I am the assigned Gen-ART reviewer for this draft. The General Area
+Review Team (Gen-ART) reviews all IETF documents being processed
+by the IESG for the IETF Chair.  Please treat these comments just
+like any other last call comments.
+
+For more information, please see the FAQ at
+<https://wiki.ietf.org/en/group/gen/GenArtFAQ>.
+
+Document: draft-ietf-satp-core-17
+Reviewer: Joel Halpern
+Review Date: 2026-10-05
+IETF LC End Date: 2026-10-09
+IESG Telechat date: Not scheduled for a telechat
+
+Summary:
+This document is quite readable and mostly in good shape.  There are a few major
+issues that need to be addressed before publication as a Proposed
+Standard RFC, as
+well as some minor items whose evaluation I would appreciate.
+
+Major issues:
+
+   For obvious reasons, the protocol requires that the assert networks on each
+   end have certain capabilities.  I think it would help the document's
+   clarity significantly if there were a separate section enumerating those required
+   capabilities. For example I believe that an asset network
+   supporting SATP needs to support locking and burning of digital assets.  I
+   presume such a call-out was omitted because it was obvious to those
+   actively working in the space.
+
+   The lock mechanism descriptions seem slightly inconsistent.  Section 5.3.15
+   on Asset Lock Mechanism within a Network describes three common mechanisms,
+   but does not say these are requried.  In fact, the section says that what
+   the two sides support may be different.  Which made sense when I read it.
+   But then I got to section 8.1 on the Stage one messaging, bullet 3 is the
+   networkLockType, it is required, and it has a list of exactly three values
+   which are permitted.  I am having trouble understanding how these two
+   sections are consistent.  (Section 8.2 at least notes that future versions
+   may expand the list.  But I still wonder about the relationship to 5.3.15
+   which seems to say it is a local matter.)
+
+   Section 9.1 on the Lock Assertion Messages states "The format of the claim
+   is dependent on the network or system of the client and is outside the
+   scope of this specification."  I can't find anything why negotiates or
+   communicates this format in advance so that the two parties can know
+   whether the server will understand the clients lock assertion?  Or is there
+   for some reason no need for the server to understand this?  In which case
+   that itself requires explanation in this document. I am not sure I have
+   gotten this right, but there appears to be a potential race condition.
+   What if the TCP and TSL session terminates after the client sends the
+   Commit Final Assertion Message (Commit-Final)?  The asset has been removed
+   on the sending side, but the server might or might not have been told to go
+   ahead and finalize the created object?  This seems related to the old TCP
+   fin race problem of knowing when both sides have really communicated
+   everything.  (I hope I am simply missing something here.)  This seems
+   related to the next-to-last paragraph in section 11.5 (part of the error
+   handling) which says that in the state I am trying to describe, the abort
+   can't unwind the deletion.  It does not seem to say what is supposed to
+   happen on the server side to fix things?
+
+Minor issues:
+
+   I wonder if readers would be helped by a subsection in section 4 of
+   something like "security behavioral goals"?  I found in reading section 5
+   that I was wondering why there was a need for a message digital signature
+   (5.2) beyond the integirty and authentication provided by TLS 1.3.  And
+   similarly, why there was a need for a Payload Hash.
+
+   It is unclear whether network locks are required to have a timeout.  In
+   section 8.1 the timeout is optional, depending upon the lock type.  In
+   section 8.2 the timeout is required independent of the lock type? Is there
+   an implicit requirement that a client may only be engaging in one transfer
+   request over a single session (single TLS connection with a single
+   sessionID)?  I think that is the intention, but I missed the text that
+   said so.
+
+   This single threading assumption then leads to the question of why several
+   of the messages have hashes of the earlier messages from the same session.
+   It may be that an answer to the major issue on general security behavioral
+   assumptions above will explain why these are needed.
+
+   In the transition between section 8.6 and 8.7 on the transfer initiation
+   messages, is there any circumstance other than a malformed message that
+   could prevent or delay the sending of the Commence Response Message
+   (ACK-Commence)?  If not, what value does the message have?
+
+   Section 9.1 on the Lock Assertion Message says that "This message is sent
+   from the client to the Lock Assertion Endpoint at the server."  However, it
+   is sent over the same TLS connection that was used in stage-1.  And uses
+   the same Session ID.  So it appears that it is sent to the same party that
+   the stage-1 messages are sent to.  In what sense is it sent to the Lock
+   Assertion Endpoint at the server?  A similar question applies to references
+   to the Commit Prepare Endpoint in section 10.1
+
+   There seems to be a general protocol design issue possibly related to
+   attempting to tie the messages more explicitly to the stage transitions.
+   For example, it is not obvious why one needs all four of "I have locked"
+   "Ack that you have Locked"  Please prepare to Commit" and "I have prepared
+   to commit" when the sequence "I have locked" responded to with "I have
+   prepared to commit" would result in fewer messages with the same properties
+   and effective transitions.  As a reader, there seem to be more messages
+   than are needed.  If the underlying connection were unreliable, then the
+   additional messages would be more important.  But it is a TLS connection.
+
+Nits/editorial comments:
+
+   In section 5.3.1 on Protocol Version, the second sentence includes
+   "Implementations not understanding a future option value should..."  I
+   presume this means not understanding a future Protocol Version, and the
+   reference to "option" is a cut-and-paste artifact?
+
+   I wonder if it would be helpful to readers to include an explanation or
+   citation as to why RATS [RFC9334] attestation is required in section 7.
+
+---
+
+# 3. David Dong — IANA
+
+- **From:** David Dong via RT `<drafts-lastcall@iana.org>`
+- **Ticket:** IANA #1460479
+- **Date:** 2026-10-09
+
+## Email (verbatim)
+
+> IESG/Authors/WG Chairs:
+>
+> IANA has completed its review of draft-ietf-satp-core-17. If any part of this review is inaccurate, please let us know.
+>
+> IANA has a question about one of the actions requested in the IANA Considerations section of this document.
+>
+> IANA understands that, upon approval of this document, there are two actions that we must complete.
+>
+> First, in section 13.1 of the current draft, the document requests the registration of a URN.
+>
+> IANA Question --> Could the authors specify in which IANA URN registry they would like the registration to be made?
+>
+> Second, in the applications namespace of the Media Types registry located at:
+>
+> https://www.iana.org/assignments/media-types
+>
+> a single registration is to be made as follows:
+>
+> Name: satp+json
+> Template: [ TBD-at-registration ]
+> Reference: [ RFC-to-be ]
+>
+> We understand that these are the only actions required to be completed upon approval of this document.
+>
+> NOTE: The actions requested in this document will not be completed until the document has been approved for publication as an RFC. This message is meant only to confirm the list of actions that will be performed.
+>
+> For definitions of IANA review states, please see:
+>
+> https://datatracker.ietf.org/help/state/draft/iana-review
+>
+> Thank you,
+>
+> David Dong
+> IANA Services Sr. Specialist
+
+---
+
+# 4. Ionuț Mihalcea — SECDIR
+
+- **Review:** IETF Last Call review of `draft-ietf-satp-core-17`
+- **Review result:** Not Ready
+- **Completed:** 2026-10-16
+- **Datatracker:** <https://datatracker.ietf.org/doc/review-ietf-satp-core-17-secdir-lc-mihalcea-2026-10-16/>
+- **Archive:** <https://mailarchive.ietf.org/arch/msg/secdir/Iyn6htsn60clvTpI55cTszQiQlQ>
+
+## Review (verbatim)
+
+Reviewer: Ionuț Mihalcea
+Review result: Not Ready
+
+Hello,
+
+I have completed my SECDIR review of draft-ietf-satp-core-17. My result is Not
+Ready, as some security-relevant issues need to be addressed before the draft
+can proceed. I'll split my comments into three categories: security bindings,
+2PC semantics, transport/HTTP and finally some other comments. Note that I am
+not a transport expert, so while I do mention some transport/HTTP issues, I
+won't be treating them in as much depth as the first two categories.
+
+Security bindings
+
+One aspect that I think is underdefined in the current document is the
+security binding between gateway public keys and network assets. Specifically,
+the draft relies on gateway keys being certified to deliver non-repudiation
+guarantees (e.g., "signatures provide audit and non-repudiation evidence",
+Section 1), but, as far as I can tell, never states what it is that gateway
+keys are actually certified against. If a gateway key is certified against an
+ephemeral endpoint identity, then the non-repudiation guarantees that the
+protocol assumes may be weaker than expected.
+
+Additionally, the draft assumes that message authentication provided by the
+underlying secure channel matches the actor that signed the JWS signature
+carried in the message payload. If this is not the case, then an unauthorized
+intermediary could relay unsigned messages, violating protocol assumptions.
+Moreover, this is a stronger assumption than merely requiring the use of TLS,
+so, to the extent that it is assumed, I think it should be explicitly
+mentioned as an assumption in the Security Considerations, along with an
+analysis of what happens if this assumption does not hold.
+
+Finally, the gateways can relay attestation information from Stage 0 [arch].
+It is not clear to me how this information should be treated in the protocol.
+Given that attestation comes from a separate domain, one potential approach
+could be to simply define the attestation payload as opaque, and require
+gateways to relay it to their local policy engines, which would interpret it
+in the context of local policy.
+
+2PC semantics
+
+As a general note, the 2PC protocol defined in Section 8 is quite clear. My
+concerns are mostly related to scenarios where the two parties end up in
+disagreement about the state of the transaction, leading to inconsistent
+outcomes.
+
+My main concern, here, is that certain paths in the protocol allow aborting a
+transaction after the prepare stage, or even after the burn operation, in ways
+that can lead to permanent asset loss on one side while the other side may
+hold inconsistent state. In my reading:
+
+* After Commit-Prepare, the sender can abort while the receiver may have
+already partially progressed towards mint.
+* After Commit-Final, the sender side asset is burned, but if the final
+acknowledgement is not received, there is no defined recovery path: the
+sender believes failure, while the receiver may complete mint, leading to
+permanent loss or double-spend across networks.
+
+Once the receiver has prepared, aborting via a simple Abort message can lead
+to permanent asset loss, as the lock may expire without the sender having any
+evidence of the receiver's state. Relatedly, once a lock is placed and the
+receiver does not respond, the sender has no safe recovery path: aborting
+risks asset loss, while not aborting leaves the lock and timeout to expire.
+Depending on the network, this may be equivalent to loss of the asset.
+
+I would strongly encourage the authors to specify which state transitions are
+permissible and which are not, and, in particular, which states are terminal
+and what evidence must be retained in each. Specifically, I suggest clearly
+marking the states after which abort is no longer permissible, and adding an
+explicit recovery or reconciliation procedure covering the case where the
+sender misses the final acknowledgement.
+
+Additionally, while the protocol defines a timeout for locks, it does not
+appear to clearly distinguish between timeout as a safety mechanism and
+timeout as a liveness mechanism. If a receiver is honest but slow, timeout
+expiry can cause asset loss. It would be good to explicitly address this
+tension, even if the resolution is left to a future recovery specification.
+
+Finally, the inner claims of some messages are not always bound to the outer
+claim. If these inner claims are not cryptographically bound to the outer
+claim, then there is a potential for replay of inner claims across
+transactions, which could lead to an attacker being able to claim assets on
+the target network by replaying a payload from a previous transaction that
+was, e.g., legitimately requested by an honest party. I believe this could be
+resolved by ensuring that every inner claim is signed by the same key as the
+outer claim and includes the session identifier and outer claim hash in its
+payload, or equivalent mechanisms.
+
+Transport/HTTP
+
+I agree with the reviewer comments regarding the transport/HTTP layer. In
+short, the document should either fully specify HTTP semantics (headers,
+response codes, error formats, etc.) or remain transport-agnostic and defer
+those to a separate binding document. I also agree with other reviewers that
+the client/server terminology needs clarifying, as it is currently ambiguous
+whether it refers to application↔gateway or gateway↔gateway.
+
+Other comments
+
+* Section 5.4.4: the draft relies on JWS but does not specify an allowlist of
+acceptable JWA algorithms. Without one, an implementation might accept
+algorithms that are not appropriate (e.g., "none" or symmetric algorithms in
+asymmetric contexts), leading to downgrade or substitution issues. I
+recommend adding an allowlist (e.g., EdDSA, ES256, RS256, or any of the
+algorithms that are deemed suitable), potentially aligned with COSE/JOSE
+current guidance.
+* Section 5.3.5: it would be useful to state that URIs in the problem details
+must be absolute or must follow specific encoding rules, to avoid ambiguity.
+* It may be useful to consider requiring canonical JSON serialization for
+hashing purposes, or at least pointing to RFC 8785.
+* Section 8.4, first bullet: It is not clear to me what "the hash-chain of
+the current session is reset" means here, since the rest of the document
+seems to rely on an unbroken hash-chain from session establishment. Could
+the authors clarify whether this is meant to reset an application-level
+hash-chain, and, if so, why the break does not affect the evidence chain?
+
+Nits
+
+* IANA: The "RSA" identifier used in the draft is ambiguous (RSA PKCS#1 v1.5
+or RSASSA-PSS?). If it's PKCS#1 v1.5, I would suggest using the standard
+JWA identifier RS256; if it's RSASSA-PSS, then PS256.
+* The message named ack-prepare-msg appears to be a negative acknowledgement
+for the Commit-Prepare message (referred to as commit-ready-msg elsewhere in
+the draft). The naming is confusing, perhaps worth revisiting.
+* gatewayAndNetworkCapabilities.gatewayTlsScheme appears to conflate two
+distinct concerns (TLS and application-level signing), the draft might
+benefit from clarifying or splitting that field.
+
+As a final note, I want to say that I really enjoyed reading the document and
+that I think this is a very useful protocol, and that the current state is
+close to being ready, but the 2PC edge cases and the security bindings need
+more attention.
+
+[arch] https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
+[arch-review]
+https://datatracker.ietf.org/doc/review-ietf-satp-architecture-10-genart-lc-rosseau-2026-10-16/
+[SEAT WG] https://datatracker.ietf.org/wg/seat/about/
+
+
+# 5. Henry Thompson — ARTART
+
+Document: draft-ietf-satp-core
+Title: Secure Asset Transfer Protocol (SATP) Core
+Reviewer: Henry Thompson
+Review result: Ready with Issues
+
+https://datatracker.ietf.org/doc/draft-ietf-satp-core/
+Document: https://www.ietf.org/archive/id/draft-ietf-satp-core-17.html
+Title: Secure Asset Transfer Protocol (SATP) Core
+Reviewer: Henry S. Thompson
+Review Date: Wed Oct 21 17:12:16 2026
+
+*Summary*
+
+This draft is part of a package of at least three parts, including
+also _Secure Asset Transfer (SAT) Interoperability Architecture_ and
+_Secure Asset Transfer (SAT) Use Cases_.
+
+Its aim is to present a concrete instantiation of the SAT
+Interoperability Architecture in terms of a specific set of message
+formats.  As far as I can tell as a non-specialist, it achieves that
+goal.
+
+But in my opinion it needs work on the presentation, particularly in
+the area of consistency and transparency of terminology, both
+internally and in relation to the terminology established by the SAT
+Interoperability Architecture, which I take to be the senior party in
+the trilogy.
+
+All of my comments below under 'Minor points' bar the very first are
+there, rather than under a more serious heading, only because this is
+a matter of presentation, not substance, but I think it's important
+that they be addressed.
+
+*Minor points*
+
+1.
+
+  The restriction to just HTTPS with TLS1.3 is almost certainly not
+  what you want.  The use of HTTP/2 or QUIC, which requires use of
+  TLS1.3, should be allowed.
+
+  In the Introduction, all that's needed is something along these lines:
+
+     Secure transfer mechanisms such as HTTPS with TLS no less than 1.3
+     must be used.
+
+  5.3.9 and 5.4 can actually be simplified by switching to language
+  which allows for successor messaging systems which offer the same or
+  better security than HTTPS with TLS1.3.
+
+  There might be an argument for a SHOULD support HTTPS with TLS 1.3,
+  but only if there is a strong case for encouraging interop between
+  different gateway implementations.
+
+5.3
+
+  The use of the word 'client' here and and client/server terminology
+  in 5.4 is unnecessarily confusing with respect to the use of
+  'client' as defined in section 3 and used in section 4 (the SATP
+  model) and 5.3.8.  
+
+  The fact that 'client' is used with two different meanings in the
+  section headings of 5.3.8 and 5.3.10 illustrates this unnecessary
+  confusion.
+
+  ARCH uses 'client' only in the 'client application' sense, and
+  'server' not at all, and it would be a good idea to stick with that.
+  Following ARCH, Section 3 defines "sender gateway" and "recipient
+  gateway" and I would very much encourage their use throughout, as
+  already done in 5.3.2.
+
+  For example, 5.3 para 1 could read
+
+   SATP messages are exchanged between peer gateways, where depending
+   on the message type one is the sender gateway and the other the
+   recipient gateway.
+
+  and in 5.3.9
+
+   If the sender gateway transmits a list of supported credential
+   schemes, the recipient gateway selects one acceptable credential
+   scheme from the offered schemes.
+
+  and in 5.3.10
+
+    *5.3.10. Sender Gateway Offers Other Supported TLS Schemes*
+
+    If a sender gateway wishes to use TLS schemes other than the basic
+    scheme (AES-128 in GCM mode with SHA-256), then the gateway may
+    may choose to send a JSON object listing the client's supported
+    TLS schemes.
+
+  Also, later on the terminology used changes from 'recipient gateway'
+  to 'receiver gateway' -- this should be reverted throughout.
+
+5.4.1
+
+  See above.  Here's a simpler version of this whole section:
+
+  5.4.1. Protocol requirements
+
+  Gateways MUST use a secure protocol, HTTPS or successors, in this stage.
+
+  Gateways MUST use the HTTPS POST method or equivalent idempotent
+  [RFC 9110] method in this stage.
+
+7.
+
+  remove ' (client)' and ' (sender)'
+
+8., 9., 10.
+
+  remove and/or replace 'client', 'server' and 'receiver' so that all
+  and only 'sender gateway' and 'recipient gateway' are used.
+
+8.3. and others
+
+  Starting here there are many sentences of the form
+
+   "This message is sent from ... to the ... Endpoint at ... ."   
+
+  The typography implies that these are formal properties of SATP, but
+  as far as I can see there is no definition of 'endpoint' or how the
+  many different ... Endpoints are to be identified between the two
+  gateways.  Is this information meant to be included in the 'transfer
+  context' as defined in 5.3.6?
+
+8.4. and others
+
+  8.3. and 8.4. define the *Transfer Proposal Message* and *Transfer
+  Proposal Receipt Message*. There are a number of message pairs with
+  similar pairs of names, with the second part being variously named
+  ... Receipt Message or ... Response Message.
+
+  Language along the lines of "The message is sent from the [recipient
+  gateway] to the ... EndPoint at the [sender gateway]" appears in
+  many if not all of them
+
+  It's never made clear if this just e.g. requires *Transfer Proposal
+  Receipt Message* as the form which the HTTPS response body should
+  adopt when responding to an HTTPS POST request in the *Transfer
+  Proposal Message* form or, as I read it at first, actually means a
+  _separate_ HTTPS POST request in the *Transfer Proposal Receipt
+  Message* format is sent from the recipient gateway.
+
+  That is, are we being told about a single HTTPS exchange, or two?
+  Or is the intent to allow for either?  I think either at the
+  beginning of section 8, or somewhere earlier, perhaps section 6,
+  this should be explained.  Indeed Figure 2 in section 6 might
+  encourage one to think that the Transfer Proposal exchange requires
+  one HTTPS exchange, whereas the Lock Assertion exchange involves
+  two.
+
+11.
+
+  The discussion of time-outs and aborts leaves it unclear whether a
+  gateway which times out waiting at some point in a session should
+  send a session-abort-msg or not, but I would think it should.
+
+  Note that the phrase "time-outs due to gateway crashes" doesn't make
+  any sense: from the point-of-view of a gateway (G1) which times out
+  waiting for a response, there is no way to detect the _reason_ for
+  the timeout.  In case a timeout is _not_ because of a crash on the
+  part of the other gateway (G2), surely notification that the session
+  is being terminated by G1 should be sent, to enable an orderly
+  close-down by G2, instead of it having to time-out itself.
+
+*Nits*
+
+3.
+
+ Since you use them both, I suggest including the ARCH definitions of
+'originator' and 'beneficiary' here.
+
+5.3.15
+  immobile => immobilize [twice]
+
+  'uses Hashed Time-lock' => 'use Hashed Time-lock'
+
+8.1., 8.2., 8.6., 9.1, 10., 11.3., 11.4.
+
+  must => MUST [throughout]
+
+8.4., 8.6. and 9 others
+
+  The example JSON ends with a comma, which is strictly speaking not
+  allowed, and may cause errors in some tools (e.g. jq).  It would be
+  best to remove them.
+
+11.3.
+
+  The example JSON is missing a comma after
+  "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg"
+
+11.3.
+
+  errror => error
+
+11.4.
+
+  I think *Protocol Error Codes* would be better...
+
+11.5.
+
+  'maybe' => 'may be'
+
+12.
+
+  'such a' => 'such as'
+
+15.1
+
+ RFC 8446 is obsolete, should refer to 9846.
 
---- abstract
 
-This memo describes the Secure Asset Transfer Protocol (SATP) for digital assets. SATP is a protocol operating between two gateways that conducts the transfer of a digital asset from one gateway to another, each representing their corresponding digital asset networks. The protocol establishes a secure channel between the endpoints and implements a 2-phase commit (2PC) to ensure the properties of transfer atomicity, consistency, isolation and durability.
-
---- middle
-
-# Introduction
-
-{: #introduction-doc}
-
-This memo proposes a secure asset transfer protocol (SATP) that is intended to be deployed between two gateway endpoints
-to transfer a digital asset from an origin asset network to a destination asset network.
-Readers are directed first to {{ARCH}} for a description of the architecture underlying the current protocol.
-
-Both the origin and destination asset networks are assumed to be opaque
-in the sense that the interior construct of a given network
-is not read/write accessible to unauthorized entities.
-
-The protocol utilizes the asset burn-and-mint paradigm whereby the asset
-to be transferred is permanently disabled or destroyed (burned)
-at the origin asset network and is re-generated (minted) at the destination asset network.
-This is achieved through the coordinated actions of the peer gateways
-handling the unidirectional transfer at the respective networks.
-
-A gateway is assumed to be trusted to perform the tasks involved in the asset transfer.
-
-The overall aim of the protocol is to ensure that the state of assets
-in the origin and destination networks remain consistent,
-and that asset movements into (out of) networks via gateways can be accounted for.
-
-There are several desirable technical properties of the protocol.
-The protocol must ensure that the properties of atomicity, consistency,
-isolation, and durability (ACID) are satisfied.
-
-The requirement of consistency implies that the
-asset transfer protocol always leaves both asset networks
-in a consistent state (that the asset is located in
-one system/network only at any time).
-
-Atomicity means that the protocol must guarantee
-that either the transfer commits (completes) or entirely fails,
-where failure is taken to mean there is no change to the
-state of the asset in the origin (sender) asset network.
-
-The property of isolation means that while a transfer
-is occurring to a digital asset from an origin network,
-no other state changes can occur to the asset.
-
-The property of durability means that once
-the transfer has been committed by both gateways,
-that this commitment must hold regardless of subsequent
-unavailability (e.g. crash) of the gateways implementing the SATP protocol.
-
-All messages exchanged between gateways are assumed to run over TLS1.3.
-HTTPS must be used instead of plain HTTP.
-
-The endpoints at the respective gateways should provide access to credentials
-(or other identification mechanisms) to prove the legal owner (or operator) of the gateway.
-An example of credentials include X509 certificates.
-
-
-
-# Conventions used in this document
-
-{: #conventions}
-
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"
-in this document are to be interpreted as described in RFC 2119 {{REQ-LEVEL}}.
-
-In this document, these words will appear with that interpretation
-only when in ALL CAPS. Lower case uses of these words are not to be
-interpreted as carrying significance described in RFC 2119.
-
-# Terminology
-
-{: #terminology-doc}
-
-The following are some terminology used in the current document, some borrowed from {{NIST}}:
-
-- Digital asset: digital representation of a value or of a right that is able to be
-  transferred and stored electronically using distributed ledger technology or similar technology {{MICA}}.
-
-- Asset network: A monolithic system or a set of distributed systems that manage digital assets.
-
-- Client application: This is the application employed by a user
-  to interact with a gateway.
-
-- Gateway: The computer system functionally capable of acting
-  as a gateway in an asset transfer.
-
-- Sender gateway: The gateway that initiates a unidirectional asset transfer.
-
-- Recipient gateway: The gateway that is the recipient side of
-  a unidirectional asset transfer.
-
-- Claim: An assertion made by an Entity. The terms Claim, Claim Name and Claim Value are as defined in [RFC7519].
-
-- Claim Type: The intended use of a claim in the context of the message flows (e.g., asset lock claim).
-
-- Gateway Claim: An assertion made by a Gateway regarding the status or
-  condition of resources (e.g. assets, public keys, etc.)
-  accessible to that gateway (e.g. within its asset network or system).
-
-In the remainder of this document, for brevity of description the term “asset network” will often be shorted to "network".
-
-# The Secure Asset Transfer Protocol
-
-{: #satp-protocol}
-
-## Overview
-
-{: #satp-overview}
-
-The Secure Asset Transfer Protocol (SATP) is a gateway-to-gateway protocol used by a sender gateway with a recipient gateway to perform a unidirectional transfer of a digital asset.
-
-The protocol defines a number of API endpoints, resources and identifier definitions, and message flows corresponding to the asset transfer between the two gateways.
-
-The current document pertains to the interaction between gateways through API2 {{ARCH}}.
-
-~~~
-                 +----------+                +----------+
-                 |  Client  |                | Off-net  |
-          ------ |   (App)  |                | Resource |
-          |      +----------+                +----------+
-          |           |                      |   API3   |
-          |           |                      +----------+
-          |           |                           ^
-          |           V                           |
-          |      +---------+                      |
-          V      |   API1  |                      |
-       +-----+   +---------+----+        +----+---------+   +-----+
-       |     |   |         |    |        |    |         |   |     |
-       | Net.|   | Gateway |API2|        |API2| Gateway |   | Net.|
-       | NW1 |---|    G1   |    |<------>|    |    G2   |---| NW2 |
-       |     |   |         |    |        |    |         |   |     |
-       +-----+   +---------+----+        +----+---------+   +-----+
-                               Figure 1
-~~~
-
-## SATP Model
-
-{: #the-satp-model}
-
-The model for SATP is shown in Figure 1 {{ARCH}}.
-The Client (application) interacts with its local gateway (G1) over an interface (API1) in order to provide instructions to the gateway with regards to actions to assets and related resources located in the local system or network (NW1).
-
-Gateways interact with each other over a gateway interface (API2). A given gateway may be required to access resources that are not located in network NW1 or network NW2. Access to these types of resources are performed over an off-network interface (API3).
-
-## Stages of the Protocol
-
-{: #satp-flowtypes}
-
-The SATP protocol defines three (3) stages for a unidirectional asset transfer:
-
-- Transfer Initiation stage (Stage-1): These flows deal with commencing a transfer from one gateway to another. In this stage the sender gateway delivers a proposal containing the parameters agreed upon in Stage-0.
-
-- Lock-Assertion stage (Stage-2):
-  These flows deal with the conveyance of signed assertions from the sender gateway to the receiver gateway regarding the locked status of an asset at the origin network.
-
-- Commitment Preparation and Finalization stage (Stage-3):
-  These flows deal with the asset transfer and commitment establishment between two gateways.
-
-In order to clarify discussion, the interactions between the peer gateways prior to the transfer initiation stage is referred to as the setup stage (Stage-0), which is outside the scope of the current specification.
-
-The Stage-1, Stage-2 and Stage-3 flows will be discussed below.
-
-## Gateway Cryptographic Keys
-
-SATP recognizes the following cryptographic keys which are intended for distinct purposes within the different stages of the protocol.
-
-- Gateway signature public key-pair: This is the key-pair utilized by a gateway to digitally sign assertions and receipts.
-
-- Gateway secure channel establishment public key-pair: This is the key-pair utilized by peer gateways to establish a secure channel (using TLS1.3) for a transfer session.
-
-- Gateway identity public key pair: This is the key-pair that uniquely identifies a gateway.
-
-- Gateway-owner identity public key pair: This is the key-pair that identifies the owner (e.g. legal entity) who is the legal owner of a gateway.
-
-When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK) format [RFC7517].
-
-This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanisms to obtain X.509 certificates is outside the scope of this specification.
-
-# SATP Message Format, identifiers and Descriptors
-
-{: #satp-messages-identifiers}
-
-## Overview
-
-{: #satp-message-identifier-overview}
-
-This section describes the SATP message types, the format of the messages exchanged between two gateways, the format for resource descriptors and other related parameters.
-
-The mandatory fields are determined by the message type exchanged between the two gateways (see section {{<satp-Stage0-section}}).
-
-
-## SATP Message Digital Signatures and Key Types
-
-{: #satp-message-signatures}
-
-All SATP messages exchanged between gateways MUST be signed [ECDSA], using the JSON Web Signatures mechanism [RFC7515].
-
-Signature algorithms used by gateways for SATP messages SHOULD be selected from those defined in
-the JSON Web Algorithms (JWA) specification [RFC7518], with key types defined in JSON Web Key (JWK) specification [RFC7517].
-
-The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session. The agreed values are then included within the Transfer Initialization Claim body in Transfer Proposal Message.
-
-All SATP implementations MUST implement at minimal the ECDSA signature algorithm with the P-256 curve and the SHA-256 hash function.
-
-Additional signature algorithms and keying parameters may be negotiated by peer gateways. However, the negotiation protocol is outside the scope of this specification.
-
-
-## SATP Message Format and Payloads
-
-{: #satp-message-format}
-
-SATP messages are exchanged between peer gateways, where depending on the message type one gateway may act as a client of the other (and vice versa).
-
-All SATP messages exchanged between gateways MUST be JSON format [RFC8259], and MUST use `application/satp+json` as the application media type
-([RFC6838]; see section {{<satp-iana-consideration}}).
-
-### Protocol version
-
-{: #satp-protocol-version}
-
-This refers to SATP protocol Version, encoded as "major.minor" (separated by a period symbol).
-
-The current version is "1.0" defined in this specification. Implementations not understanding a future option value should return an appropriate error response and cease the negotiation.
-
-### Message Type
-
-{: #satp-message-types}
-
-This refers to the type of request or response to be conveyed in the message.
-
-The possible values are defined in the urn:ietf:params:satp:core:msgtype namespace under the IANA SATP registered
-namespace urn:ietf:params:satp (see section {{<satp-iana-consideration}}):
-
-- transfer-proposal-msg: This is the transfer proposal message from the sender gateway carrying the set of proposed parameters for the transfer.
-
-- proposal-receipt-msg: This is the signed receipt message indicating acceptance of the proposal by the receiver gateway.
-
-- transfer-commence-msg: Request to begin the commencement of the asset transfer.
-
-- ack-commence-msg: Response to accept the commencement of the asset transfer.
-
-- lock-assert-msg: Sender gateway has performed the lock of the asset in the origin network.
-
-- assertion-receipt-msg: Receiver gateway acknowledges receiving the signed lock-assert-msg.
-
-- commit-prepare-msg: Sender gateway requests the start of the commitment stage.
-
-- ack-prepare-msg: Receiver gateway acknowledges receiving the previous commit-prepare-msg and agrees to start the commitment stage.
-
-- commit-final-msg: Sender gateway has performed the extinguishment (burn) of the asset in the origin network.
-
-- ack-commit-final-msg: Receiver gateway acknowledges receiving the signed commit-final-msg and has performed the asset creation and assignment in the destination network.
-
-- commit-transfer-complete-msg: Sender gateway indicates closure of the current transfer session.
-
-- error-msg: This message is used to indicate that an error has occured at the SATP layer. It can be transmitted by either gateways.
-
-- session-abort-msg: This message is used by a gateway to abort the current session.
-
-### Digital Asset Identifier
-
-This is the identifier that uniquely identifies the digital asset in the origin network which is to be transferred to the destination network.
-
-The digital asset identifier is a value that is derived by the applications utilized by the originator and the beneficiary prior to starting the asset transfer.
-
-The mechanism used to derive the digital asset identifier is outside the scope of the current document.
-
-The digital asset identifier is a JSON object, which may be encoded as a string in base64 [RFC4648].
-
-
-### Asset Profile Identifier
-
-This is the unique identifier of the asset schema or asset profile which defines the class or type of asset in question. The asset profile is relevant from a regulatory perspective.
-
-In some cases the profile identifier may be needed by the receiver gateway at the destination network in order to evaluate whether the asset is permitted to enter the destination network.
-
-The default format of the asset profile identifier is JSON, with base64 encoding.
-
-The formal specification of asset profiles and their identification is outside the scope of this document.
-
-### Gateway Network ID (NetworkID)
-
-The network identifier (NetworkID) is the unique alphanumeric string representing the asset network behind a gateway.
-A gateway may simultaneously stand in front of multiple asset networks.  As such, for a specific asset transfer instance both the sender gateway and recipient gateway must indicate which asset networks are the origin network and destination network respectively.
-
-The network identifier values of the origin network (senderGatewayNetworkId) and destination network (recipientGatewayNetworkId) must be communicated and agreed upon prior to the commencement of the asset transfer.
-This selection is confirmed by peer gateways in the Transfer Initialization Claim that is transmitted within Transfer Proposal Message.
-
-The mechanism to allocate globally unique network identifier is outside the scope of the current specification.
-
-
-
-### Transfer-Context ID
-
-This is the unique immutable identifier representing the application layer context of a single unidirectional transfer. The method to generate the transfer-context ID is outside the scope of the current document.
-
-The transfer-context may be a complex data structure that contains all information related to a SATP execution instance. Examples of information contained in a transfer-context may include identifiers of sessions, gateways, networks or assets related to the specific SATP execution instance. The sender gateway provides this value to the receiver gateway.
-
-The default format of the transfer context identifier is JSON, with base64 encoding.
-
-The Transfer Context ID (transferContextId) value is established by the sender application (possibly with the assistance of the sender gateway) in the origin network. The value is then communicated to the receiving application in the destination network prior to the commencement of the SATP protocol.  Both the sender gateway and receiver gateway must understand how to process the transferContextId value. The value is used in the Transfer Proposal Message
-(with message type satp:core:msgtype:transfer-proposal-msg) between the two gateways.
-
-The mechanism to derive the Transfer Context ID value and to communicate it between the applications is outside the scope of the current specification.
-
-
-
-### Session ID
-
-This is the unique identifier representing a session between two gateways handling a single unidirectional transfer. This may be derived from the Transfer-Context ID at the application level. There may be several session IDs related to a SATP execution instance. Only one Session ID may be active for a given SATP execution instance. Session IDs may be stored in the transfer-context for audit trail purposes.
-
-The sender gateway provides this value to the receiver gateway.
-
-### Client Credential Types Supported by Gateways
-
-SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth2.0 [RFC6749] as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).
-
-A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g. config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
-
-
-### Gateway Supported TLS Schemes
-
-Gateways MUST support TLS1.3 [RFC8446].
-
-The TLS scheme is used by peer gateways to establish the TLS session prior to the commencement of an asset transfer. Gateways MUST support cryptographic schemes at least as secure AES-128 in GCM mode with SHA-256 (TLS_AES_128_GCM_SHA256).
-
-If the client (sender gateway) transmits a list of supported credential schemes, the server (recipient gateway) selects one acceptable credential scheme from the offered schemes.
-
-If no acceptable credential scheme was offered, a "unsupported
-gatewayTlsScheme" (err_1.1.34) reject error message is returned by the server
-(see section {{<satp-stage1-init-reject}}).
-
-### Client Offers Other Supported TLS Schemes
-
-{: #satp-client-offers-sec}
-
-If a client (sender gateway) wishes to use TLS schemes other than the basic scheme (AES-128 in GCM mode with SHA-256), then the client may may choose to send a JSON object listing the client's supported TLS schemes.
-
-These must be selected from those defined in TLS1.3 [RFC8446].
-
-### Gateway Identifier
-
-This is the unique identifier of the gateway service.  The gateway identifier MUST be uniquely bound to its SATP endpoint (e.g. via X.509 certificates).
-
-This gateway identifier is distinct from the gateway operator business identifier (e.g., legal entity identifier (LEI) number).
-A gateway operator may operate multiple gateways. Each of the gateways
-within an asset network MUST be identified by a unique gateway identifier.
-
-The mechanisms to establish the gateway identifier or the operator identifier is outside the scope of this specification.
-
-### Payload Hash
-
-This is the hash of the current message payload. This is utilized in some crucial messages within the SATP message flows to detect errors or attacks, where the payload-hash of the previously received message (from a sender gateway) is included in the response message to that sender gateway.
-
-For example, the hash of the Transfer Proposal message from the sender gateway is included in the Transfer Commence message. Similarly, the hash of the lock-assertion message (from the gateway at the origin network) is included in the Lock Assertion Receipt Message (sent in response by the gateway at the destination network).
-
-
-### Hash Algorithm Supported
-
-{: #satp-hash-algo-supported}
-
-All cryptographic hash operations in the current specification follow that used for JSON structures, which includes the canonicalization (normalization) and serialization of the data, prior to the application of the hash algorithm.
-
-The default hash algorithm that all SATP implementations MUST support is the SHA-256 algorithm [RFC7515].
-
-### Signature Algorithms Supported
-
-This is a JSON list of digital signature algorithms supported by a
-gateway. Each entry in the list should be either an Algorithm Name value registered in the IANA "JSON Web Signature and Encryption Algorithms" registry established by [RFC7518] or be a value that contains a Collision-Resistant Name.
-
-See section {{<satp-message-signatures}}.
-
-
-### Asset Lock Mechanism within a Network
-
-SATP gateways may be providing service to multiple types of asset networks, each of which may utilize different local mechanisms to immobile (lock) a given asset as way to provide exclusion in the case of multiple attempts to change the state of the asset.
-
-The origin network and the destination network may in fact utilize distinct asset locking mechanisms, and the type of mechanisms to immobile (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.
-
-Currently, the most common type of mechanisms (NetworkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
-
-Some examples of the use of lock mechanisms are follows. Bitcoin [BTC] utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum [ETH] uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple [XRP] uses Hashed Time-lock in their contracts (HTLC).
-
-The exact definition of these asset locking mechanisms are network-dependent, and such are out of the scope of the current work.
-
-
-### Lock assertion Claim Format
-This is the format of the claim regarding the state of the asset in the origin network.
-The default format is JSON, with parts being base64 encoded as needed.
-
-If the sender gateway offers multiple choices of other formats to the receiver gateway,
-the selection must occur prior to the establishment of the session.
-
-### Lock assertion Claim
-
-The actual encoded JSON string representation of the claim using the
-format as specified by the corresponding Lock Assertion Claim Format value.
-
-## Negotiation of Security Protocols and Parameters
-
-{: #satp-negotiation-params-sec}
-
-The peer gateways in SATP must establish a TLS session between them prior to starting the transfer initiation stage (Stage-0). The TLS session continues until the transfer is completed at the end of the commitment establishment stage (Stage-3).
-
-### Clients and Servers
-
-{: #satp-clients-servers}
-
-In the following steps, the sender gateway is referred to as the client while the receiver gateway as the server.
-
-Clients and servers MUST use the HTTPS protocol.
-
-Servers MUST support the use of the HTTPS POST method for the endpoint. It is NOT RECOMMENDED to support the use
-of the HTTPS GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
-
-Clients MUST use the HTTPS POST method to send messages in this stage to the server.
-
-
-### TLS Secure Channel Establishment
-
-{: #satp-tls-Established-sec}
-
-TLS 1.3 MUST be implemented to protect gateway communications.
-
-
-
-
-### Client asserts or proves identity
-
-{: #client-procedure-sec}
-
-The details of the assertion/verification step are specific to the chosen credential scheme and are outside the scope of this document.
-
-### Messages can now be exchanged
-
-{: #satp-msg-exchange-sec}
-
-Handshaking is complete at this point, and the client and server can begin exchanging SATP messages.
-
-
-# Overview of Message Flows
-
-{: #satp-flows-overview-section}
-
-The SATP message flows are logically divided into three (3) stages {{ARCH}}, with the preparatory stage denoted as Stage-0. How the tasks are achieved in Stage-0 is out of the scope of this specification.
-
-The Stage-1 flows pertains to the initialization of the transfer between the two gateways.
-
-After both gateways agree to commence the transfer at the start of Stage-2, the sender gateway G1 must deliver a signed assertion that it has correctly performed the relevant action on the asset within the origin network (NW1). Examples of actions by G1 include performing a temporary lock on the asset, or performing a permanent disablement (burn) of the asset in NW1.
-
-If that signed assertion is accepted by gateway G2, it must in return transmit a signed receipt to gateway G1 that it has correctly performed the relevant corresponding action on destination network (NW2). Examples of actions by G2 include creating (minting) a temporary asset under its control in NW2.
-
-The Stage-3 flows commit gateways G1 and G2 to the burn and mint in Stage-2. The sender gateway G1 must make the lock on the asset in the origin network NW1 to be permanent (burn). The receiver gateway G2 must assign (mint) the asset in the destination network NW2 to the correct beneficiary.
-
-The reader is directed to {{ARCH}} for further discussion of this model.
-
-~~~
-       App1  NW1          G1                     G2          NW2    App2
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 1        |            |     |
-        |     |            |                      |            |     |
-        |     |       (1.1)|--Transf. Proposal -->|            |     |
-        |     |            |                      |            |     |
-        |     |            |<--Proposal Receipt---|(1.2)       |     |
-        |     |            |                      |            |     |
-        |     |       (1.3)|---Transf. Commence-->|            |     |
-        |     |            |                      |            |     |
-        |     |            |<----ACK Commence-----|(1.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 2        |            |     |
-        |     |            |                      |            |     |
-        |     |<---Lock----|(2.1)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (2.2)|----Lock-Assertion--->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (2.3)|--Record--->|     |
-        |     |            |                      |            |     |
-        |     |            |<--Assertion Receipt--|(2.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 3        |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.1)|----Commit Prepare--->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.2)|----Mint--->|     |
-        |     |            |                      |            |     |
-        |     |            |<----Commit Ready-----|(3.3)       |     |
-        |     |            |                      |            |     |
-        |     |<---Burn----|(3.4)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.5)|-----Commit Final---->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.6)|---Assign-->|     |
-        |     |            |                      |            |     |
-        |     |            |<-----ACK Final-------|(3.7)       |     |
-        |     |            |                      |            |     |
-        |     |            |                      |            |     |
-        |     |<--Record---|(3.8)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.9)|--Transfer Complete-->|            |     |
-      ..|.....|............|......................|............|.....|..
-                                Figure 2
-~~~
-
-# Identity and Asset Verification Stage (Stage 0)
-
-{: #satp-Stage0-section}
-
-Prior to commencing the asset transfer from the sender gateway (client) to the recipient gateway (server),
-both gateways must perform a number of verification steps.
-The types of information required by both the sender and recipient are use-case dependent and asset-type dependent.
-
-The verifications include, but not limited to, the following:
-
-- Verification of the gateway signature public key: The sender gateway and receiver gateway must validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X509 certificates of these keys.
-
-- Gateway owner verification:
-  This is the verification of the identity (e.g. LEI) of the owners of the gateways.
-
-- Gateway device and state validation:
-  This is the device attestation evidence {{RFC9334}}
-  that a gateway must collect and convey to each other,
-  where a verifier is assumed to be available to decode,
-  parse and appraise the evidence.
-
-- Originator and beneficiary identity verification:
-  This is the identity and public-key of the entity (originator)
-  in the origin network seeking to transfer the asset to
-  another entity (beneficiary) in the destination network.
-
-These are considered out of scope in the current specification,
-and are assumed to have been successfully completed prior to
-the commencement of the transfer initiation flow.
-The reader is directed to {{ARCH}} for further discussion regarding Stage-0.
-
-# Transfer Initiation Stage (Stage 1)
-
-{: #satp-stage1-section}
-
-This section describes the transfer initiation stage, where the sender gateway and the receiver gateway prepare for the start of the asset transfer.
-
-The sender gateway proposes the set of transfer parameters and asset-related artifacts for the transfer to the receiver gateway. These are contained in the Transfer Initiation Claim.
-
-If the receiver gateway accepts the proposal, it returns a signed receipt message for the proposal indicating it agrees to proceed to the next stage. If the receiver gateway rejects any parameters or artifacts in the proposal, it can provide a counteroffer to the sender gateway by responding with a proposal reject message carrying alternative parameters.
-
-
-## Transfer Initialization Claim
-
-{: #satp-stage1-init-claim}
-This is set of artifacts pertaining to the asset that
-must be agreed upon between the client (sender
-gateway) and the server (recipient gateway).
-
-The format of the identity fields in this message, unless otherwise stated, is a JSON string.
-
-The Transfer Initialization Claim consists of the following:
-
-- digitalAssetId REQUIRED: This is the globally unique identifier for the digital asset located in the origin network.
-
-- assetProfileId REQUIRED: This is the globally unique identifier for the asset-profile definition (document) on which the digital asset was issued.
-
-- networkLockType REQUIRED: The default locking mechanism used for an asset. These can be (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
-
-- assetLockExpirationTime OPTIONAL: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.
-
-- verifiedOriginatorEntityId REQUIRED: This is the identity data of the originator entity (person or organization) in the origin network. This information must be verified by the sender gateway.
-
-- verifiedBeneficiaryEntityId REQUIRED: This is the identity data of the beneficiary entity (person or organization) in the destination network. This information must be verified by the receiver gateway.
-
-- originatorPublicKey REQUIRED: This is the public key of the asset owner (originator) in the origin network or system.
-
-- beneficiaryPublicKey REQUIRED: This is the public key of the beneficiary in the destination network.
-
-- senderGatewaySignaturePublicKey REQUIRED: This is the public key of the key-pair used by the sender gateway to sign assertions and receipts.
-
-- receiverGatewaySignaturePublicKey REQUIRED: This is the public key of the key-pair used by the receiver gateway to sign assertions and receipts.
-
-- senderGatewayId REQUIRED: This is the identifier of the sender gateway.
-
-- recipientGatewayId REQUIRED: This is the identifier of the receiver gateway.
-
-- senderGatewayNetworkId REQUIRED: This is the identifier of the origin network or system behind the client.
-
-- recipientGatewayNetworkId REQUIRED: This is the identifier of the destination network or system behind the server.
-
-- senderGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the sender gateway (client).
-
-- receiverGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the receiver gateway
-
-- senderGatewayOwnerId OPTIONAL: This is the identity information of the owner or operator of the sender gateway.
-
-- receiverGatewayOwnerId OPTIONAL: This is the identity information of the owner or operator of the recipient gateway.
-
-Here is an example representation in JSON format (with the public keys in JWK being replaced with hexadecimal for brevity):
-
-{
-  "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
-  "assetProfileId": "38561",
-  "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-  "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-  "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-  "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "receiverGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
-  "senderGatewayId": "GW1",
-  "recipientGatewayId": "GW2",
-  "senderGatewayNetworkId": "1",
-  "recipientGatewayNetworkId": "43114",
-  "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-  "receiverGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-  "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-  "receiverGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
-}
-
-## Conveyance of Gateway and Network Capabilities
-
-{: #satp-stage1-conveyance}
-
-This is the set of parameters pertaining to the origin network and the destination network, and the technical capabilities supported by the peer gateways.
-
-Some network-specific parameters regarding the origin network may be relevant for a receiver gateway to evaluate its ability to process the proposed transfer.
-For example, if the duration of the lock-time (networkLockExpirationTime) in the origin network is too short, a receiver gateway at the destination network may decline to proceed.
-
-The gateway capabilities list is as follows:
-
-- gatewayDefaultSignatureAlgorithm REQUIRED: The default digital signature algorithm (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry used by a gateway to sign claims.
-
-
-- gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) from the IANA "JSON Web Signature and Encryption Algorithms" registry supported by a gateway to sign claims
-
-- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
-
-- networkLockExpirationTime REQUIRED: The duration of time (in integer seconds) for a lock to expire in the network.
-
-- gatewayTlsScheme REQUIRED: Specify the TLS1.3 scheme.
-
-Here is an example representation in JSON format:
-
-```
-{
-  "gatewayDefaultSignatureAlgorithm": "ES256",
-  "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
-  "networkLockType": "HASH_TIME_LOCK",
-  "networkLockExpirationTime": 120,
-  "gatewayTlsScheme": "TLS_AES_128_GCM_SHA256"
-}
-```
-
-
-## Transfer Proposal Message
-
-{: #satp-stage1-init-transfer-proposal}
-
-The purpose of this message is for the sender gateway as the client to initiate an asset transfer session with the receiver gateway as the server.
-
-The client transmits a proposal message that carries the claim related to the asset to be transferred. This message MUST be signed by the client.
-
-This message is sent from the client to the Transfer Initialization Endpoint at the server.
-
-The parameters of this message consist of the following:
-
-- version REQUIRED: SATP protocol Version, as a string "major.minor"; see section {{<satp-protocol-version}}.
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:transfer-proposal-msg.
-
-- sessionId REQUIRED: A unique identifier chosen by the client to identify the current session.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- transferInitClaimFormat REQUIRED: The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
-
-- transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer.
-
-- gatewayAndNetworkCapabilities REQUIRED: The set of origin gateway and network parameters reported by the client to the server.
-
-Here is an example of the message request body (with the public keys in JWK being replaced with hexadecimal for brevity):
-
-```
-{
-  "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "transferInitClaimFormat": "TRANSFER_INIT_CLAIM_FORMAT_1",
-  "transferInitClaim": {
-      "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
-      "assetProfileId": "38561",
-      "networkLockType": "HASH_TIME_LOCK",
-      "assetLockExpirationTime": 120,
-      "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-      "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-      "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-      "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "receiverGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
-      "senderGatewayId": "GW1",
-      "recipientGatewayId": "GW2",
-      "senderGatewayNetworkId": "1",
-      "recipientGatewayNetworkId": "43114",
-      "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-      "receiverGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-      "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-      "receiverGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
-  },
-  "gatewayAndNetworkCapabilities": {
-      "gatewayDefaultSignatureAlgorithm": "ES256",
-      "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
-      "networkLockType": "HASH_TIME_LOCK",
-      "networkLockExpirationTime": 120,
-      "gatewayTlsScheme": "TLS_AES_128_GCM_SHA256"
-  }
-}
-```
-
-## Transfer Proposal Receipt Message
-
-{: #satp-stage1-init-receipt}
-
-The purpose of this message is for the server to indicate explicit
-acceptance of the parameters in the claim part of the transfer proposal message.
-
-The message MUST be signed by the server.
-
-The message is sent from the server to the Transfer Proposal Endpoint at the client.
-
-The parameters of this message consist of the following:
-
-- version REQUIRED: SATP protocol Version, as a string "major.minor"; see section {{<satp-protocol-version}}.
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:proposal-receipt-msg.
-
-- sessionId REQUIRED: A unique identifier chosen by the client to identify the current session.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim received in the Transfer Proposal Message.
-
-- timestamp REQUIRED: timestamp referring to when the Initialization Request Message was received.
-
-Here is an example of the message request body:
-
-{
-  "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-  "timestamp": "2024-10-03T12:02+00Z",
-}
-
-## Reject Message
-
-{: #satp-stage1-init-reject}
-
-The purpose of this message is for the server to indicate explicit
-rejection of the previous message received from the client.
-This message can be sent at any time in the session and is taken to mean an immediate termination of the session.
-
-The server MUST include error details using the Problem Details format defined in {{RFC9457}}
-(see section {{<satp-protocol-errors-section}}).
-
-The message MUST be signed by the server.
-
-
-
-## Transfer Commence Message
-
-{: #satp-transfer-commence-sec}
-The purpose of this message is for the client to signal to
-the server that the client is ready to start the transfer of the
-digital asset. This message must be signed by the client.
-
-This message is sent by the client as a response to the Transfer Proposal Receipt Message previously
-received from the server.
-
-This message is sent by the client to the Transfer Commence Endpoint at the server.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: MUST be the value urn:ietf:params:satp:core:msgtype:transfer-commence-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim in the Transfer Proposal message.
-
-- hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
-  Transfer Proposal Receipt message. The default hash algorithm is SHA256.
-
-For example, the client makes the following HTTP request using TLS:
-
-{
-    "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
-    "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-    "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-    "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-    "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66",
-}
-
-
-{: #transfer-commence-sec-example}
-
-## Commence Response Message (ACK-Commence)
-
-{: #satp-transfer-commence-resp-sec}
-The purpose of this message is for the server to indicate agreement
-to proceed with the asset transfer, based on the artifacts
-found in the previous Transfer Proposal Message.
-
-This message is sent by the server to the Transfer Commence Endpoint at the client.
-
-The message MUST be signed by the server.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:ack-commence-msg
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. The default hash algorithm is SHA256.
-
-An example of a success response could be as follows:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89",
-}
-
-# Lock Assertion Stage (Stage 2)
-
-{: #satp-stage2-section}
-
-The messages in this stage pertain to the sender gateway providing
-the recipient gateway with a signed assertion that the asset in the origin network
-has been locked or disabled and under the control of the sender gateway.
-
-In the following steps, the sender gateway takes the role of the client
-while the recipient gateway takes the role of the server.
-
-The flow follows a request-response model.
-The client makes a request (POST) to the Lock-Assertion Endpoint at the server.
-
-
-
-## Lock Assertion Message
-
-{: #satp-lock-assertion-message-sec}
-
-The purpose of this message is for the client (sender gateway) to
-convey a signed claim to the server (receiver gateway) declaring that the asset in
-question has been locked or escrowed by the client in the origin
-network (e.g. to prevent double-spending).
-
-The format of the claim is dependent on the network or system
-of the client and is outside the scope of this specification.
-
-This message is sent from the client to the Lock Assertion Endpoint at the server.
-
-The server must validate the claim (payload)
-in this message prior to the next step.
-
-The message MUST be signed by the client.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:lock-assert-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- lockAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
-
-- lockAssertionClaim REQUIRED: The lock assertion claim or statement by the client.
-
-- lockAssertionExpiration REQUIRED. The expiration date and time {{DATETIME}} of the lock or escrow upon the asset on the origin network.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
-  "lockAssertionClaim": {},
-  "lockAssetionExpiration": "2024-12-23T23:59:59.999Z",
-  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346",
-}
-
-## Lock Assertion Receipt Message
-
-{: #satp-lock-assertion-receipt-section}
-The purpose of this message is for the server (receiver gateway)
-to indicate acceptance of the claim in the lock-assertion message
-delivered by the client (sender gateway) in the previous message.
-
-This message is sent from the server to the Assertion Receipt Endpoint
-at the client.
-
-The message MUST be signed by the server.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:assertion-receipt-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0",
-}
-
-# Commitment Preparation and Finalization (Stage 3)
-
-{: #satp-phase3-sec}
-This section describes the transfer commitment agreement between the
-client (sender gateway) and the server (receiver gateway).
-
-This stage must be completed within the time specified
-in the lockAssertionExpiration value in the lock-assertion message.
-This value is the time when the lock or escrow upon the asset will expire on the origin network.
-
-The completion of this stage is denoted by the signed Commit-Final Acknowledgement Receipt Message
-sent from the receiver gateway (server) to the sender gateway (client).
-If the lockAssertionExpiration timer at the client expires before the Commit-Final Acknowledgement Receipt Message
-is received by the client, the client may terminate the session.
-
-The flow follows a request-response model.
-The client makes a request (POST) to the Transfer Commitment endpoint at the server.
-
-The client and server may be required to sign certain messages
-in order to provide standalone proof (for non-repudiation) independent of the
-secure channel between the client and server.
-This proof may be required for audit verifications post-event.
-
-## Commit Preparation Message (Commit-Prepare)
-
-{: #satp-commit-preparation-message-sec}
-The purpose of this message is for the client to indicate
-its readiness to begin the commitment of the transfer.
-
-This message is sent from the client to the Commit Prepare Endpoint at the server.
-
-The message MUST be signed by the client.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-prepare-msg
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa",
-}
-
-## Commit Ready Message (Commit-Ready)
-
-{: #satp-commit-ready-section}
-The purpose The purpose of this message is for the server to indicate to the client that:
-(i) the server has created (minted) an equivalent asset in the destination
-network;
-(ii) that the newly minted asset has been self-assigned to the server;
-and (iii) that the server is ready to proceed to the next step.
-
-This message is sent from the server to the Commit Ready Endpoint at the client.
-
-The message MUST be signed by the server.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-ready-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-- mintAssertionFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
-
-- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the server.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
-  "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
-  "mintAssertionClaim": {},
-}
-
-## Commit Final Assertion Message (Commit-Final)
-
-{: #satp-commit-final-message-section}
-
-The purpose of this message is for the client to indicate to the server
-that the client (sender gateway) has completed the extinguishment (burn)
-of the asset in the origin network.
-
-The message MUST contain a standalone claim related
-to the extinguishment of the asset by the client.
-The standalone claim MUST be signed by the client.
-
-This message is sent from the client to the Commit Final Assertion Endpoint at the server.
-
-The message MUST be signed by the client.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-final-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-- burnAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
-
-- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the client.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
-  "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
-  "burnAssertionClaim": {},
-}
-
-
-## Commit-Final Acknowledgement Receipt Message (ACK-Final-Receipt)
-
-{: #satp--final-ack-section}
-The purpose of this message is to indicate to the client that the server has
-completed the assignment of the newly minted asset to
-the intended beneficiary at the destination network.
-
-This message is sent from the server to the Commit Final Receipt Endpoint at the client.
-
-The message MUST be signed by the server.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:ack-commit-final-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-- assignmentAssertionClaimFormat REQUIRED. The default format is JSON, with parts being base64 encoded as needed. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
-
-- assignmentAssertionClaim REQUIRED: The claim or statement by the server that the asset has been assigned by the server to the intended beneficiary.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
-  "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
-  "assignmentAssertionClaim": {},
-}
-
-## Transfer Complete Message
-
-{: #satp-transfer-complete-message-section}
-
-The purpose of this message is for the client to indicate to the server that
-the asset transfer session (identified by sessionId)
-has been completed and no further messages are to be
-expected from the client in regards to this transfer instance.
-
-The message closes the first message of Stage 2 (Transfer Commence Message).
-
-This message is sent from the client to the Transfer Complete Endpoint at the server.
-
-The message MUST be signed by the client.
-
-The parameters of this message consist of the following:
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg.
-
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
-
-- hashPrevMessage REQUIRED. The cryptographic hash of the last message. The default hash algorithm is SHA256.
-
-- hashTransferCommence REQUIRED: The hash of the Transfer Commence message at the start of Stage 2.
-
-Example:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
-  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b",
-}
-
-## Error Message
-
-{: #satp-error-msg-payloads}
-
-The purpose of this message is for either the sender or the receiver gateways to indicate to its peer that an error has occurred within the transfer protocol flow.
-
-The default action upon receiving an error message is the immediate termination of the session.
-
-The error message format and parameters are described in section {{<satp-protocol-errors-section}}.
-
-## Session Abort Message
-
-{: #satp-session-abort-msg-section}
-
-The purpose of this message is to indicate that one of the peer gateways has decided not to proceed with the session. No further messages will be delivered after the abort message.
-
-- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:session-abort-msg.
-
-- sessionId REQUIRED: This is the current session in which the abort occurs.
-
-The effect of session aborts on the state of the asset is discussed below.
-
-
-## SATP Session Resumption
-
-{: #satp-session-resume-section}
-
-Session recovery and resumption is not supported in the current version of the SATP protocol.
-These may be addressed in a future version of SATP, or be defined in a separate specification.
-
-The reader interested in this topic is directed to [BELC] for further discussion.
-
-
-# Error Messages
-
-{: #satp-alert-error-messages}
-
-SATP distinguishes between session termination initiated by the user at the application layer from session termination cased by errors at the SATP protocol layer.
-
-A gateway can transmit an error message at any point in the SATP protocol flow to its peer gateway.
-
-The default action to be taken by the transitting gateway is to terminate the session immediately.
-
-Error messages at the SATP protocol layer is distinct from time-outs due to gateway crashes.
-
-## Session Termination Notification
-
-{: #satp-session-termination-notification}
-
-Session closure initiated at the application layer is not considered to be an error at the SATP protocol layer.
-
-The message type used for application-initiated session termination: session-abort-msg.
-
-The message type used to indicate protocols errors: error-msg.
-
-A gateway can transmit the session abort message at any point in the SATP protocol flow. No further messages will be sent by the gateway.
-
-Any data received after the session termination message MUST be ignored.
-
-## Connection Errors
-
-{: #satp-errors-connection-section}
-
-Errors may occur at the connection layer, independent of the flows at the SATP layer and errors there.
-
-(a) connectionError: There is an error in the TLS session establishment (TLS error codes should be reported-up to the gateway level)
-
-(b) badCertificate: The gateway TLS certificate was corrupt, contained signatures, that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).
-
-Connection errors resulting in the time-out of the session MUST result in the termination of the transfer session.
-In the case of a transfer session termination, gateways SHOULD release its local computing resources and release asset-locks in their respective networks.
-
-## SATP Protocol Errors
-
-{: #satp-protocol-errors-section}
-
-The errors at the SATP level pertain to protocol flow and the information carried within each message. These are enumerated in {{error-code-table}}.
-
-Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
-the execution of the SATP protocol because these identifiers depart from those agreed-upon in Transfer Initialization Claim in the transfer proposal message.
-The validity of these identifiers must be verified by the gateways during set-up stage (Stage-0), which is beyond the scope of the current specification.
-See section {{<satp-Stage0-section}} on the Identity and Asset Verification Stage.
-
-SATP error messages MUST be encoded as Problem Details objects as defined in {{RFC9457}}, with content type `application/problem+json`. The `type` field of the Problem Details object MUST be set to a URN of the form `urn:ietf:params:satp:core:error:<code>`, where `<code>` is the error code from the error code table in section {{<error-code-table}}. The `status` field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.
-
-The parameters of error messages consist of the following:
-
-- messageType REQUIRED: urn:ietf:params:satp:core:msgtype:error-msg
-
-- type REQUIRED: A URI reference identifying the error type causing the rejection, as defined in {{RFC9457}}. MUST be a URN of the form
-`urn:ietf:params:satp:core:error:<code>` where `<code>` is the error code from the SATP error code table (see section {{<error-code-table}}).
-
-- status REQUIRED: The HTTP status code for this error as an integer, as defined in {{RFC9457}}. MUST match the HTTP response status and be consistent with the HTTP Status column of the protocol error codes (see section {{<error-code-table}}).
-
-- title REQUIRED: A short, human-readable summary of the error type, as defined in {{RFC9457}}. SHOULD correspond to the Description
-column of the protocol error codes (see section {{<error-code-table}}).
-
-- detail OPTIONAL: A human-readable explanation specific to this occurrence of the error, as defined in {{RFC9457}}.
-
-- version REQUIRED: SATP protocol Version, as a string "major.minor"; see section {{<satp-protocol-version}}.
-
-This should assist in diagnosing problems when different versions of the standard are used.
-
-- sessionId REQUIRED: A unique identifier chosen by the client to identify the current session.
-
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer. Note that the transferContextId is always included, whereas the instance defined in {{RFC9457}} is optional, but if supplied, must also contain the transferContextId. The transferContextId is used in all messages, whereas instance is specific to errror messages.
-
-- instance OPTIONAL: A URI reference identifying the specific occurrence of the error, as defined in {{RFC9457}}. If supplied, it MUST contain the transferContextId.
-
-- prevMsgType OPTIONAL: The message type of the previous SATP message that triggered the error. This is a SATP-specific extension field (see {{RFC9457}}).
-
-- hashPrevMessage REQUIRED: The cryptographic hash of the last message that caused the rejection to occur. The default hash algorithm is SHA256.
-
-- timestamp REQUIRED: timestamp of this message.
-
-
-Here is an example of the error message body:
-
-{
-  "messageType": "urn:ietf:params:satp:core:msgtype:error-msg",
-  "type": "urn:ietf:params:satp:core:error:err_1.1.11",
-  "status": 422,
-  "title": "invalid digitalAssetId",
-  "version": "1.0",
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "instance": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg"
-  "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-  "timestamp": "2024-10-03T12:02+00Z",
-}
-
-
-## Protocol Errors Codes
-
-{: #error-code-table}
-
-The table below defines the error codes used in SATP protocol messages. The error codes are not registered with IANA and are defined solely
-in this document.
-
-Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
-the execution of the SATP protocol because these identifiers depart from those agreed-upon in Transfer Initialization Claim in the transfer proposal message.
-The validity of these identifiers must be verified by the gateways during set-up stage (Stage-0), which is beyond the scope of the current specification.
-See section {{<satp-Stage0-section}}{: format="counter"} on the Identity and Asset Verification Stage.
-
-In the following table, each entry consists of:
-
-- **Code**: The enumeration string (e.g., err_3.3.1)
-- **Category**: The protocol stage or message type (e.g., Commit Ready errors)
-- **Type**: The error type (e.g., badly formed message)
-- **Description**: A brief description (e.g., mismatch transferContextId)
-- **HTTP Status**: The HTTP status code {{RFC9110}} associated with this error
-
-| Code         | Category                        | Type                  | Description                                  | HTTP Status |
-|--------------|----------------------------------|-----------------------|----------------------------------------------|-------------|
-| err_0.1.1 | General errors | badly formed message | invalid message type | 400 |
-| err_0.1.2 | General errors | authorization error | insufficient permissions | 403 |
-| err_0.1.3 | General errors | badly formed message | bad signature | 422 |
-| err_1.1.1 | Transfer Proposal/Receipt errors | badly formed message | invalid transferContextId | 422 |
-| err_1.1.2 | Transfer Proposal/Receipt errors | badly formed message | invalid sessionId | 422 |
-| err_1.1.3 | Transfer Proposal/Receipt errors | badly formed message | incorrect transferInitClaimFormat | 422 |
-| err_1.1.11 | Transfer Proposal/Receipt errors | badly formed claim | invalid digitalAssetId | 422 |
-| err_1.1.12 | Transfer Proposal/Receipt errors | badly formed claim | invalid assetProfileId | 422 |
-| err_1.1.13 | Transfer Proposal/Receipt errors | badly formed claim | invalid verifiedOriginatorEntityId | 422 |
-| err_1.1.14 | Transfer Proposal/Receipt errors | badly formed claim | invalid verifiedBeneficiaryEntityId | 422 |
-| err_1.1.15 | Transfer Proposal/Receipt errors | badly formed claim | invalid originatorPublicKey | 422 |
-| err_1.1.16 | Transfer Proposal/Receipt errors | badly formed claim | invalid beneficiaryPublicKey | 422 |
-| err_1.1.17 | Transfer Proposal/Receipt errors | badly formed claim | invalid senderGatewaySignaturePublicKey | 422 |
-| err_1.1.18 | Transfer Proposal/Receipt errors | badly formed claim | invalid receiverGatewaySignaturePublicKey | 422 |
-| err_1.1.19 | Transfer Proposal/Receipt errors | badly formed claim | invalid senderGatewayId | 422 |
-| err_1.1.20 | Transfer Proposal/Receipt errors | badly formed claim | invalid recipientGatewayId | 422 |
-| err_1.1.31 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayDefaultSignatureAlgorithm | 415 |
-| err_1.1.32 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockType | 415 |
-| err_1.1.33 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockExpirationTime | 415 |
-| err_1.1.34 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayTlsScheme | 415 |
-| err_1.1.35 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayLoggingProfile | 415 |
-| err_1.1.36 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayAccessControlProfile | 415 |
-| err_1.2.1 | Transfer Proposal/Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.2.2 | Transfer Proposal/Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_1.2.3 | Transfer Proposal/Receipt errors | badly formed message | mismatch hashTransferInitClaim | 404 |
-| err_1.3.1 | Transfer Commence errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.3.2 | Transfer Commence errors | badly formed message | mismatch sessionId | 404 |
-| err_1.3.3 | Transfer Commence errors | badly formed message | mismatch hashTransferInitClaim | 404 |
-| err_1.3.4 | Transfer Commence errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_1.4.1 | ACK Commence errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.4.2 | ACK Commence errors | badly formed message | mismatch sessionId | 404 |
-| err_1.4.3 | ACK Commence errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_2.2.1 | Lock Assertion errors | badly formed message | mismatch transferContextId | 404 |
-| err_2.2.2 | Lock Assertion errors | badly formed message | mismatch sessionId | 404 |
-| err_2.2.3 | Lock Assertion errors | badly formed message | unsupported lockAssertionClaimFormat | 415 |
-| err_2.2.4 | Lock Assertion errors | badly formed message | unsupported lockAssertionExpiration | 415 |
-| err_2.2.5 | Lock Assertion errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_2.2.7 | Lock Assertion errors | semantic error | asset not found | 404 |
-| err_2.2.8 | Lock Assertion errors | semantic error | asset already locked | 409 |
-| err_2.2.9 | Lock Assertion errors | semantic error | asset lock expired | 410 |
-| err_2.4.1 | Lock Assertion Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_2.4.2 | Lock Assertion Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_2.4.3 | Lock Assertion Receipt errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.1.1 | Commit Preparation errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.1.2 | Commit Preparation errors | badly formed message | mismatch sessionId | 404 |
-| err_3.1.3 | Commit Preparation errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.3.1 | Commit Ready errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.3.2 | Commit Ready errors | badly formed message | mismatch sessionId | 404 |
-| err_3.3.3 | Commit Ready errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.3.4 | Commit Ready errors | badly formed message | unsupported mintAssertionFormat | 415 |
-| err_3.5.1 | Commit Final Assertion errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.5.2 | Commit Final Assertion errors | badly formed message | mismatch sessionId | 404 |
-| err_3.5.3 | Commit Final Assertion errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.5.4 | Commit Final Assertion errors | badly formed message | unsupported burnAssertionClaimFormat | 415 |
-| err_3.7.1 | Commit Final Ack Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.7.2 | Commit Final Ack Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_3.7.3 | Commit Final Ack Receipt errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.7.4 | Commit Final Ack Receipt errors | badly formed message | unsupported assignmentAssertionClaimFormat | 415 |
-| err_3.9.1 | Transfer Complete errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.9.2 | Transfer Complete errors | badly formed message | mismatch sessionId | 404 |
-| err_3.9.3 | Transfer Complete errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.9.4 | Transfer Complete errors | badly formed message | mismatch hashTransferCommence | 404 |
-
-## Effectiveness of Session Aborts
-
-{: #satp-abort-effectiveness-section}
-
-The effectiveness of a session-abort message on the state of the asset depends on where the abort message occurs in the SATP protocol flow in Figure 2.
-
-Note that a session-abort message maybe lost and never be received by the peer gateway. Gateways can crash prior to receiving an abort message.
-
-If gateway G2 transmits a session-abort message after gateway G1 performs a lock (msgtype:lock-assert-msg) on the asset in network NW1, the gateway G1 can always unlock the asset and restore its state.
-
-If either gateway G1 or gateway G2 transmits a session-abort message after gateway G1 sends a lock-assert message (msgtype:lock-assert-msg) but before G2 sends the commit ready message (msgtype:commit-ready-msg), the gateway G1 can always unlock the asset and restore its state in network NW1.
-
-Similarly, if either gateway G1 or gateway G2 transmits a session-abort message immediately after gateway G1 sends a commit-prepare message (msgtype:commit-prepare-msg) but before G2 sends the commit ready message (msgtype:commit-ready-msg), the gateway G2 can always reverse the changes made by G2 to NW2 (i.e. reverse the assignment-to-self of the minted asset).
-
-However, an abort message (occurring in either direction) after gateway G1 transmits the commit final message (msgtype:commit-final-msg) will not be effective. This is because G1 has already burned the asset in NW1 and G2 has already minted the asset in NW2 and has legally agreed to assign the asset to the appropriate beneficiary in NW2.
-
-In general, the termination of sessions or aborts occurring before the sender gateway G1 disables (burns) the asset in NW1 (in flow 3.4 in Figure 2) will incur a minimal cost in terms of computing resources or fees on the part of both gateways G1 and G2.
-
-
-# Security Consideration
-
-{: #satp-Security-Consideration-section}
-
-Gateways may be of interest to attackers because they enable the transferal of digital assets across networks and therefore are an important function in the digital economy.
-
-- Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g. CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g. fees charged by network). Denial-of-service attacks by third parties to a run of the protocol may result in the termination of the current run (e.g. time-outs at the SATP layer), and for new attempts to be conducted.
-
-- Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway-operators may take-on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].  Two such crucial points in the message flows are the following: (i) the commit-final-msg, where the sender G1 asserts it has extinguished (burned) the asset in the origin network, and (ii) the ack-prepare-msg where the receiver gateway G2 asserts it is ready to proceed with the final commitment. If gateway G1 intentionally drops the commit-final-msg (commit-final) such that gateway G2 times-out, then G2 may suffer financial loss due to roll-back costs in network NW2. Similarly, if G2 intentionally drops the ack-prepare-msg to signal that it is ready to proceed with the commitment (commit-ready), then gateway G1 may time-out and terminate the protocol run, causing resource waste at G1. Operators of gateways should utlize relevant tools to detect possible dishonest behavior of certain gateways, and select to have their gateways peer with other reliable gateways.
-
-- Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment (TLS1.3) and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway-operator. Implementation of gateways should consider utilizing tamper-resistant hardware to store and manage the relevant keys for gateways operational functions.
-
-- Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such a X509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
-
-- Identification of networks: There needs to be mechanism for gateways to declare or disclose the asset networks it current serves. Combined with strong gateway identification, this allows remote gateways to quickly locate suitable gateways to peer with for the purposes of asset transfers.
-
-
-# IANA Consideration
-
-{: #satp-iana-consideration}
-
-
-The following requests are being made to IANA.
-
-
-## URN Registration
-
-URN:   Request to be assigned by IANA.
-
-Common Name:    urn:ietf:params:satp
-
-Registrant Contact: IESG
-
-Description: The secure asset transfer protocol (SATP) requires message types, error codes, and parameters to be defined within a unique
-namespace to prevent collision.
-
-This specification will use the sub namespace urn:ietf:params:satp:core.
-
-Messages types (section {{<satp-message-types}}) will use the namespace urn:ietf:params:satp:core:msgtype, whereas error codes (section {{<error-code-table}})
-will use the namespace urn:ietf:params:satp:core:error.
-
-## Internet Media Type registration
-
-This specification defines a new Structured Syntax Suffix media type ( see [RFC6838], section 4.2.8):
-
-- Type name: `application/satp+json`
-
-- Suffix:  `+json`
-
-- References: This document
-
-- Encoding considerations:  Same as [RFC8259]
-
-- Interoperability considerations:  None
-
-- Fragment identifier considerations:  Same as [RFC8259]
-
-- Security considerations:  see Section {{<satp-Security-Consideration-section}} of this document
-
-- Contact: SATP WG, sat@ietf.org
-
-- Change controller:  IESG
-
-
-# Acknowledgements
-
-{: #satp-core-contributors}
-
-The authors would like to thank the following people for their input and support:
-
-Andre Augusto,
-Denis Avrilionis,
-Rafael Belchior,
-Alexandru Chiriac,
-Anthony Culligan,
-Claire Facer,
-Martin Gfeller,
-Wes Hardaker,
-David Millman,
-Krishnasuri Narayanam,
-Andy Newton,
-Anais Ofranc,
-Luke Riley,
-John Robotham,
-Orie Steele,
-Yaron Scheffer,
-Peter Somogyvari,
-Weijia Zhang.

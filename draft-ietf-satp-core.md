@@ -247,6 +247,15 @@ The following is some terminology used in the current document, some borrowed fr
   transferred and stored electronically using distributed ledger technology or similar technology {{MICA}}.
 
 - Asset network: A monolithic system or a set of distributed systems that manage digital assets.
+  For brevity of description, the term “asset network” will often be shortened to "network".
+
+- Originator: Person or organization in an origin network seeking
+  the transfer of a digital asset to a beneficiary located in a
+  remote network.
+
+- Beneficiary: Person or organization in an destination network
+  seeking to receive the transfer of a digital asset to from an
+  originator located in a remote network.
 
 - Client application: This is the application employed by a user
   to interact with a gateway.
@@ -267,7 +276,6 @@ The following is some terminology used in the current document, some borrowed fr
   condition of resources (e.g., assets, public keys, etc.)
   accessible to that gateway (e.g., within its asset network or system).
 
-In the remainder of this document, for brevity of description, the term “asset network” will often be shortened to "network".
 
 # The Secure Asset Transfer Protocol
 
@@ -371,7 +379,7 @@ The mandatory fields are determined by the message type exchanged between the tw
 
 All SATP messages exchanged between gateways MUST use the JSON format [RFC8259].
 
-All JSON structures must be in canonical form as described in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
+All JSON structures MUST be in canonical form as described in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
 
 ### Structures encoded as base64 strings
 
@@ -573,15 +581,15 @@ The following properties are required from the transport that carries SATP messa
 - For each SATP session, the secure transport is assumed to have cryptographic binding to the SATP messages within that session.
 - The secure transport is assumed to provide message sequencing, message retransmissions, and replay attack detection.
 
-In this specification, HTTP on top of TLS provides the secure transport. SATP messages are exchanged as HTTP requests
-between peer gateways, using https as the URI scheme.
+In this specification, a secure transfer mechanisms such as HTTPS with TLS no less than 1.3
+provides the transport. SATP messages are exchanged as HTTP requests between peer gateways, using https as the URI scheme.
 
 ## Requests
 
-A gateway MUST use the https POST method to send messages to another gateway.
+A gateway MUST use the POST method to send messages to another gateway.
 
-Gateways MUST support the use of the https POST method to receive messages. It is NOT RECOMMENDED to support the use
-of the https GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
+Gateways MUST support the use of the POST method to receive messages. It is NOT RECOMMENDED to support the use
+of the GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
 
 All successful POST requests return an empty response with HTTP status code 204. Note that the reply from the gateway
 receiving the request is always a separate request to the original sender gateway, rather than a response to the original
@@ -608,9 +616,9 @@ The standard HTTP headers are used. This specification requires no additional he
 The peer gateways in SATP must establish a TLS session between them prior to starting the transfer initiation stage (Stage-0).
 The TLS session continues until the transfer is completed at the end of the commitment establishment stage (Stage-3). The https URI scheme MUST be used.
 
-TLS 1.3 [RFC9846] or later must be used.
+TLS 1.3 [RFC9846] or later MUST be used.
 
-Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server must request a certificate from the HTTP client and validate it [RFC9846, section 4.4.2].
+Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server MUST request a certificate from the HTTP client and validate it [RFC9846, section 4.4.2].
 
 
 ## Channel binding
@@ -632,7 +640,7 @@ If a gateway implements TLS Channel Binding:
   The 32-byte result must be base64 encoded [RFC4648] into a string.
 - for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
 - for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.
-- if there is no match, the receiving gateway must raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
+- if there is no match, the receiving gateway MUST raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
 - if the received request does not contain the field, the receiving gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
 
 If the receiving gateway implements TLS Channel Binding but the sending gateway does not, the receiving gateway MAY still choose to accept
@@ -725,7 +733,7 @@ The types of information required by both the sender and recipient are use-case 
 
 The verifications include, but are not limited to, the following:
 
-- Verification of the gateway signature public key: The sender gateway and recipient gateway must validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X.509 certificates of these keys.
+- Verification of the gateway signature public key: The sender gateway and recipient gateway MUST validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X.509 certificates of these keys.
 
 - Gateway owner verification:
   This is the verification of the identity (e.g., LEI) of the owners of the gateways.
@@ -770,9 +778,9 @@ The Transfer Initialization Claim consists of the following:
 
 - assetLockExpirationTime OPTIONAL: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.
 
-- verifiedOriginatorEntityId REQUIRED: This is the identity data of the originator entity (person or organization) in the origin network. This information must be verified by the sender gateway.
+- verifiedOriginatorEntityId REQUIRED: This is the identity data of the originator entity (person or organization) in the origin network. This information MUST be verified by the sender gateway.
 
-- verifiedBeneficiaryEntityId REQUIRED: This is the identity data of the beneficiary entity (person or organization) in the destination network. This information must be verified by the recipient gateway.
+- verifiedBeneficiaryEntityId REQUIRED: This is the identity data of the beneficiary entity (person or organization) in the destination network. This information MUST be verified by the recipient gateway.
 
 - originatorPublicKey REQUIRED: This is the public key of the asset owner (originator) in the origin network or system.
 
@@ -836,7 +844,7 @@ The gateway capabilities list is as follows:
 - gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) supported by a gateway to sign claims, as a list of strings.
   See section {{<satp-message-signatures}}.
 
-- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field must return an appropriate error and cease the negotiation.
+- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field MUST return an appropriate error and cease the negotiation.
 
 - networkLockExpirationTime REQUIRED: The duration of time (in integer seconds) for a lock to expire in the network.
 
@@ -860,7 +868,7 @@ The purpose of this message is for the sender gateway to initiate an asset trans
 
 The sender gateway transmits a proposal message that carries the claim related to the asset to be transferred. This message MUST be signed by the sender gateway.
 
-This message is sent from the sender gateway to the Transfer Initialization Endpoint at the recipient gateway.
+This message is sent from the sender gateway to the Transfer Initialization endpoint at the recipient gateway.
 
 The parameters of this message consist of the following:
 
@@ -929,7 +937,7 @@ acceptance of the parameters in the claim part of the transfer proposal message.
 
 The message MUST be signed by the recipient gateway.
 
-The message is sent from the recipient gateway to the Transfer Proposal Endpoint at the sender gateway.
+The message is sent from the recipient gateway to the Transfer Proposal endpoint at the sender gateway, as a separate http POST.
 
 The parameters of this message consist of the following:
 
@@ -956,7 +964,7 @@ Here is an example of the message request body:
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-  "timestamp": "2024-10-03T12:02+00Z",
+  "timestamp": "2024-10-03T12:02+00Z"
 }
 
 ## Reject Message
@@ -965,7 +973,10 @@ Here is an example of the message request body:
 
 The purpose of this message is for the recipient gateway to indicate explicit
 rejection of the previous message received from the sender gateway.
-This message can be sent at any time in the session and is taken to mean an immediate termination of the session.
+
+This message can be sent as a separate http POST at any time in the session
+and is taken to mean an immediate termination of the session.
+
 
 The recipient gateway MUST include error details using the Problem Details format defined in {{RFC9457}}
 (see section {{<satp-protocol-errors-section}}).
@@ -979,12 +990,12 @@ The message MUST be signed by the recipient gateway.
 {: #satp-transfer-commence-sec}
 The purpose of this message is for the sender gateway to signal to
 the recipient gateway that the sender gateway is ready to start the transfer of the
-digital asset. This message must be signed by the sender gateway.
+digital asset. This message MUST be signed by the sender gateway.
 
 The sender gateway sends this message as a response to the Transfer Proposal Receipt Message previously
 received from the recipient gateway.
 
-This message is sent by the sender gateway to the Transfer Commence Endpoint at the recipient gateway.
+This message is sent by the sender gateway to the Transfer Commence endpoint at the recipient gateway.
 
 The parameters of this message consist of the following:
 
@@ -1009,7 +1020,7 @@ For example, the sender gateway sends the following request:
     "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
     "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
     "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-    "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66",
+    "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66"
 }
 
 
@@ -1022,7 +1033,7 @@ The purpose of this message is for the recipient gateway to indicate agreement
 to proceed with the asset transfer, based on the artifacts
 found in the previous Transfer Proposal Message.
 
-This message is sent by the recipient gateway to the Transfer Commence Endpoint at the sender gateway.
+This message is sent by the recipient gateway to the Transfer Commence endpoint at the sender gateway, as a separate http POST.
 
 The message MUST be signed by the recipient gateway.
 
@@ -1045,7 +1056,7 @@ An example of a success response could be as follows:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89",
+  "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89"
 }
 
 # Lock Assertion Stage (Stage 2)
@@ -1069,9 +1080,9 @@ network (e.g., to prevent double-spending).
 The format of the claim is dependent on the network or system
 of the sender gateway and is outside the scope of this specification.
 
-This message is sent from the sender gateway to the Lock Assertion Endpoint at the recipient gateway.
+This message is sent from the sender gateway to the Lock Assertion endpoint at the recipient gateway.
 
-The recipient gateway must validate the claim (payload)
+The recipient gateway MUST validate the claim (payload)
 in this message prior to the next step.
 
 The message MUST be signed by the sender gateway.
@@ -1104,7 +1115,7 @@ Example:
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
   "lockAssertionClaim": {},
   "lockAssetionExpiration": "2024-12-23T23:59:59.999Z",
-  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346",
+  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"
 }
 
 ## Lock Assertion Receipt Message
@@ -1114,8 +1125,8 @@ The purpose of this message is for the recipient gateway
 to indicate acceptance of the claim in the lock-assertion message
 delivered by the sender gateway in the previous message.
 
-This message is sent from the recipient gateway to the Assertion Receipt Endpoint
-at the sender gateway.
+This message is sent from the recipient gateway to the Assertion Receipt endpoint
+at the sender gateway, as a separate http POST.
 
 The message MUST be signed by the recipient gateway.
 
@@ -1138,7 +1149,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0",
+  "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0"
 }
 
 # Commitment Preparation and Finalization (Stage 3)
@@ -1170,7 +1181,7 @@ This proof may be required for audit verifications post-event.
 The purpose of this message is for the sender gateway to indicate
 its readiness to begin the commitment of the transfer.
 
-This message is sent from the sender gateway to the Commit Prepare Endpoint at the recipient gateway.
+This message is sent from the sender gateway to the Commit Prepare endpoint at the recipient gateway.
 
 The message MUST be signed by the sender gateway.
 
@@ -1193,7 +1204,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa",
+  "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa"
 }
 
 ## Commit Ready Message (Commit-Ready)
@@ -1205,7 +1216,7 @@ network;
 (ii) that the newly minted asset has been self-assigned to the recipient gateway;
 and (iii) that the recipient gateway is ready to proceed to the next step.
 
-This message is sent from the recipient gateway to the Commit Ready Endpoint at the sender gateway.
+This message is sent from the recipient gateway to the Commit Ready endpoint at the sender gateway, as a separate http POST.
 
 The message MUST be signed by the recipient gateway.
 
@@ -1234,7 +1245,7 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
-  "mintAssertionClaim": {},
+  "mintAssertionClaim": {}
 }
 
 ## Commit Final Assertion Message (Commit-Final)
@@ -1249,7 +1260,7 @@ The message MUST contain a standalone claim related
 to the extinguishment of the asset by the sender gateway.
 The standalone claim MUST be signed by the sender gateway.
 
-This message is sent from the sender gateway to the Commit Final Assertion Endpoint at the recipient gateway.
+This message is sent from the sender gateway to the Commit Final Assertion endpoint at the recipient gateway.
 
 The message MUST be signed by the sender gateway.
 
@@ -1278,7 +1289,7 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
-  "burnAssertionClaim": {},
+  "burnAssertionClaim": {}
 }
 
 
@@ -1289,7 +1300,7 @@ The purpose of this message is to indicate to the sender gateway that the recipi
 completed the assignment of the newly minted asset to
 the intended beneficiary at the destination network.
 
-This message is sent from the recipient gateway to the Commit Final Receipt Endpoint at the sender gateway.
+This message is sent from the recipient gateway to the Commit Final Receipt endpoint at the sender gateway, as a separate http POST.
 
 The message MUST be signed by the recipient gateway.
 
@@ -1319,7 +1330,7 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
-  "assignmentAssertionClaim": {},
+  "assignmentAssertionClaim": {}
 }
 
 ## Transfer Complete Message
@@ -1333,7 +1344,7 @@ expected from the sender gateway regarding this transfer instance.
 
 The message closes the first message of Stage 2 (Transfer Commence Message).
 
-This message is sent from the sender gateway to the Transfer Complete Endpoint at the recipient gateway.
+This message is sent from the sender gateway to the Transfer Complete endpoint at the recipient gateway.
 
 The message MUST be signed by the sender gateway.
 
@@ -1359,7 +1370,7 @@ Example:
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
-  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b",
+  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b"
 }
 
 ## Error Message
@@ -1405,7 +1416,7 @@ A gateway can transmit an error message at any point in the SATP protocol flow t
 
 The default action to be taken by the transmitting gateway is to terminate the session immediately.
 
-Error messages at the SATP protocol layer are distinct from time-outs due to gateway crashes.
+Error messages at the SATP protocol layer are distinct from timeouts (caused by various reasons, such as network failures or gateway crashes).
 
 ## Session Termination Notification
 
@@ -1431,7 +1442,10 @@ Errors may occur at the connection layer, independent of the flows at the SATP l
 
 (b) badCertificate: The gateway TLS certificate was corrupt, contained signatures that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).
 
-Connection errors resulting in the time-out of the session MUST result in the termination of the transfer session.
+Connection errors resulting in the timeout of the session MUST result in the termination of the transfer session.
+
+The gateway experiencing the timeout SHOULD attempt to send a Session Abort Message (see section {{<satp-session-abort-msg-section}}.
+
 In the case of a transfer session termination, gateways SHOULD release their local computing resources and release asset-locks in their respective networks.
 
 ## SATP Protocol Errors
@@ -1442,7 +1456,7 @@ The errors at the SATP level pertain to protocol flow and the information carrie
 
 Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
 the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
-The gateways must verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
+The gateways MUST verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section {{<satp-Stage0-section}} on the Identity and Asset Verification Stage.
 
 SATP error messages MUST be encoded as Problem Details objects as defined in {{RFC9457}}, with content type `application/problem+json`. The `type` field of the Problem Details object MUST be set to a URN of the form `urn:ietf:params:satp:core:error:<code>`, where `<code>` is the error code from the error code table in section {{<error-code-table}}. The `status` field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.
@@ -1469,7 +1483,7 @@ This should assist in diagnosing problems when different versions of the standar
 
 - sessionId REQUIRED: A unique identifier chosen by the sender gateway to identify the current session.
 
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer. Note that the transferContextId is always included, whereas the instance defined in {{RFC9457}} is optional, but if supplied, must also contain the transferContextId. The transferContextId is used in all messages, whereas instance is specific to errror messages.
+- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer. Note that the transferContextId is always included, whereas the instance defined in {{RFC9457}} is optional, but if supplied, MUST also contain the transferContextId. The transferContextId is used in all messages, whereas instance is specific to error messages.
 
 - instance OPTIONAL: A URI reference identifying the specific occurrence of the error, as defined in {{RFC9457}}. If supplied, it MUST contain the transferContextId.
 
@@ -1491,13 +1505,13 @@ Here is an example of the error message body:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "instance": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg"
+  "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
   "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-  "timestamp": "2024-10-03T12:02+00Z",
+  "timestamp": "2024-10-03T12:02+00Z"
 }
 
 
-## Protocol Errors Codes
+## Protocol Error Codes
 
 {: #error-code-table}
 
@@ -1506,7 +1520,7 @@ in this document.
 
 Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
 the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
-The gateways must verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
+The gateways MUST verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section {{<satp-Stage0-section}}{: format="counter"} on the Identity and Asset Verification Stage.
 
 In the following table, each entry consists of:
@@ -1609,7 +1623,7 @@ In general, the termination of sessions or aborts occurring before the sender ga
 
 Gateways may be of interest to attackers because they enable the transfer of digital assets across networks and therefore are an important function in the digital economy.
 
-- Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by the network). Denial-of-service attacks by third parties against a run of the protocol may result in the termination of the current run (e.g., time-outs at the SATP layer) and the need for new attempts to be conducted.
+- Disruptions in transfers and denial of service: Disruptions to a transfer session may cause not only resource waste (e.g., CPU usage), but in some cases may result in financial loss on the part of the gateway operator (e.g., fees charged by the network). Denial-of-service attacks by third parties against a run of the protocol may result in the termination of the current run (e.g., timeouts at the SATP layer) and the need for new attempts to be conducted.
 
 - Dishonest gateways: The SATP protocol requires gateways to sign messages related to the transfer layer, not only to provide message source authentication and integrity but also to maintain honesty on the part of the gateways. Gateway operators may take on legal and financial liabilities in certain jurisdictions by digitally signing messages. Dishonest gateways may intentionally delay the delivery of certain messages or intentionally fail (abort) the protocol run at certain crucial points [ARCH].
 
@@ -1618,7 +1632,7 @@ the asset in the origin network, and (ii) the ack-prepare-msg where the recipien
 
 - Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway operator. Gateway implementations should consider using tamper-resistant hardware to store and manage the keys required for gateway operations.
 
-- Gateway identification: Mechanisms must be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such as X.509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
+- Gateway identification: Mechanisms MUST be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such as X.509 certificates [RFC5280] and Verifiable Credentials [W3CVC] may be applied for gateway identification.
 
 - Identification of networks: There needs to be a mechanism for gateways to declare or disclose the asset networks they currently serve. Combined with strong gateway identification, this allows remote gateways to quickly locate suitable gateways to peer with for the purposes of asset transfers.
 
@@ -1697,4 +1711,5 @@ Kyle Rose,
 Orie Steele,
 Yaron Scheffer,
 Peter Somogyvari,
+Henry Thompson,
 Weijia Zhang.

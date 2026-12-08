@@ -850,8 +850,8 @@ Here is an example representation in JSON format:
 
 ```
 {
-  "gatewayDefaultSignatureAlgorithm": "ES256",
-  "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
+  "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
+  "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
   "networkLockType": "HASH_TIME_LOCK",
   "networkLockExpirationTime": 120
 }
@@ -918,8 +918,8 @@ Here is an example of the message request body (with the public keys in JWK bein
       "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
   },
   "gatewayAndNetworkCapabilities": {
-      "gatewayDefaultSignatureAlgorithm": "ES256",
-      "gatewaySupportedSignatureAlgorithms": ["ES256", "RSA"],
+      "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
+      "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
       "networkLockType": "HASH_TIME_LOCK",
       "networkLockExpirationTime": 120
   }

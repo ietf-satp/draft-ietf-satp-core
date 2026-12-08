@@ -164,6 +164,7 @@ normative:
   RFC9266: RFC9266
   RFC8785: RFC8785
   RFC9864: RFC9864
+  RFC9964: RFC9964
 
 --- abstract
 
@@ -387,16 +388,20 @@ is converted to canonical form [RFC8785] and then encoded as base64 [RFC4648]. B
 
 All SATP messages exchanged between gateways MUST be signed [ECDSA], using the JSON Web Signatures mechanism [RFC7515].
 
-Signature algorithms used by gateways for SATP messages MUST be selected from the JSON Web Algorithms (JWA) specification [RFC7518]
-and SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864].
-The 'alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry MUST be used as the Algorithm Name.
+Signature algorithms used by gateways for SATP messages MUST be selected from the JSON Web Algorithms (JWA)
+specification [RFC7518] and [RFC9964].
 
 The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be used.
 
-The choice of signature algorithm and key-type must be agreed upon between the gateways prior to the commencement of the SATP protocol session.
-The agreed values are then included within the Transfer Initialization Claim body in the Transfer Proposal Message.
 
-All SATP implementations MUST implement at a minimum the ECDSA signature algorithm ES256 and the SHA256 hash function.
+A gateway MUST implement ML-DSA-44 [RFC9964] for signatures. 
+
+When a secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it. 
+
+A gateway MAY support other algorithms. Algorithms SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864]. 
+If gateways support other algorithms, the choice and key-type must be agreed upon between the gateways prior to the commencement
+of the SATP protocol session. The algorithms name ('alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry)
+is included within the Transfer Initialization Claim body in the Transfer Proposal Message.
 
 
 

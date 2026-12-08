@@ -144,7 +144,6 @@ informative:
     target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
     title: Secure Asset Transfer (SAT) Interoperability Architecture
 
-  RFC9334: RFC9334
 
 normative:
   RFC7519: RFC7519
@@ -394,11 +393,11 @@ specification [RFC7518] and [RFC9964].
 The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be used.
 
 
-A gateway MUST implement ML-DSA-44 [RFC9964] for signatures. 
+A gateway MUST implement ML-DSA-44 [RFC9964] for signatures.
 
-When a secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it. 
+When a secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.
 
-A gateway MAY support other algorithms. Algorithms SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864]. 
+A gateway MAY support other algorithms. Algorithms SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864].
 If gateways support other algorithms, the choice and key-type must be agreed upon between the gateways prior to the commencement
 of the SATP protocol session. The algorithms name ('alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry)
 is included within the Transfer Initialization Claim body in the Transfer Proposal Message.
@@ -731,11 +730,6 @@ The verifications include, but are not limited to, the following:
 - Gateway owner verification:
   This is the verification of the identity (e.g., LEI) of the owners of the gateways.
 
-- Gateway device and state validation:
-  This is the device attestation evidence {{RFC9334}}
-  that a gateway must collect and convey to each other,
-  where a verifier is assumed to be available to decode,
-  parse and appraise the evidence.
 
 - Originator and beneficiary identity verification:
   This is the identity and public-key of the entity (originator)

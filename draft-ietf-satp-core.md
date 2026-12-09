@@ -1113,8 +1113,16 @@ Example:
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
-  "lockAssertionClaim": {},
-  "lockAssetionExpiration": "2024-12-23T23:59:59.999Z",
+  "lockAssertionClaim": {
+    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+    "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+    "assetNetworkIdentifier": 1234567,
+    "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "lockStartTime": "2026-11-23T23:59:59Z",
+    "lockDuration": 60,
+    "timestamp": "2026-11-22T23:59:59Z"   
+  },
+  "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",
   "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"
 }
 
@@ -1228,7 +1236,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
+- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the applicaewayIdentifiertion layer.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
@@ -1245,7 +1253,14 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
-  "mintAssertionClaim": {}
+  "mintAssertionClaim": {
+    "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
+    "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+    "assetNetworkIdentifier": 777888999,
+    "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+    "mintTime": "2026-11-22T23:59:59Z",
+    "timestamp": "2026-11-23T23:59:59Z"
+  }
 }
 
 ## Commit Final Assertion Message (Commit-Final)
@@ -1289,7 +1304,14 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
-  "burnAssertionClaim": {}
+  "burnAssertionClaim": {
+    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+    "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+    "assetNetworkIdentifier": 1234567,
+    "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "burnTime": "2026-11-22T23:59:59Z",
+    "timestamp": "2026-11-23T23:59:59Z"
+  }
 }
 
 
@@ -1330,7 +1352,15 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
-  "assignmentAssertionClaim": {}
+  "assignmentAssertionClaim": {
+    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+    "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+    "assetNetworkIdentifier": 777888999,
+    "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+    "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+    "assignmentTime": "2026-11-20T23:59:59Z",
+    "timestamp": "2026-11-22T23:59:59Z"
+  }
 }
 
 ## Transfer Complete Message

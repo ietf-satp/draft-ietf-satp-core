@@ -1120,7 +1120,7 @@ Example:
     "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     "lockStartTime": "2026-11-23T23:59:59Z",
     "lockDuration": 60,
-    "timestamp": "2026-11-22T23:59:59Z"   
+    "timestamp": "2026-11-22T23:59:59Z"
   },
   "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",
   "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"

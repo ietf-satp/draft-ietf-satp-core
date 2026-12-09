@@ -548,11 +548,11 @@ SATP gateways may be providing service to multiple types of asset networks, each
 
 The origin network and the destination network may in fact utilize distinct asset locking mechanisms, and the types of mechanisms to immobilize (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of the asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.
 
-Currently, the most common types of mechanisms (NetworkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
+Currently, the most common types of mechanisms (networkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
 
 Some examples of the use of lock mechanisms are as follows: Bitcoin [BTC] utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum [ETH] uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple [XRP] use Hashed Time-lock in their contracts (HTLC).
 
-The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work.
+The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format.
 
 
 ### Lock assertion Claim Format
@@ -844,9 +844,9 @@ The gateway capabilities list is as follows:
 - gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) supported by a gateway to sign claims, as a list of strings.
   See section {{<satp-message-signatures}}.
 
-- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field MUST return an appropriate error and cease the negotiation.
+- networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field MUST return an appropriate error and cease the negotiation. Note that the networkLockType may be different between networks, as the locking mechanism is local to the network (see section {{<lock-mechanism}}).
 
-- networkLockExpirationTime REQUIRED: The duration of time (in integer seconds) for a lock to expire in the network.
+- networkLockExpirationTime OPTIONAL: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.
 
 Here is an example representation in JSON format:
 
@@ -1082,8 +1082,7 @@ of the sender gateway and is outside the scope of this specification.
 
 This message is sent from the sender gateway to the Lock Assertion endpoint at the recipient gateway.
 
-The recipient gateway MUST validate the claim (payload)
-in this message prior to the next step.
+The recipient gateway MUST validate the claim (payload) in this message prior to the next step.
 
 The message MUST be signed by the sender gateway.
 
@@ -1101,7 +1100,7 @@ The parameters of this message consist of the following:
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 
-- lockAssertionExpiration REQUIRED. The expiration date and time {{DATETIME}} of the lock or escrow upon the asset on the origin network.
+- lockAssertionExpiration OPTIONAL. The expiration date and time {{DATETIME}} of the lock or escrow upon the asset on the origin network.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 

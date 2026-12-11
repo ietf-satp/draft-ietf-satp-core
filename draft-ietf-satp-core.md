@@ -584,6 +584,8 @@ The following properties are required from the transport that carries SATP messa
 In this specification, a secure transfer mechanisms such as HTTPS with TLS no less than 1.3
 provides the transport. SATP messages are exchanged as HTTP requests between peer gateways, using https as the URI scheme.
 
+While the protocol could be adapted to other transports (such as gRPC), this is outside the scope of this specification.
+
 ## Requests
 
 A gateway MUST use the POST method to send messages to another gateway.

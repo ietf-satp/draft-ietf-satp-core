@@ -516,6 +516,8 @@ The sender gateway provides this value to the recipient gateway.
 
 ### Client Credential Types Supported by Gateways
 
+{: #client-credentials}
+
 SATP Gateways MUST support JSON Web Tokens (JWT) [RFC7519] with OAUth 2.0 [RFC6749] as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).
 
 A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g., a config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.
@@ -609,7 +611,8 @@ All SATP messages exchanged between gateways MUST use the JSON format [RFC8259],
 
 ### Headers
 
-The standard HTTP headers are used. This specification requires no additional headers.
+The standard HTTP headers are used, as well as the headers required for OAuth2 and JWT, as described in section {{<client-credentials}}.
+No additional headers are required by this specification. 
 
 ## Secure channel
 

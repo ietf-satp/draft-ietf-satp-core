@@ -818,6 +818,7 @@ The Transfer Initialization Claim consists of the following:
 
 Here is an example representation in JSON format (with the public keys in JWK being replaced with hexadecimal for brevity):
 
+~~~
 {
   "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
   "assetProfileId": "38561",
@@ -836,6 +837,7 @@ Here is an example representation in JSON format (with the public keys in JWK be
   "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
   "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
 }
+~~~
 
 ## Conveyance of Gateway and Network Capabilities
 

@@ -320,7 +320,7 @@ The Client (application) interacts with its local gateway (G1) over an interface
 
 A gateway G1 can initiate an Asset Transfer on behalf of the originator. It will be referred to as the sender gateway or G1 in this specification, whereas the gateway G2
 at the transfer's destination network (NW2) is referred to as recipient gateway. Each gateway may be a sender or recipient, but the role is fixed for an Asset Transfer
-once it is started. 
+once it is started.
 
 Gateways interact with each other over a gateway interface (API2). A given gateway may be required to access resources that are not located in network NW1 or network NW2. Access to these types of resources is performed over an off-network interface (API3).
 

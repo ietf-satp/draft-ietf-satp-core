@@ -318,11 +318,16 @@ The current document pertains to the interaction between gateways through API2 {
 The model for SATP is shown in Figure 1 {{ARCH}}.
 The Client (application) interacts with its local gateway (G1) over an interface (API1) in order to provide instructions to the gateway with regard to actions on assets and related resources located in the local system or network (NW1).
 
+A gateway G1 can initiate an Asset Transfer on behalf of the originator. It will be referred to as the sender gateway or G1 in this specification, whereas the gateway G2
+at the transfer's destination network (NW2) is referred to as recipient gateway. Each gateway may be a sender or recipient, but the role is fixed for an Asset Transfer
+once it is started. 
+
 Gateways interact with each other over a gateway interface (API2). A given gateway may be required to access resources that are not located in network NW1 or network NW2. Access to these types of resources is performed over an off-network interface (API3).
 
 ## Required Gateway Operations on Asset Networks
 
-Gateways are assumed to have the capabilities to lock, unlock, burn, and mint assets in the asset network that they serve.
+Gateways are assumed to have the capabilities to lock, unlock, burn, and mint assets in the asset network that they serve. These mechanisms are specific to a network and may or may not be the same as the mechanisms of the other network.
+
 See section {{<lock-mechanism}} for the locking mechanism.
 
 
@@ -330,7 +335,7 @@ See section {{<lock-mechanism}} for the locking mechanism.
 
 {: #satp-flowtypes}
 
-The SATP protocol defines three (3) stages for a unidirectional asset transfer:
+The SATP protocol defines three stages for a unidirectional asset transfer:
 
 - Transfer Initiation stage (Stage-1): These flows deal with commencing a transfer from one gateway to another. In this stage, the sender gateway delivers a proposal containing the parameters agreed upon in Stage-0.
 
@@ -645,10 +650,10 @@ If a gateway implements TLS Channel Binding:
   The 32-byte result must be base64 encoded [RFC4648] into a string.
 - for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
 - for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.
-- if there is no match, the receiving gateway MUST raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
-- if the received request does not contain the field, the receiving gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
+- if there is no match, the recipient gateway MUST raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
+- if the received request does not contain the field, the recipient gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.
 
-If the receiving gateway implements TLS Channel Binding but the sending gateway does not, the receiving gateway MAY still choose to accept
+If the recipient gateway implements TLS Channel Binding but the sending gateway does not, the recipient gateway MAY still choose to accept
 the request, bypassing TLS Channel Binding.
 
 

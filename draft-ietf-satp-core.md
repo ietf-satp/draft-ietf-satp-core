@@ -818,7 +818,7 @@ The Transfer Initialization Claim consists of the following:
 
 Here is an example representation in JSON format (with the public keys in JWK being replaced with hexadecimal for brevity):
 
-~~~
+~~~ json
 {
   "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
   "assetProfileId": "38561",
@@ -862,14 +862,14 @@ The gateway capabilities list is as follows:
 
 Here is an example representation in JSON format:
 
-```
+~~~ json
 {
   "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
   "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
   "networkLockType": "HASH_TIME_LOCK",
   "networkLockExpirationTime": 120
 }
-```
+~~~
 
 
 ## Transfer Proposal Message
@@ -903,7 +903,7 @@ The parameters of this message consist of the following:
 
 Here is an example of the message request body (with the public keys in JWK being replaced with hexadecimal for brevity):
 
-```
+~~~ json
 {
   "version": "1.0",
   "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
@@ -938,7 +938,7 @@ Here is an example of the message request body (with the public keys in JWK bein
       "networkLockExpirationTime": 120
   }
 }
-```
+~~~
 
 ## Transfer Proposal Receipt Message
 
@@ -969,6 +969,7 @@ The parameters of this message consist of the following:
 
 Here is an example of the message request body:
 
+~~~ json
 {
   "version": "1.0",
   "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
@@ -978,6 +979,7 @@ Here is an example of the message request body:
   "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
   "timestamp": "2024-10-03T12:02+00Z"
 }
+~~~
 
 ## Reject Message
 
@@ -1026,6 +1028,7 @@ The parameters of this message consist of the following:
 
 For example, the sender gateway sends the following request:
 
+~~~ json
 {
     "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
     "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1034,7 +1037,7 @@ For example, the sender gateway sends the following request:
     "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
     "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66"
 }
-
+~~~
 
 {: #transfer-commence-sec-example}
 
@@ -1063,6 +1066,7 @@ The parameters of this message consist of the following:
 
 An example of a success response could be as follows:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1070,6 +1074,7 @@ An example of a success response could be as follows:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89"
 }
+~~~
 
 # Lock Assertion Stage (Stage 2)
 
@@ -1118,6 +1123,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1136,6 +1142,7 @@ Example:
   "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",
   "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"
 }
+~~~
 
 ## Lock Assertion Receipt Message
 
@@ -1163,6 +1170,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1170,6 +1178,7 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0"
 }
+~~~
 
 # Commitment Preparation and Finalization (Stage 3)
 
@@ -1218,6 +1227,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1225,6 +1235,7 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa"
 }
+~~~
 
 ## Commit Ready Message (Commit-Ready)
 
@@ -1257,6 +1268,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1273,6 +1285,7 @@ Example:
     "timestamp": "2026-11-23T23:59:59Z"
   }
 }
+~~~
 
 ## Commit Final Assertion Message (Commit-Final)
 
@@ -1308,6 +1321,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1324,6 +1338,7 @@ Example:
     "timestamp": "2026-11-23T23:59:59Z"
   }
 }
+~~~
 
 
 ## Commit-Final Acknowledgement Receipt Message (ACK-Final-Receipt)
@@ -1356,6 +1371,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1373,6 +1389,7 @@ Example:
     "timestamp": "2026-11-22T23:59:59Z"
   }
 }
+~~~
 
 ## Transfer Complete Message
 
@@ -1405,6 +1422,7 @@ The parameters of this message consist of the following:
 
 Example:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1413,6 +1431,7 @@ Example:
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b"
 }
+~~~
 
 ## Error Message
 
@@ -1537,6 +1556,7 @@ This should assist in diagnosing problems when different versions of the standar
 
 Here is an example of the error message body:
 
+~~~ json
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:error-msg",
   "type": "urn:ietf:params:satp:core:error:err_1.1.11",
@@ -1550,6 +1570,7 @@ Here is an example of the error message body:
   "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
   "timestamp": "2024-10-03T12:02+00Z"
 }
+~~~
 
 
 ## Protocol Error Codes

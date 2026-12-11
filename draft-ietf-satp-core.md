@@ -612,7 +612,7 @@ All SATP messages exchanged between gateways MUST use the JSON format [RFC8259],
 ### Headers
 
 The standard HTTP headers are used, as well as the headers required for OAuth2 and JWT, as described in section {{<client-credentials}}.
-No additional headers are required by this specification. 
+No additional headers are required by this specification.
 
 ## Secure channel
 

@@ -564,7 +564,7 @@ The exact definitions of these asset locking mechanisms are network-dependent an
 
 ### Lock Assertion Claim Format
 
-{: #lock-assertion}
+{: #lock-assertion-claim-format}
 
 This is the format of the claim regarding the state of the asset in the origin network.
 The default format is JSON.
@@ -1116,7 +1116,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion-claim-format}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 

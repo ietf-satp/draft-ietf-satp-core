@@ -1033,12 +1033,12 @@ For example, the sender gateway sends the following request:
 
 ~~~ json
 {
-    "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
-    "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
-    "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
-    "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-    "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-    "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66"
+  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
+  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
+  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
+  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
+  "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66"
 }
 ~~~
 
@@ -1134,13 +1134,13 @@ Example:
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
   "lockAssertionClaim": {
-    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-    "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
-    "assetNetworkIdentifier": 1234567,
-    "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-    "lockStartTime": "2026-11-23T23:59:59Z",
-    "lockDuration": 60,
-    "timestamp": "2026-11-22T23:59:59Z"
+      "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "assetNetworkIdentifier": 1234567,
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "lockStartTime": "2026-11-23T23:59:59Z",
+      "lockDuration": 60,
+      "timestamp": "2026-11-22T23:59:59Z"
   },
   "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",
   "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"
@@ -1280,12 +1280,12 @@ Example:
   "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
   "mintAssertionClaim": {
-    "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
-    "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
-    "assetNetworkIdentifier": 777888999,
-    "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
-    "mintTime": "2026-11-22T23:59:59Z",
-    "timestamp": "2026-11-23T23:59:59Z"
+      "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
+      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "assetNetworkIdentifier": 777888999,
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+      "mintTime": "2026-11-22T23:59:59Z",
+      "timestamp": "2026-11-23T23:59:59Z"
   }
 }
 ~~~
@@ -1333,12 +1333,12 @@ Example:
   "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
   "burnAssertionClaim": {
-    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-    "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
-    "assetNetworkIdentifier": 1234567,
-    "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-    "burnTime": "2026-11-22T23:59:59Z",
-    "timestamp": "2026-11-23T23:59:59Z"
+      "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "assetNetworkIdentifier": 1234567,
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "burnTime": "2026-11-22T23:59:59Z",
+      "timestamp": "2026-11-23T23:59:59Z"
   }
 }
 ~~~
@@ -1383,13 +1383,13 @@ Example:
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
   "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
   "assignmentAssertionClaim": {
-    "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-    "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
-    "assetNetworkIdentifier": 777888999,
-    "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
-    "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
-    "assignmentTime": "2026-11-20T23:59:59Z",
-    "timestamp": "2026-11-22T23:59:59Z"
+      "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "assetNetworkIdentifier": 777888999,
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+      "assignmentTime": "2026-11-20T23:59:59Z",
+      "timestamp": "2026-11-22T23:59:59Z"
   }
 }
 ~~~

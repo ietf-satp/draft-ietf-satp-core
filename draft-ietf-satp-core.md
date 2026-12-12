@@ -157,7 +157,7 @@ normative:
   RFC4648: RFC4648
   DATETIME: RFC3339
   RFC9110: RFC9110
-  RFC5280: RFC5280
+  RFC5280: RFC52806
   RFC9457: RFC9457
   RFC6838: RFC6838
   RFC9266: RFC9266
@@ -601,7 +601,7 @@ While the protocol could be adapted to other transports (such as gRPC), this is 
 A gateway MUST use the POST method to send messages to another gateway.
 
 Gateways MUST support the use of the POST method to receive messages. It is NOT RECOMMENDED to support the use
-of the GET method, because the messages may change the state of the protocol and are not idempotent [RFC 9110].
+of the GET method, because the messages may change the state of the protocol and are not idempotent [RFC9110].
 
 All successful POST requests return an empty response with HTTP status code 204. Note that the reply from the gateway
 receiving the request is always a separate request to the original sender gateway, rather than a response to the original
@@ -631,7 +631,7 @@ The TLS session continues until the transfer is completed at the end of the comm
 
 TLS 1.3 [RFC9846] or later MUST be used.
 
-Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server MUST request a certificate from the HTTP client and validate it [RFC9846, section 4.4.2].
+Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server MUST request a certificate from the HTTP client and validate it ([RFC9846], section 4.4.2]).
 
 
 ## Channel binding

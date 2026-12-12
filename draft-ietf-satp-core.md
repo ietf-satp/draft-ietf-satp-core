@@ -564,6 +564,8 @@ The exact definitions of these asset locking mechanisms are network-dependent an
 
 ### Lock Assertion Claim Format
 
+{: #lock-assertion}
+
 This is the format of the claim regarding the state of the asset in the origin network.
 The default format is JSON.
 
@@ -571,8 +573,6 @@ If the sender gateway offers multiple choices of other formats to the recipient 
 the selection must occur prior to the establishment of the session.
 
 ### Lock Assertion Claim
-
-{: #lock-assertion}
 
 The actual encoded JSON string representation of the claim using the
 format as specified by the corresponding Lock Assertion Claim Format value.

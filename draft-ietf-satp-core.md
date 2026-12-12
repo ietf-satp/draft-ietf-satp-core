@@ -563,6 +563,9 @@ The exact definitions of these asset locking mechanisms are network-dependent an
 
 
 ### Lock assertion Claim Format
+
+{: #lock-assertion-claim}
+
 This is the format of the claim regarding the state of the asset in the origin network.
 The default format is JSON.
 
@@ -1113,7 +1116,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- lockAssertionClaimFormat REQUIRED. The default format described in section  is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion-claim}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 
@@ -1258,7 +1261,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the applicaewayIdentifiertion layer.
+- transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
@@ -1739,7 +1742,7 @@ This specification defines a new Structured Syntax Suffix media type ( see [RFC6
 
 - Fragment identifier considerations:  Same as [RFC8259]
 
-- Security considerations:  see Section {{<satp-Security-Consideration-section}} of this document
+- Security considerations:  see section {{<satp-Security-Consideration-section}} of this document
 
 - Contact: SATP WG, sat@ietf.org
 

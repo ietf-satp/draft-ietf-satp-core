@@ -562,9 +562,7 @@ Some examples of the use of lock mechanisms are as follows: Bitcoin [BTC] utiliz
 The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format.
 
 
-### Lock assertion Claim Format
-
-{: #lock-assertion-claim}
+### Lock Assertion Claim Format
 
 This is the format of the claim regarding the state of the asset in the origin network.
 The default format is JSON.
@@ -572,7 +570,9 @@ The default format is JSON.
 If the sender gateway offers multiple choices of other formats to the recipient gateway,
 the selection must occur prior to the establishment of the session.
 
-### Lock assertion Claim
+### Lock Assertion Claim
+
+{: #lock-assertion}
 
 The actual encoded JSON string representation of the claim using the
 format as specified by the corresponding Lock Assertion Claim Format value.
@@ -1116,7 +1116,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion-claim}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
 - lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
 

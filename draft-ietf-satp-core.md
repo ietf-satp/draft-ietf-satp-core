@@ -413,7 +413,7 @@ The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be us
 
 A gateway MUST implement ML-DSA-44 [RFC9964] for signatures.
 
-A Gateway MUST implement SHAKE256 [FIPS-202] with a 64 byte digest for all hashes in this specification.
+A Gateway MUST implement SHAKE256 [FIPS-202] with a 64 byte hexadecimal digest for all hashes in this specification.
 
 When a more secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.
 

@@ -165,6 +165,12 @@ normative:
   RFC9864: RFC9864
   RFC9964: RFC9964
 
+  FIPS-202:
+    author: National Institute of Standards and Technology (U.S.)
+    date: August 2015
+    target: https://doi.org/10.6028/nist.fips.202
+    title: SHA-3 standard - permutation-based hash and extendable-output functions
+
 --- abstract
 
 This memo describes the Secure Asset Transfer Protocol (SATP) for digital assets. SATP is a protocol that operates between two gateways and transfers a digital asset from one gateway to another, each representing its corresponding digital asset network. The protocol establishes a secure channel between the endpoints and implements a 2-phase commit (2PC) to ensure the properties of transfer atomicity, consistency, isolation, and durability.
@@ -408,7 +414,9 @@ The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be us
 
 A gateway MUST implement ML-DSA-44 [RFC9964] for signatures.
 
-When a secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.
+A Gateway MUST implement SHAKE256 [FIPS-202] with a 64 byte digest for all hashes in this specification.
+
+When a more secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.
 
 A gateway MAY support other algorithms. Algorithms SHOULD be restricted to "Fully-Specified Algorithms" as defined in [RFC9864].
 If gateways support other algorithms, the choice and key-type must be agreed upon between the gateways prior to the commencement

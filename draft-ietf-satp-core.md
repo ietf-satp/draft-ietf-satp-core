@@ -166,10 +166,9 @@ normative:
   RFC9964: RFC9964
 
   FIPS-202:
-    author: National Institute of Standards and Technology (U.S.)
     date: August 2015
     target: https://doi.org/10.6028/nist.fips.202
-    title: SHA-3 standard - permutation-based hash and extendable-output functions
+    title: NIST - SHA-3 standard - permutation-based hash and extendable-output functions
 
 --- abstract
 

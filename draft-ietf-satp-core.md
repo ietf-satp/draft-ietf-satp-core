@@ -236,7 +236,7 @@ An example of credentials includes X.509 certificates.
 {: #conventions}
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL"
 in this document are to be interpreted as described in RFC 2119 {{REQ-LEVEL}}.
 
 In this document, these words will appear with that interpretation
@@ -332,7 +332,7 @@ Gateways interact with each other over a gateway interface (API2). A given gatew
 
 ## Required Gateway Operations on Asset Networks
 
-Gateways are assumed to have the capabilities to lock, unlock, burn, and mint assets in the asset network that they serve. These mechanisms are specific to a network and may or may not be the same as the mechanisms of the other network.
+Gateways are assumed to have the capabilities to lock, unlock, burn, mint, and assign assets in the asset network that they serve. These mechanisms are specific to a network and may or may not be the same as the mechanisms of the other network.
 
 See section {{<lock-mechanism}} for the locking mechanism.
 
@@ -457,15 +457,15 @@ namespace urn:ietf:params:satp (see section {{<satp-iana-consideration}}):
 
 - lock-assert-msg: Sender gateway has performed the lock of the asset in the origin network.
 
-- assertion-receipt-msg: recipient gateway acknowledges receiving the signed lock-assert-msg.
+- assertion-receipt-msg: Recipient gateway acknowledges receiving the signed lock-assert-msg.
 
 - commit-prepare-msg: Sender gateway requests the start of the commitment stage.
 
-- ack-prepare-msg: recipient gateway acknowledges receiving the previous commit-prepare-msg and agrees to start the commitment stage.
+- ack-prepare-msg: Recipient gateway acknowledges receiving the previous commit-prepare-msg and agrees to start the commitment stage.
 
 - commit-final-msg: Sender gateway has performed the extinguishment (burn) of the asset in the origin network.
 
-- ack-commit-final-msg: recipient gateway acknowledges receiving the signed commit-final-msg and has performed the asset creation and assignment in the destination network.
+- ack-commit-final-msg: Recipient gateway acknowledges receiving the signed commit-final-msg and has performed the asset creation and assignment in the destination network.
 
 - commit-transfer-complete-msg: Sender gateway indicates closure of the current transfer session.
 
@@ -547,13 +547,13 @@ The mechanisms to establish the gateway identifier or the operator identifier ar
 
 ### Payload Hash
 
-This is the hash of the current message payload. This is utilized in some crucial messages within the SATP message flows to detect errors or attacks, where the payload-hash of the previously received message (from a sender gateway) is included in the response message to that sender gateway.
+This is the hash (digest) of the current message payload. This is utilized in some crucial messages within the SATP message flows to detect errors or attacks, where the payload-hash of the previously received message (from a sender gateway) is included in the response message to that sender gateway.
 
 For example, the hash of the Transfer Proposal message from the sender gateway is included in the Transfer Commence message.
 Similarly, the hash of the lock-assertion message (from the gateway at the origin network) is included in the
 Lock Assertion Receipt Message (sent in response by the gateway at the destination network).
 
-See section {{<satp-message-signatures}} for the hash algorithms supported.
+See section {{<satp-message-signatures}} for the hash algorithm that MUST be used.
 
 ### Asset Lock Mechanism within a Network
 
@@ -659,7 +659,7 @@ If a gateway implements TLS Channel Binding:
 
 - the gateway must use the tls-exporter with label "EXPORTER-Channel-Binding" and no context value to obtain the Exported Keying Material (EKM).
   The 32-byte result must be base64 encoded [RFC4648] into a string.
-- for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload
+- for each request being sent, it must include the EKM as the 'tlsUniqueSession' field in the JSON payload.
 - for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.
 - if there is no match, the recipient gateway MUST raise an err_0.1.4 error (section {{<error-code-table}}) and terminate the connection.
 - if the received request does not contain the field, the recipient gateway MAY raise an err_0.1.5 error (section {{<error-code-table}}) and terminate the connection.

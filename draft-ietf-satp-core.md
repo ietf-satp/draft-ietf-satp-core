@@ -144,6 +144,8 @@ informative:
     target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
     title: Secure Asset Transfer (SAT) Interoperability Architecture
 
+    RFC8785: RFC8785
+
 
 normative:
   RFC7519: RFC7519
@@ -161,7 +163,6 @@ normative:
   RFC9457: RFC9457
   RFC6838: RFC6838
   RFC9266: RFC9266
-  RFC8785: RFC8785
   RFC9864: RFC9864
   RFC9964: RFC9964
 
@@ -252,7 +253,7 @@ The following is some terminology used in the current document, some borrowed fr
   transferred and stored electronically using distributed ledger technology or similar technology {{MICA}}.
 
 - Asset network: A monolithic system or a set of distributed systems that manage digital assets.
-  For brevity of description, the term “asset network” will often be shortened to "network".
+  For brevity of description, the term "asset network" will often be shortened to "network".
 
 - Originator: Person or organization in an origin network seeking
   the transfer of a digital asset to a beneficiary located in a

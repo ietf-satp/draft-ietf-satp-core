@@ -1273,7 +1273,7 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
-- mintAssertionFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
+- mintAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
 - mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway, as JSON structure.
 
@@ -1532,7 +1532,7 @@ See section {{<satp-Stage0-section}} on the Identity and Asset Verification Stag
 
 SATP error messages MUST be encoded as Problem Details objects as defined in {{RFC9457}}, with content type `application/problem+json`. The `type` field of the Problem Details object MUST be set to a URN of the form `urn:ietf:params:satp:core:error:<code>`, where `<code>` is the error code from the error code table in section {{<error-code-table}}. The `status` field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.
 
-Error messages are not signed, and there is no channel binding, so that signature and channel binding issues can always be reported.
+Error messages are not signed, and there is no channel binding, so signature and channel binding issues can always be reported.
 
 The parameters of error messages consist of the following:
 
@@ -1657,7 +1657,7 @@ In the following table, each entry consists of:
 | err_3.3.1 | Commit Ready errors | badly formed message | mismatch transferContextId | 404 |
 | err_3.3.2 | Commit Ready errors | badly formed message | mismatch sessionId | 404 |
 | err_3.3.3 | Commit Ready errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.3.4 | Commit Ready errors | badly formed message | unsupported mintAssertionFormat | 415 |
+| err_3.3.4 | Commit Ready errors | badly formed message | unsupported mintAssertionClaimFormat | 415 |
 | err_3.5.1 | Commit Final Assertion errors | badly formed message | mismatch transferContextId | 404 |
 | err_3.5.2 | Commit Final Assertion errors | badly formed message | mismatch sessionId | 404 |
 | err_3.5.3 | Commit Final Assertion errors | badly formed message | mismatch hashPrevMessage | 404 |

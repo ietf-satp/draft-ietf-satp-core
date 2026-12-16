@@ -332,9 +332,11 @@ Gateways interact with each other over a gateway interface (API2). A given gatew
 
 ## Required Gateway Operations on Asset Networks
 
+{: #required-gw-ops}
+
 Gateways are assumed to have the capabilities to lock, unlock, burn, mint, and assign assets in the asset network that they serve. These mechanisms are specific to a network and may or may not be the same as the mechanisms of the other network.
 
-See section {{<lock-mechanism}} for the locking mechanism.
+See section {{<lock-mechanism}} for the locking mechanism and section {{<assertion-claims}} for the assertion claims.
 
 
 ## Stages of the Protocol
@@ -570,20 +572,25 @@ Some examples of the use of lock mechanisms are as follows: Bitcoin [BTC] utiliz
 The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format.
 
 
-### Lock Assertion Claim Format
+### Assertion Claims and Formats
 
+{: #assertion-claims}
 
-This is the format of the claim regarding the state of the asset in the origin network.
-The default format is JSON.
+A gateway must provide a claim regarding the state of the asset in the origin network after the following operations (see section {{<required-gw-ops}}):
 
-If the sender gateway offers multiple choices of other formats to the recipient gateway,
+- Lock
+- Burn
+- Mint
+- Assignment
+
+The format of the assertion claim is specific to the network and is outside the scope of this specification.
+Each gateway MUST provide a format that uses JSON [RFC8259]. This default format is denoted as '\<OP\>_ASSERTION_CLAIM_FORMAT_1',
+where '\<OP\>' is specific to the operation.
+
+A gateway MUST parse an assertion claim it receives but is NOT REQUIRED to validate it or to process its contents.
+
+If the sender gateway offers other formats to the recipient gateway,
 the selection must occur prior to the establishment of the session.
-
-### Lock Assertion Claim
-
-The actual encoded JSON string representation of the claim using the
-format as specified by the corresponding Lock Assertion Claim Format value.
-
 
 
 # Transport Considerations: HTTP
@@ -904,7 +911,7 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- transferInitClaimFormat REQUIRED: The default format described in section {{<satp-stage1-init-claim}} is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
+- transferInitClaimFormat REQUIRED: The default JSON format described in section {{<satp-stage1-init-claim}} is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".
 
 - transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer. See {{<satp-stage1-init-claim}}.
 
@@ -1099,17 +1106,14 @@ has been locked or disabled and is under the control of the sender gateway.
 
 {: #satp-lock-assertion-message-sec}
 
-The purpose of this message is for the sender gateway to
-convey a signed claim to the recipient gateway declaring that the asset in
+The purpose of this message is for the sender gateway to the Lock Assertion endpoint at the recipient gateway
+to convey a signed claim declaring that the asset in
 question has been locked or escrowed by the sender gateway in the origin
 network (e.g., to prevent double-spending).
 
 The format of the claim is dependent on the network or system
 of the sender gateway and is outside the scope of this specification.
-
-This message is sent from the sender gateway to the Lock Assertion endpoint at the recipient gateway.
-
-The recipient gateway MUST validate the claim (payload) in this message prior to the next step.
+See section {{<assertion-claims}}. The recipient gateway MUST process the claim (payload) prior to the next step.
 
 The message MUST be signed by the sender gateway.
 
@@ -1123,9 +1127,9 @@ The parameters of this message consist of the following:
 
 - tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section {{<tls-channel-binding}}.
 
-- lockAssertionClaimFormat REQUIRED. The default format described in section {{<lock-assertion-claim-format}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
+- lockAssertionClaimFormat REQUIRED. The default format described in section {{<assertion-claims}} is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".
 
-- lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway.
+- lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway (see section {{<assertion-claims}}).
 
 - lockAssertionExpiration OPTIONAL. The expiration date and time {{DATETIME}} of the lock or escrow upon the asset on the origin network.
 
@@ -1272,9 +1276,9 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
-- mintAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
+- mintAssertionClaimFormat REQUIRED. The default format described in section {{<assertion-claims}} is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".
 
-- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway, as JSON structure.
+- mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway (see section {{<assertion-claims}}).
 
 Example:
 
@@ -1325,9 +1329,9 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
-- burnAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
+- burnAssertionClaimFormat REQUIRED. The default format described in section {{<assertion-claims}} is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".
 
-- burnAssertionClaim REQUIRED: The burn assertion signed claim or statement by the sender gateway, as JSON structure.
+- burnAssertionClaim REQUIRED: The burn assertion claim or statement by the sender gateway (see section {{<assertion-claims}}).
 
 Example:
 
@@ -1374,10 +1378,10 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section {{<satp-message-signatures}}.
 
-- assignmentAssertionClaimFormat REQUIRED. The default format is JSON. The default format is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
+- assignmentAssertionClaimFormat REQUIRED. The default format described in section {{<assertion-claims}} is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".
 
 - assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient
-  gateway to the intended beneficiary, as JSON structure.
+  gateway to the intended beneficiary (see section {{<assertion-claims}}).
 
 Example:
 

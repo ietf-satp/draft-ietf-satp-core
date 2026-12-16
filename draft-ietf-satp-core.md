@@ -416,7 +416,8 @@ The key types defined in JSON Web Key (JWK) specification [RFC7517] SHOULD be us
 
 A gateway MUST implement ML-DSA-44 [RFC9964] for signatures.
 
-A Gateway MUST implement SHAKE256 [FIPS-202] with a 64 byte hexadecimal digest for all hashes in this specification.
+A Gateway MUST implement SHAKE256 [FIPS-202] with the full 64 bytes digest encoded as 128 hexadecimal characters for all hashes
+in this specification. Note that the digests are abbreviated in the examples in this specification.
 
 When a more secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.
 
@@ -984,7 +985,7 @@ The parameters of this message consist of the following:
 
 - timestamp REQUIRED: timestamp referring to when the Initialization Request Message was received.
 
-Here is an example of the message request body:
+Here is an example of the message request body (with the 128 character hash digest abbreviated):
 
 ~~~ json
 {
@@ -993,7 +994,7 @@ Here is an example of the message request body:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
+  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d42ad...",
   "timestamp": "2024-10-03T12:02+00Z"
 }
 ~~~
@@ -1043,7 +1044,7 @@ The parameters of this message consist of the following:
 - hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
   Transfer Proposal Receipt message. See section {{<satp-message-signatures}}.
 
-For example, the sender gateway sends the following request:
+For example, the sender gateway sends the following request  (with the 128 character hash digest abbreviated):
 
 ~~~ json
 {
@@ -1051,8 +1052,8 @@ For example, the sender gateway sends the following request:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
-  "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba67068799484f477cdf2f87e6541db66"
+  "hashTransferInitClaim": "154dfaf0406038641e7e59509febf41d9d...",
+  "hashPrevMessage": "0b0aecc2680e0d8a86bece6b54c454fba6..."
 }
 ~~~
 
@@ -1081,7 +1082,7 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section {{<satp-message-signatures}}.
 
-An example of a success response could be as follows:
+An example of a success response could be as follows  (with the 128 character hash digest abbreviated):
 
 ~~~ json
 {
@@ -1089,7 +1090,7 @@ An example of a success response could be as follows:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e5582d9417d336375c196db89"
+  "hashPrevMessage": "dd5a61a26fc8f5d72e5ca6052c2a1fca1613115e..."
 }
 ~~~
 
@@ -1154,7 +1155,7 @@ Example:
       "timestamp": "2026-11-22T23:59:59Z"
   },
   "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",
-  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe53643510ff158ff4a406678346"
+  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe54..."
 }
 ~~~
 
@@ -1190,7 +1191,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa94552cdea9578fe87419c2c5d0"
+  "hashPrevMessage": "16c983122d7506c78f906c15ca1dcc7142a0fa9455..."
 }
 ~~~
 
@@ -1247,7 +1248,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e744f774154eccbeee8908fbaa"
+  "hashPrevMessage": "399bdadc07fe0bd57c4dfdd6cc176ceeca50a5e7a3..."
 }
 ~~~
 
@@ -1288,7 +1289,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",
+  "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637...",
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
   "mintAssertionClaim": {
       "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
@@ -1341,7 +1342,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",
+  "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02...",
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
   "burnAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
@@ -1391,7 +1392,7 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
+  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
   "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
   "assignmentAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
@@ -1442,8 +1443,8 @@ Example:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd536d90bb47d97392f020e998",
-  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512fdb49e27f50d2ac0095928e1531b"
+  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
+  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e7085122367..."
 }
 ~~~
 

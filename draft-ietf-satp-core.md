@@ -73,7 +73,7 @@ author:
 informative:
 
   RFC8785: RFC8785
-  
+
   NIST:
     author:
     - ins: D. Yaga

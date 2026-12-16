@@ -71,6 +71,9 @@ author:
     email: mgf@acm.org
 
 informative:
+
+  RFC8785: RFC8785
+  
   NIST:
     author:
     - ins: D. Yaga
@@ -144,7 +147,6 @@ informative:
     target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
     title: Secure Asset Transfer (SAT) Interoperability Architecture
 
-    RFC8785: RFC8785
 
 
 normative:

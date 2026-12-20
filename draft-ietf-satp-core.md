@@ -241,8 +241,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
 "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL"
 in this document are to be interpreted as described in RFC 2119 {{REQ-LEVEL}}.
 
-In this document, these words will appear with that interpretation
-only when in ALL CAPS. Lower case uses of these words are not to be
+In this document, these words will appear with that interpretation when, and only when, they
+appear in all capitals, as shown here. Lower case uses of these words are not to be
 interpreted as carrying significance described in RFC 2119.
 
 # Terminology
@@ -370,7 +370,7 @@ SATP recognizes the following cryptographic keys which are intended for distinct
 
 - Gateway-owner identity public key pair: This is the key-pair that identifies the owner (e.g., legal entity) who is the legal owner of a gateway.
 
-When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK) format [RFC7517].
+When peer gateways deliver public keys, these are expressed in JSON Web Key (JWK) format [RFC7517].
 
 This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanism to obtain X.509 certificates is outside the scope of this specification.
 
@@ -771,7 +771,7 @@ The verifications include, but are not limited to, the following:
 
 
 - Originator and beneficiary identity verification:
-  This is the identity and public-key of the entity (originator)
+  This is the identity and public key of the entity (originator)
   in the origin network seeking to transfer the asset to
   another entity (beneficiary) in the destination network.
 

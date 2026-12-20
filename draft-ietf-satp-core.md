@@ -568,11 +568,12 @@ SATP gateways may be providing service to multiple types of asset networks, each
 
 The origin network and the destination network may in fact utilize distinct asset locking mechanisms, and the types of mechanisms to immobilize (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of the asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.
 
-Currently, the most common types of mechanisms (networkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.
+Currently, the most common types of mechanisms (networkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK. Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value MUST return error err_1.1.32 (see section {{<error-code-table}}).
 
 Some examples of the use of lock mechanisms are as follows: Bitcoin [BTC] utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum [ETH] uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple [XRP] use Hashed Time-lock in their contracts (HTLC).
 
-The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format.
+The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format. There is no negotiation of these parameters between the gateways.
+
 
 
 ### Assertion Claims and Formats

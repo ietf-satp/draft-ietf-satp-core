@@ -441,7 +441,7 @@ is included within the Transfer Initialization Claim body in the Transfer Propos
 
 This refers to SATP protocol Version, encoded as "major.minor" (separated by a period symbol).
 
-The current version is "1.0" defined in this specification. Implementations not understanding a future option value should raise an err_1.1.4 error (section {{<error-code-table}})  and cease the negotiation.
+The current version is "1.0" defined in this specification. Implementations not understanding a future protocol version should raise an err_1.1.4 error (section {{<error-code-table}})  and cease the negotiation.
 
 ### Message Type
 

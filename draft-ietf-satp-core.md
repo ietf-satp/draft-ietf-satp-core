@@ -1117,7 +1117,7 @@ network (e.g., to prevent double-spending).
 
 The format of the claim is dependent on the network or system
 of the sender gateway and is outside the scope of this specification.
-See section {{<assertion-claims}}. The recipient gateway MUST process the claim (payload) prior to the next step.
+See section {{<assertion-claims}}.
 
 The message MUST be signed by the sender gateway.
 

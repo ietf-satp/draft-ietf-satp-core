@@ -1660,77 +1660,98 @@ See section {{<satp-Stage0-section}}{: format="counter"} on the Identity and Ass
 In the following table, each entry consists of:
 
 - Code: The enumeration string (e.g., err_3.3.1)
-- Category: The protocol stage or message type (e.g., Commit Ready errors)
+- Category (subsections): The protocol stage or message type (e.g., Commit Ready errors)
 - Type: The error type (e.g., badly formed message)
 - Description: A brief description (e.g., mismatch transferContextId)
 - HTTP Status: The HTTP status code {{RFC9110}} associated with this error
 
-| Code         | Category                        | Type                  | Description                                  | HTTP Status |
-|--------------|----------------------------------|-----------------------|----------------------------------------------|-------------|
-| err_0.1.1 | General errors | badly formed message | invalid message type | 400 |
-| err_0.1.2 | General errors | authorization error | insufficient permissions | 403 |
-| err_0.1.3 | General errors | badly formed message | bad signature | 422 |
-| err_0.1.4 | General errors | badly formed message | mismatched channel binding | 422 |
-| err_0.1.5 | General errors | badly formed message | channel binding required | 403 |
-| err_1.1.1 | Transfer Proposal/Receipt errors | badly formed message | invalid transferContextId | 422 |
-| err_1.1.2 | Transfer Proposal/Receipt errors | badly formed message | invalid sessionId | 422 |
-| err_1.1.3 | Transfer Proposal/Receipt errors | badly formed message | incorrect transferInitClaimFormat | 422 |
-| err_1.1.4 | Transfer Proposal/Receipt errors | badly formed message | incompatible protocol version | 426 |
-| err_1.1.11 | Transfer Proposal/Receipt errors | badly formed claim | invalid digitalAssetId | 422 |
-| err_1.1.12 | Transfer Proposal/Receipt errors | badly formed claim | invalid assetProfileId | 422 |
-| err_1.1.13 | Transfer Proposal/Receipt errors | badly formed claim | invalid verifiedOriginatorEntityId | 422 |
-| err_1.1.14 | Transfer Proposal/Receipt errors | badly formed claim | invalid verifiedBeneficiaryEntityId | 422 |
-| err_1.1.15 | Transfer Proposal/Receipt errors | badly formed claim | invalid originatorPublicKey | 422 |
-| err_1.1.16 | Transfer Proposal/Receipt errors | badly formed claim | invalid beneficiaryPublicKey | 422 |
-| err_1.1.17 | Transfer Proposal/Receipt errors | badly formed claim | invalid senderGatewaySignaturePublicKey | 422 |
-| err_1.1.18 | Transfer Proposal/Receipt errors | badly formed claim | invalid recipientGatewaySignaturePublicKey | 422 |
-| err_1.1.19 | Transfer Proposal/Receipt errors | badly formed claim | invalid senderGatewayId | 422 |
-| err_1.1.20 | Transfer Proposal/Receipt errors | badly formed claim | invalid recipientGatewayId | 422 |
-| err_1.1.31 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayDefaultSignatureAlgorithm | 415 |
-| err_1.1.32 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockType | 415 |
-| err_1.1.33 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported networkLockExpirationTime | 415 |
-| err_1.1.34 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayLoggingProfile | 415 |
-| err_1.1.35 | Transfer Proposal/Receipt errors | badly formed parameter | unsupported gatewayAccessControlProfile | 415 |
-| err_1.2.1 | Transfer Proposal/Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.2.2 | Transfer Proposal/Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_1.2.3 | Transfer Proposal/Receipt errors | badly formed message | mismatch hashTransferInitClaim | 404 |
-| err_1.3.1 | Transfer Commence errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.3.2 | Transfer Commence errors | badly formed message | mismatch sessionId | 404 |
-| err_1.3.3 | Transfer Commence errors | badly formed message | mismatch hashTransferInitClaim | 404 |
-| err_1.3.4 | Transfer Commence errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_1.4.1 | ACK Commence errors | badly formed message | mismatch transferContextId | 404 |
-| err_1.4.2 | ACK Commence errors | badly formed message | mismatch sessionId | 404 |
-| err_1.4.3 | ACK Commence errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_2.2.1 | Lock Assertion errors | badly formed message | mismatch transferContextId | 404 |
-| err_2.2.2 | Lock Assertion errors | badly formed message | mismatch sessionId | 404 |
-| err_2.2.3 | Lock Assertion errors | badly formed message | unsupported lockAssertionClaimFormat | 415 |
-| err_2.2.4 | Lock Assertion errors | badly formed message | unsupported lockAssertionExpiration | 415 |
-| err_2.2.5 | Lock Assertion errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_2.2.7 | Lock Assertion errors | semantic error | asset not found | 404 |
-| err_2.2.8 | Lock Assertion errors | semantic error | asset already locked | 409 |
-| err_2.2.9 | Lock Assertion errors | semantic error | asset lock expired | 410 |
-| err_2.4.1 | Lock Assertion Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_2.4.2 | Lock Assertion Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_2.4.3 | Lock Assertion Receipt errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.1.1 | Commit Preparation errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.1.2 | Commit Preparation errors | badly formed message | mismatch sessionId | 404 |
-| err_3.1.3 | Commit Preparation errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.3.1 | Commit Ready errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.3.2 | Commit Ready errors | badly formed message | mismatch sessionId | 404 |
-| err_3.3.3 | Commit Ready errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.3.4 | Commit Ready errors | badly formed message | unsupported mintAssertionClaimFormat | 415 |
-| err_3.5.1 | Commit Final Assertion errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.5.2 | Commit Final Assertion errors | badly formed message | mismatch sessionId | 404 |
-| err_3.5.3 | Commit Final Assertion errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.5.4 | Commit Final Assertion errors | badly formed message | unsupported burnAssertionClaimFormat | 415 |
-| err_3.7.1 | Commit Final Ack Receipt errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.7.2 | Commit Final Ack Receipt errors | badly formed message | mismatch sessionId | 404 |
-| err_3.7.3 | Commit Final Ack Receipt errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.7.4 | Commit Final Ack Receipt errors | badly formed message | unsupported assignmentAssertionClaimFormat | 415 |
-| err_3.9.1 | Transfer Complete errors | badly formed message | mismatch transferContextId | 404 |
-| err_3.9.2 | Transfer Complete errors | badly formed message | mismatch sessionId | 404 |
-| err_3.9.3 | Transfer Complete errors | badly formed message | mismatch hashPrevMessage | 404 |
-| err_3.9.4 | Transfer Complete errors | badly formed message | mismatch hashTransferCommence | 404 |
+| Code       | Type               | Description               | HTTP Status  |
+|------------|--------------------|---------------------------|--------|
+| Category: |                     | General |
+| err_0.1.1 | badly formed message | invalid message type | 400 |
+| err_0.1.2 | authorization error | insufficient permissions | 403 |
+| err_0.1.3 | badly formed message | bad signature | 422 |
+| err_0.1.4 | badly formed message | mismatched channel binding | 422 |
+| err_0.1.5 | badly formed message | channel binding required | 403 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Transfer Proposal/Receipt  |
+| err_1.1.1 | badly formed message | invalid transferContextId | 422 |
+| err_1.1.2 | badly formed message | invalid sessionId | 422 |
+| err_1.1.3 | badly formed message | incorrect transferInitClaimFormat | 422 |
+| err_1.1.4 | badly formed message | incompatible protocol version | 426 |
+| err_1.1.11 | badly formed claim | invalid digitalAssetId | 422 |
+| err_1.1.12 | badly formed claim | invalid assetProfileId | 422 |
+| err_1.1.13 | badly formed claim | invalid verifiedOriginatorEntityId | 422 |
+| err_1.1.14 | badly formed claim | invalid verifiedBeneficiaryEntityId | 422 |
+| err_1.1.15 | badly formed claim | invalid originatorPublicKey | 422 |
+| err_1.1.16 | badly formed claim | invalid beneficiaryPublicKey | 422 |
+| err_1.1.17 | badly formed claim | invalid senderGatewaySignaturePublicKey | 422 |
+| err_1.1.18 | badly formed claim | invalid recipientGatewaySignaturePublicKey | 422 |
+| err_1.1.19 | badly formed claim | invalid senderGatewayId | 422 |
+| err_1.1.20 | badly formed claim | invalid recipientGatewayId | 422 |
+| err_1.1.31 | badly formed parameter | unsupported gatewayDefaultSignatureAlgorithm | 415 |
+| err_1.1.32 | badly formed parameter | unsupported networkLockType | 415 |
+| err_1.1.33 | badly formed parameter | unsupported networkLockExpirationTime | 415 |
+| err_1.1.34 | badly formed parameter | unsupported gatewayLoggingProfile | 415 |
+| err_1.1.35 | badly formed parameter | unsupported gatewayAccessControlProfile | 415 |
+| err_1.2.1 | badly formed message | mismatch transferContextId | 404 |
+| err_1.2.2 | badly formed message | mismatch sessionId | 404 |
+| err_1.2.3 | badly formed message | mismatch hashTransferInitClaim | 404 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Transfer Commence  |
+| err_1.3.1 | badly formed message | mismatch transferContextId | 404 |
+| err_1.3.2 | badly formed message | mismatch sessionId | 404 |
+| err_1.3.3 | badly formed message | mismatch hashTransferInitClaim | 404 |
+| err_1.3.4 | badly formed message | mismatch hashPrevMessage | 404 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | ACK Commence  |
+| err_1.4.1 | badly formed message | mismatch transferContextId | 404 |
+| err_1.4.2 | badly formed message | mismatch sessionId | 404 |
+| err_1.4.3 | badly formed message | mismatch hashPrevMessage | 404 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Lock Assertion  |
+| err_2.2.1 | badly formed message | mismatch transferContextId | 404 |
+| err_2.2.2 | badly formed message | mismatch sessionId | 404 |
+| err_2.2.3 | badly formed message | unsupported lockAssertionClaimFormat | 415 |
+| err_2.2.4 | badly formed message | unsupported lockAssertionExpiration | 415 |
+| err_2.2.5 | badly formed message | mismatch hashPrevMessage | 404 |
+| err_2.2.7 | semantic error | asset not found | 404 |
+| err_2.2.8 | semantic error | asset already locked | 409 |
+| err_2.2.9 | semantic error | asset lock expired | 410 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Lock Assertion Receipt |
+| err_2.4.1 | badly formed message | mismatch transferContextId | 404 |
+| err_2.4.2 | badly formed message | mismatch sessionId | 404 |
+| err_2.4.3 | badly formed message | mismatch hashPrevMessage | 404 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Commit Preparation |
+| err_3.1.1 | badly formed message | mismatch transferContextId | 404 |
+| err_3.1.2 | badly formed message | mismatch sessionId | 404 |
+| err_3.1.3 | badly formed message | mismatch hashPrevMessage | 404 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Commit Ready |
+| err_3.3.1 | badly formed message | mismatch transferContextId | 404 |
+| err_3.3.2 | badly formed message | mismatch sessionId | 404 |
+| err_3.3.3 | badly formed message | mismatch hashPrevMessage | 404 |
+| err_3.3.4 | badly formed message | unsupported mintAssertionClaimFormat | 415 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Commit Final Assertion |
+| err_3.5.1 | badly formed message | mismatch transferContextId | 404 |
+| err_3.5.2 | badly formed message | mismatch sessionId | 404 |
+| err_3.5.3 | badly formed message | mismatch hashPrevMessage | 404 |
+| err_3.5.4 | badly formed message | unsupported burnAssertionClaimFormat | 415 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Commit Final Ack Receipt |
+| err_3.7.1 | badly formed message | mismatch transferContextId | 404 |
+| err_3.7.2 | badly formed message | mismatch sessionId | 404 |
+| err_3.7.3 | badly formed message | mismatch hashPrevMessage | 404 |
+| err_3.7.4 | badly formed message | unsupported assignmentAssertionClaimFormat | 415 |
++------------|--------------------|---------------------------|--------+
+| Category: |                     | Transfer Complete |
+| err_3.9.1 |  badly formed message | mismatch transferContextId | 404 |
+| err_3.9.2 |  badly formed message | mismatch sessionId | 404 |
+| err_3.9.3 |  badly formed message | mismatch hashPrevMessage | 404 |
+| err_3.9.4 |  badly formed message | mismatch hashTransferCommence | 404 |
 
 ## Effectiveness of Session Aborts
 

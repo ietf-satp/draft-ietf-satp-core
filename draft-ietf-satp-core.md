@@ -396,6 +396,8 @@ All SATP messages exchanged between gateways MUST use the JSON format [RFC8259].
 
 All JSON structures MUST be in canonical form as described in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
 
+Note that JSON structures in the examples in this document may contain strings that are abbreviated, as indicated by `...`.
+
 ### Structures encoded as base64 strings
 
 {: #satp-base64-encoding}
@@ -840,23 +842,32 @@ The Transfer Initialization Claim consists of the following:
 Here is an example representation in JSON format (with the public keys in JWK being replaced with hexadecimal for brevity):
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
   "assetProfileId": "38561",
-  "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-  "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-  "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-  "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
+  "networkLockType": "HASH_TIME_LOCK",
+  "assetLockExpirationTime": 120,
+  "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+    O=Example, L=New York, C=US",
+  "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, \
+    L=San Francisco, C=US",
+  "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe1...",
+  "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8...",
+  "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d0460...",
+  "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a...",
   "senderGatewayId": "GW1",
   "recipientGatewayId": "GW2",
   "senderGatewayNetworkId": "1",
   "recipientGatewayNetworkId": "43114",
-  "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-  "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-  "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-  "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+  "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+  "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+  "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+    O=GatewayOps LTD, L=Austin, C=US",
+  "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+    OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, \
+    L=Austin, C=US"
 }
 ~~~
 
@@ -925,36 +936,44 @@ The parameters of this message consist of the following:
 Here is an example of the message request body (with the public keys in JWK being replaced with hexadecimal for brevity):
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-proposal-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "transferInitClaimFormat": "TRANSFER_INIT_CLAIM_FORMAT_1",
   "transferInitClaim": {
-      "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
-      "assetProfileId": "38561",
-      "networkLockType": "HASH_TIME_LOCK",
-      "assetLockExpirationTime": 120,
-      "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-      "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-      "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-      "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
-      "senderGatewayId": "GW1",
-      "recipientGatewayId": "GW2",
-      "senderGatewayNetworkId": "1",
-      "recipientGatewayNetworkId": "43114",
-      "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-      "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-      "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-      "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+    "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
+    "assetProfileId": "38561",
+    "networkLockType": "HASH_TIME_LOCK",
+    "assetLockExpirationTime": 120,
+    "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+      O=Example, L=New York, C=US",
+    "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, \
+      O=Case, L=San Francisco, C=US",
+    "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879ab...",
+    "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0c...",
+    "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d04...",
+    "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf9...",
+    "senderGatewayId": "GW1",
+    "recipientGatewayId": "GW2",
+    "senderGatewayNetworkId": "1",
+    "recipientGatewayNetworkId": "43114",
+    "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+    "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+    "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+      O=GatewayOps LTD, L=Austin, C=US",
+    "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+      OU=BridgeSolutions       Engineering, O=BridgeSolutions LTD, \
+      L=Austin, C=US"
   },
   "gatewayAndNetworkCapabilities": {
       "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
-      "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
+      "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44","Ed25519"],
       "networkLockType": "HASH_TIME_LOCK",
       "networkLockExpirationTime": 120
   }
@@ -988,12 +1007,15 @@ The parameters of this message consist of the following:
 
 - timestamp REQUIRED: timestamp referring to when the Initialization Request Message was received.
 
-Here is an example of the message request body (with the 128 character hash digest abbreviated):
+Here is an example of the message request body (with abbreviated key and digest strings):
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    proposal-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1047,11 +1069,14 @@ The parameters of this message consist of the following:
 - hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
   Transfer Proposal Receipt message. See section {{<satp-message-signatures}}.
 
-For example, the sender gateway sends the following request  (with the 128 character hash digest abbreviated):
+For example, the sender gateway sends the following request  (with abbreviated key and digest strings):
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1085,11 +1110,12 @@ The parameters of this message consist of the following:
 
 - hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section {{<satp-message-signatures}}.
 
-An example of a success response could be as follows  (with the 128 character hash digest abbreviated):
+An example of a success response could be as follows  (with abbreviated key and digest strings):
 
 ~~~ json
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    ack-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1142,6 +1168,8 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1150,9 +1178,10 @@ Example:
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
   "lockAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+        /d7506c78f906c",
       "assetNetworkIdentifier": 1234567,
-      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
       "lockStartTime": "2026-11-23T23:59:59Z",
       "lockDuration": 60,
       "timestamp": "2026-11-22T23:59:59Z"
@@ -1189,8 +1218,11 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    assertion-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1246,8 +1278,11 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-prepare-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1287,8 +1322,11 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-ready-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1296,9 +1334,10 @@ Example:
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
   "mintAssertionClaim": {
       "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
-      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+        /D4a2e9Eb",
       "assetNetworkIdentifier": 777888999,
-      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
       "mintTime": "2026-11-22T23:59:59Z",
       "timestamp": "2026-11-23T23:59:59Z"
   }
@@ -1340,8 +1379,11 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1349,9 +1391,10 @@ Example:
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
   "burnAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+        /d7506c78f906c",
       "assetNetworkIdentifier": 1234567,
-      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
       "burnTime": "2026-11-22T23:59:59Z",
       "timestamp": "2026-11-23T23:59:59Z"
   }
@@ -1390,19 +1433,24 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    ack-commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-  "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
+  "assignmentAssertionClaimFormat": \
+    "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
   "assignmentAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+        /D4a2e9Eb",
       "assetNetworkIdentifier": 777888999,
-      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
-      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
+      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b3...",
       "assignmentTime": "2026-11-20T23:59:59Z",
       "timestamp": "2026-11-22T23:59:59Z"
   }
@@ -1441,13 +1489,16 @@ The parameters of this message consist of the following:
 Example:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-transfer-complete-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e7085122367..."
+  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd5...",
+  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512..."
 }
 ~~~
 
@@ -1575,6 +1626,8 @@ This should assist in diagnosing problems when different versions of the standar
 Here is an example of the error message body:
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:error-msg",
   "type": "urn:ietf:params:satp:core:error:err_1.1.11",
@@ -1584,8 +1637,9 @@ Here is an example of the error message body:
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "instance": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
-  "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
+  "prevMsgType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-proposal-msg",
+  "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f36...",
   "timestamp": "2024-10-03T12:02+00Z"
 }
 ~~~

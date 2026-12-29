@@ -1109,6 +1109,7 @@ An example of a success response could be as follows  (with abbreviated key and 
 
 ~~~ json
 NOTE: '\' line wrapping per RFC 8792
+
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:\
     ack-commence-msg",

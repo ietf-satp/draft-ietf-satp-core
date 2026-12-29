@@ -156,7 +156,6 @@ normative:
   RFC7517: RFC7517
   RFC6749: RFC6749
   RFC7518: RFC7518
-  REQ-LEVEL: RFC2119
   RFC9846: RFC9846
   RFC4648: RFC4648
   DATETIME: RFC3339
@@ -237,13 +236,9 @@ An example of credentials includes X.509 certificates.
 
 {: #conventions}
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL"
-in this document are to be interpreted as described in RFC 2119 {{REQ-LEVEL}}.
+{::boilerplate bcp14+-tagged}
 
-In this document, these words will appear with that interpretation when, and only when, they
-appear in all capitals, as shown here. Lower case uses of these words are not to be
-interpreted as carrying significance described in RFC 2119.
+
 
 # Terminology
 
@@ -396,7 +391,7 @@ All SATP messages exchanged between gateways MUST use the JSON format [RFC8259].
 
 All JSON structures MUST be in canonical form as described in [RFC8785] before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.
 
-Note that JSON structures in the examples in this document may contain strings that are abbreviated, as indicated by `...`.
+Note that JSON structures in the examples in this document may contain strings that are abbreviated, as indicated by '...'.
 
 ### Structures encoded as base64 strings
 

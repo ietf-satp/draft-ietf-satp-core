@@ -1108,6 +1108,7 @@ The parameters of this message consist of the following:
 An example of a success response could be as follows  (with abbreviated key and digest strings):
 
 ~~~ json
+NOTE: '\' line wrapping per RFC 8792
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:\
     ack-commence-msg",

@@ -5,7 +5,7 @@
 Secure Asset Transfer Protocol                             M. Hargreaves
 Internet-Draft                                             Quant Network
 Intended status: Standards Track                             T. Hardjono
-Expires: 19 June 2027                                                MIT
+Expires: 4 July 2027                                                 MIT
                                                              R. Belchior
                                                                 INESC-ID
                                                           V. Ramakrishna
@@ -14,7 +14,7 @@ Expires: 19 June 2027                                                MIT
                                                            Quant Network
                                                               M. Gfeller
                                                                 Swisscom
-                                                        16 December 2026
+                                                        31 December 2026
 
 
                Secure Asset Transfer Protocol (SATP) Core
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 June 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -212,12 +212,11 @@ Table of Contents
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
-   "OPTIONAL" in this document are to be interpreted as described in RFC
-   2119 [REQ-LEVEL].
-
-   In this document, these words will appear with that interpretation
-   only when in ALL CAPS.  Lower case uses of these words are not to be
-   interpreted as carrying significance described in RFC 2119.
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.  These words may also appear in this
+   document in lower case as plain English words, absent their normative
+   meanings.
 
 3.  Terminology
 
@@ -368,7 +367,7 @@ Table of Contents
       identifies the owner (e.g., legal entity) who is the legal owner
       of a gateway.
 
-   When peer gateways deliver public-keys, these are expressed in JSON
+   When peer gateways deliver public keys, these are expressed in JSON
    Web Key (JWK) format [RFC7517].
 
    This document assumes that the relevant X.509 certificates are
@@ -397,6 +396,9 @@ Table of Contents
    All JSON structures MUST be in canonical form as described in
    [RFC8785] before transmitting, hashing, or signing.  This ensures
    that hashing and signing is reproducible.
+
+   Note that JSON structures in the examples in this document may
+   contain strings that are abbreviated, as indicated by '...'.
 
 5.2.1.  Structures encoded as base64 strings
 
@@ -444,8 +446,8 @@ Table of Contents
    (separated by a period symbol).
 
    The current version is "1.0" defined in this specification.
-   Implementations not understanding a future option value should raise
-   an err_1.1.4 error (section 12.4) and cease the negotiation.
+   Implementations not understanding a future protocol version should
+   raise an err_1.1.4 error (section 12.4) and cease the negotiation.
 
 5.4.2.  Message Type
 
@@ -654,7 +656,10 @@ Table of Contents
 
    Currently, the most common types of mechanisms (networkLockType) to
    temporarily lock an asset in a network are (i) TIME_LOCK, (ii)
-   HASH_LOCK, (iii) HASH_TIME_LOCK.
+   HASH_LOCK, (iii) HASH_TIME_LOCK.  Future updates to this
+   specification may define new values, and implementations not
+   supporting a value or not understanding a value MUST return error
+   err_1.1.32 (see section 12.4).
 
    Some examples of the use of lock mechanisms are as follows: Bitcoin
    [BTC] utilizes a time-lock for delays in some of its operations
@@ -666,7 +671,8 @@ Table of Contents
    dependent and are out of the scope of the current work.  The only
    information communicated between the gateways are the
    networkLockType, the assetLockExpirationTime, and the
-   lockAssertionClaim and its format.
+   lockAssertionClaim and its format.  There is no negotiation of these
+   parameters between the gateways.
 
 5.4.12.  Assertion Claims and Formats
 
@@ -849,51 +855,51 @@ Table of Contents
    model.
 
        App1  NW1          G1                     G2          NW2    App2
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 1        |            |     |
-        |     |            |                      |            |     |
-        |     |       (1.1)|--Transf. Proposal -->|            |     |
-        |     |            |                      |            |     |
-        |     |            |<--Proposal Receipt---|(1.2)       |     |
-        |     |            |                      |            |     |
-        |     |       (1.3)|---Transf. Commence-->|            |     |
-        |     |            |                      |            |     |
-        |     |            |<----ACK Commence-----|(1.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 2        |            |     |
-        |     |            |                      |            |     |
-        |     |<---Lock----|(2.1)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (2.2)|----Lock-Assertion--->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (2.3)|--Record--->|     |
-        |     |            |                      |            |     |
-        |     |            |<--Assertion Receipt--|(2.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 3        |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.1)|----Commit Prepare--->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.2)|----Mint--->|     |
-        |     |            |                      |            |     |
-        |     |            |<----Commit Ready-----|(3.3)       |     |
-        |     |            |                      |            |     |
-        |     |<---Burn----|(3.4)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.5)|-----Commit Final---->|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.6)|---Assign-->|     |
-        |     |            |                      |            |     |
-        |     |            |<-----ACK Final-------|(3.7)       |     |
-        |     |            |                      |            |     |
-        |     |            |                      |            |     |
-        |     |<--Record---|(3.8)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.9)|--Transfer Complete-->|            |     |
-      ..|.....|............|......................|............|.....|..
-                                Figure 2
+     ..|.....|............|......................|............|.....|..
+       |     |            |       Stage 1        |            |     |
+       |     |            |                      |            |     |
+       |     |       (1.1)|--Transf. Proposal -->|            |     |
+       |     |            |                      |            |     |
+       |     |            |<--Proposal Receipt---|(1.2)       |     |
+       |     |            |                      |            |     |
+       |     |       (1.3)|---Transf. Commence-->|            |     |
+       |     |            |                      |            |     |
+       |     |            |<----ACK Commence-----|(1.4)       |     |
+       |     |            |                      |            |     |
+     ..|.....|............|......................|............|.....|..
+       |     |            |       Stage 2        |            |     |
+       |     |            |                      |            |     |
+       |     |<---Lock----|(2.1)                 |            |     |
+       |     |            |                      |            |     |
+       |     |       (2.2)|----Lock-Assertion--->|            |     |
+       |     |            |                      |            |     |
+       |     |            |                 (2.3)|--Record--->|     |
+       |     |            |                      |            |     |
+       |     |            |<--Assertion Receipt--|(2.4)       |     |
+       |     |            |                      |            |     |
+     ..|.....|............|......................|............|.....|..
+       |     |            |       Stage 3        |            |     |
+       |     |            |                      |            |     |
+       |     |       (3.1)|----Commit Prepare--->|            |     |
+       |     |            |                      |            |     |
+       |     |            |                 (3.2)|----Mint--->|     |
+       |     |            |                      |            |     |
+       |     |            |<----Commit Ready-----|(3.3)       |     |
+       |     |            |                      |            |     |
+       |     |<---Burn----|(3.4)                 |            |     |
+       |     |            |                      |            |     |
+       |     |       (3.5)|-----Commit Final---->|            |     |
+       |     |            |                      |            |     |
+       |     |            |                 (3.6)|---Assign-->|     |
+       |     |            |                      |            |     |
+       |     |            |<-----ACK Final-------|(3.7)       |     |
+       |     |            |                      |            |     |
+       |     |            |                      |            |     |
+       |     |<--Record---|(3.8)                 |            |     |
+       |     |            |                      |            |     |
+       |     |       (3.9)|--Transfer Complete-->|            |     |
+     ..|.....|............|......................|............|.....|..
+                               Figure 2
 
 8.  Identity and Asset Verification Stage (Stage 0)
 
@@ -914,7 +920,7 @@ Table of Contents
       identity (e.g., LEI) of the owners of the gateways.
 
    *  Originator and beneficiary identity verification: This is the
-      identity and public-key of the entity (originator) in the origin
+      identity and public key of the entity (originator) in the origin
       network seeking to transfer the asset to another entity
       (beneficiary) in the destination network.
 
@@ -1015,23 +1021,32 @@ Table of Contents
    Here is an example representation in JSON format (with the public
    keys in JWK being replaced with hexadecimal for brevity):
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
      "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
      "assetProfileId": "38561",
-     "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-     "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-     "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-     "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-     "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-     "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
+     "networkLockType": "HASH_TIME_LOCK",
+     "assetLockExpirationTime": 120,
+     "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+       O=Example, L=New York, C=US",
+     "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, \
+       L=San Francisco, C=US",
+     "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe1...",
+     "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8...",
+     "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d0460...",
+     "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a...",
      "senderGatewayId": "GW1",
      "recipientGatewayId": "GW2",
      "senderGatewayNetworkId": "1",
      "recipientGatewayNetworkId": "43114",
-     "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-     "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-     "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-     "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+     "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+     "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+     "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+       O=GatewayOps LTD, L=Austin, C=US",
+     "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+       OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, \
+       L=Austin, C=US"
    }
 
 9.2.  Conveyance of Gateway and Network Capabilities
@@ -1121,36 +1136,44 @@ Table of Contents
    Here is an example of the message request body (with the public keys
    in JWK being replaced with hexadecimal for brevity):
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
      "version": "1.0",
-     "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       transfer-proposal-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
      "transferInitClaimFormat": "TRANSFER_INIT_CLAIM_FORMAT_1",
      "transferInitClaim": {
-         "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
-         "assetProfileId": "38561",
-         "networkLockType": "HASH_TIME_LOCK",
-         "assetLockExpirationTime": 120,
-         "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-         "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-         "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-         "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-         "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-         "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
-         "senderGatewayId": "GW1",
-         "recipientGatewayId": "GW2",
-         "senderGatewayNetworkId": "1",
-         "recipientGatewayNetworkId": "43114",
-         "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-         "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-         "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-         "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+       "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
+       "assetProfileId": "38561",
+       "networkLockType": "HASH_TIME_LOCK",
+       "assetLockExpirationTime": 120,
+       "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+         O=Example, L=New York, C=US",
+       "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, \
+         O=Case, L=San Francisco, C=US",
+       "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879ab...",
+       "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0c...",
+       "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d04...",
+       "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf9...",
+       "senderGatewayId": "GW1",
+       "recipientGatewayId": "GW2",
+       "senderGatewayNetworkId": "1",
+       "recipientGatewayNetworkId": "43114",
+       "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+       "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+       "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+         O=GatewayOps LTD, L=Austin, C=US",
+       "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+         OU=BridgeSolutions       Engineering, O=BridgeSolutions LTD, \
+         L=Austin, C=US"
      },
      "gatewayAndNetworkCapabilities": {
          "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
-         "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
+         "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44","Ed25519"],
          "networkLockType": "HASH_TIME_LOCK",
          "networkLockExpirationTime": 120
      }
@@ -1190,12 +1213,15 @@ Table of Contents
    *  timestamp REQUIRED: timestamp referring to when the Initialization
       Request Message was received.
 
-   Here is an example of the message request body (with the 128
-   character hash digest abbreviated):
+   Here is an example of the message request body (with abbreviated key
+   and digest strings):
+
+   NOTE: '\' line wrapping per RFC 8792
 
    {
      "version": "1.0",
-     "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       proposal-receipt-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1252,11 +1278,14 @@ Table of Contents
       message, in this case the Transfer Proposal Receipt message.  See
       section 5.3.
 
-   For example, the sender gateway sends the following request (with the
-   128 character hash digest abbreviated):
+   For example, the sender gateway sends the following request (with
+   abbreviated key and digest strings):
+
+   NOTE: '\' line wrapping per RFC 8792
 
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       transfer-commence-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1293,11 +1322,14 @@ Table of Contents
       message, in this case the Transfer Commence Message.  See section
       5.3.
 
-   An example of a success response could be as follows (with the 128
-   character hash digest abbreviated):
+   An example of a success response could be as follows (with
+   abbreviated key and digest strings):
+
+   NOTE: '\' line wrapping per RFC 8792
 
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       ack-commence-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1321,8 +1353,7 @@ Table of Contents
 
    The format of the claim is dependent on the network or system of the
    sender gateway and is outside the scope of this specification.  See
-   section 5.4.12.  The recipient gateway MUST process the claim
-   (payload) prior to the next step.
+   section 5.4.12.
 
    The message MUST be signed by the sender gateway.
 
@@ -1355,6 +1386,8 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
      "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -1363,9 +1396,10 @@ Table of Contents
      "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
      "lockAssertionClaim": {
          "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-         "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+         "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+           /d7506c78f906c",
          "assetNetworkIdentifier": 1234567,
-         "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+         "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
          "lockStartTime": "2026-11-23T23:59:59Z",
          "lockDuration": 60,
          "timestamp": "2026-11-22T23:59:59Z"
@@ -1404,8 +1438,11 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       assertion-receipt-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1468,8 +1505,11 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       commit-prepare-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1515,8 +1555,11 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       commit-ready-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1524,9 +1567,10 @@ Table of Contents
      "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
      "mintAssertionClaim": {
          "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
-         "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+         "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+           /D4a2e9Eb",
          "assetNetworkIdentifier": 777888999,
-         "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+         "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
          "mintTime": "2026-11-22T23:59:59Z",
          "timestamp": "2026-11-23T23:59:59Z"
      }
@@ -1572,8 +1616,11 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       commit-final-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -1581,9 +1628,10 @@ Table of Contents
      "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
      "burnAssertionClaim": {
          "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-         "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+         "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+           /d7506c78f906c",
          "assetNetworkIdentifier": 1234567,
-         "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+         "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
          "burnTime": "2026-11-22T23:59:59Z",
          "timestamp": "2026-11-23T23:59:59Z"
      }
@@ -1628,19 +1676,24 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       ack-commit-final-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
      "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-     "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
+     "assignmentAssertionClaimFormat": \
+       "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
      "assignmentAssertionClaim": {
          "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-         "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+         "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+           /D4a2e9Eb",
          "assetNetworkIdentifier": 777888999,
-         "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
-         "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+         "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
+         "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b3...",
          "assignmentTime": "2026-11-20T23:59:59Z",
          "timestamp": "2026-11-22T23:59:59Z"
      }
@@ -1683,13 +1736,16 @@ Table of Contents
 
    Example:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
-     "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
+     "messageType": "urn:ietf:params:satp:core:msgtype:\
+       commit-transfer-complete-msg",
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-     "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-     "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e7085122367..."
+     "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd5...",
+     "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512..."
    }
 
 11.6.  Error Message
@@ -1864,6 +1920,8 @@ Table of Contents
 
    Here is an example of the error message body:
 
+   NOTE: '\' line wrapping per RFC 8792
+
    {
      "messageType": "urn:ietf:params:satp:core:msgtype:error-msg",
      "type": "urn:ietf:params:satp:core:error:err_1.1.11",
@@ -1873,8 +1931,9 @@ Table of Contents
      "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
      "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
      "instance": "89e04e71-bba2-4363-933c-262f42ec07a0",
-     "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
-     "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
+     "prevMsgType": "urn:ietf:params:satp:core:msgtype:\
+       transfer-proposal-msg",
+     "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f36...",
      "timestamp": "2024-10-03T12:02+00Z"
    }
 
@@ -1897,8 +1956,8 @@ Table of Contents
 
    *  Code: The enumeration string (e.g., err_3.3.1)
 
-   *  Category: The protocol stage or message type (e.g., Commit Ready
-      errors)
+   *  Category (subsections): The protocol stage or message type (e.g.,
+      Commit Ready errors)
 
    *  Type: The error type (e.g., badly formed message)
 
@@ -1908,296 +1967,226 @@ Table of Contents
    *  HTTP Status: The HTTP status code [RFC9110] associated with this
       error
 
-   +==========+===========+=============+==================================+======+
-   |Code      |Category   |Type         |Description                       |HTTP  |
-   |          |           |             |                                  |Status|
-   +==========+===========+=============+==================================+======+
-   |err_0.1.1 |General    |badly formed |invalid message type              |400   |
-   |          |errors     |message      |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_0.1.2 |General    |authorization|insufficient permissions          |403   |
-   |          |errors     |error        |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_0.1.3 |General    |badly formed |bad signature                     |422   |
-   |          |errors     |message      |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_0.1.4 |General    |badly formed |mismatched channel binding        |422   |
-   |          |errors     |message      |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_0.1.5 |General    |badly formed |channel binding required          |403   |
-   |          |errors     |message      |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.1 |Transfer   |badly formed |invalid transferContextId         |422   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.2 |Transfer   |badly formed |invalid sessionId                 |422   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.3 |Transfer   |badly formed |incorrect transferInitClaimFormat |422   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.4 |Transfer   |badly formed |incompatible protocol version     |426   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.11|Transfer   |badly formed |invalid digitalAssetId            |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.12|Transfer   |badly formed |invalid assetProfileId            |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.13|Transfer   |badly formed |invalid verifiedOriginatorEntityId|422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.14|Transfer   |badly formed |invalid                           |422   |
-   |          |Proposal/  |claim        |verifiedBeneficiaryEntityId       |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.15|Transfer   |badly formed |invalid originatorPublicKey       |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.16|Transfer   |badly formed |invalid beneficiaryPublicKey      |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.17|Transfer   |badly formed |invalid                           |422   |
-   |          |Proposal/  |claim        |senderGatewaySignaturePublicKey   |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.18|Transfer   |badly formed |invalid                           |422   |
-   |          |Proposal/  |claim        |recipientGatewaySignaturePublicKey|      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.19|Transfer   |badly formed |invalid senderGatewayId           |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.20|Transfer   |badly formed |invalid recipientGatewayId        |422   |
-   |          |Proposal/  |claim        |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.31|Transfer   |badly formed |unsupported                       |415   |
-   |          |Proposal/  |parameter    |gatewayDefaultSignatureAlgorithm  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.32|Transfer   |badly formed |unsupported networkLockType       |415   |
-   |          |Proposal/  |parameter    |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.33|Transfer   |badly formed |unsupported                       |415   |
-   |          |Proposal/  |parameter    |networkLockExpirationTime         |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.34|Transfer   |badly formed |unsupported gatewayLoggingProfile |415   |
-   |          |Proposal/  |parameter    |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.1.35|Transfer   |badly formed |unsupported                       |415   |
-   |          |Proposal/  |parameter    |gatewayAccessControlProfile       |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.2.1 |Transfer   |badly formed |mismatch transferContextId        |404   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.2.2 |Transfer   |badly formed |mismatch sessionId                |404   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.2.3 |Transfer   |badly formed |mismatch hashTransferInitClaim    |404   |
-   |          |Proposal/  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.3.1 |Transfer   |badly formed |mismatch transferContextId        |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.3.2 |Transfer   |badly formed |mismatch sessionId                |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.3.3 |Transfer   |badly formed |mismatch hashTransferInitClaim    |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.3.4 |Transfer   |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.4.1 |ACK        |badly formed |mismatch transferContextId        |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.4.2 |ACK        |badly formed |mismatch sessionId                |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_1.4.3 |ACK        |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Commence   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.1 |Lock       |badly formed |mismatch transferContextId        |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.2 |Lock       |badly formed |mismatch sessionId                |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.3 |Lock       |badly formed |unsupported                       |415   |
-   |          |Assertion  |message      |lockAssertionClaimFormat          |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.4 |Lock       |badly formed |unsupported                       |415   |
-   |          |Assertion  |message      |lockAssertionExpiration           |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.5 |Lock       |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.7 |Lock       |semantic     |asset not found                   |404   |
-   |          |Assertion  |error        |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.8 |Lock       |semantic     |asset already locked              |409   |
-   |          |Assertion  |error        |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.2.9 |Lock       |semantic     |asset lock expired                |410   |
-   |          |Assertion  |error        |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.4.1 |Lock       |badly formed |mismatch transferContextId        |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.4.2 |Lock       |badly formed |mismatch sessionId                |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_2.4.3 |Lock       |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Assertion  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.1.1 |Commit     |badly formed |mismatch transferContextId        |404   |
-   |          |Preparation|message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.1.2 |Commit     |badly formed |mismatch sessionId                |404   |
-   |          |Preparation|message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.1.3 |Commit     |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Preparation|message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.3.1 |Commit     |badly formed |mismatch transferContextId        |404   |
-   |          |Ready      |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.3.2 |Commit     |badly formed |mismatch sessionId                |404   |
-   |          |Ready      |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.3.3 |Commit     |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Ready      |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.3.4 |Commit     |badly formed |unsupported                       |415   |
-   |          |Ready      |message      |mintAssertionClaimFormat          |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.5.1 |Commit     |badly formed |mismatch transferContextId        |404   |
-   |          |Final      |message      |                                  |      |
-   |          |Assertion  |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.5.2 |Commit     |badly formed |mismatch sessionId                |404   |
-   |          |Final      |message      |                                  |      |
-   |          |Assertion  |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.5.3 |Commit     |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Final      |message      |                                  |      |
-   |          |Assertion  |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.5.4 |Commit     |badly formed |unsupported                       |415   |
-   |          |Final      |message      |burnAssertionClaimFormat          |      |
-   |          |Assertion  |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.7.1 |Commit     |badly formed |mismatch transferContextId        |404   |
-   |          |Final Ack  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.7.2 |Commit     |badly formed |mismatch sessionId                |404   |
-   |          |Final Ack  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.7.3 |Commit     |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Final Ack  |message      |                                  |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.7.4 |Commit     |badly formed |unsupported                       |415   |
-   |          |Final Ack  |message      |assignmentAssertionClaimFormat    |      |
-   |          |Receipt    |             |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.9.1 |Transfer   |badly formed |mismatch transferContextId        |404   |
-   |          |Complete   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.9.2 |Transfer   |badly formed |mismatch sessionId                |404   |
-   |          |Complete   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.9.3 |Transfer   |badly formed |mismatch hashPrevMessage          |404   |
-   |          |Complete   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
-   |err_3.9.4 |Transfer   |badly formed |mismatch hashTransferCommence     |404   |
-   |          |Complete   |message      |                                  |      |
-   |          |errors     |             |                                  |      |
-   +----------+-----------+-------------+----------------------------------+------+
+   +==========+=============+==================================+======+
+   |Code      |Type         |Description                       |HTTP  |
+   |          |             |                                  |Status|
+   +==========+=============+==================================+======+
+   |Category: |             |General                           |      |
+   +----------+-------------+----------------------------------+------+
+   |err_0.1.1 |badly formed |invalid message type              |400   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_0.1.2 |authorization|insufficient permissions          |403   |
+   |          |error        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_0.1.3 |badly formed |bad signature                     |422   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_0.1.4 |badly formed |mismatched channel binding        |422   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_0.1.5 |badly formed |channel binding required          |403   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Transfer Proposal/Receipt         |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.1 |badly formed |invalid transferContextId         |422   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.2 |badly formed |invalid sessionId                 |422   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.3 |badly formed |incorrect transferInitClaimFormat |422   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.4 |badly formed |incompatible protocol version     |426   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.11|badly formed |invalid digitalAssetId            |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.12|badly formed |invalid assetProfileId            |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.13|badly formed |invalid verifiedOriginatorEntityId|422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.14|badly formed |invalid                           |422   |
+   |          |claim        |verifiedBeneficiaryEntityId       |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.15|badly formed |invalid originatorPublicKey       |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.16|badly formed |invalid beneficiaryPublicKey      |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.17|badly formed |invalid                           |422   |
+   |          |claim        |senderGatewaySignaturePublicKey   |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.18|badly formed |invalid                           |422   |
+   |          |claim        |recipientGatewaySignaturePublicKey|      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.19|badly formed |invalid senderGatewayId           |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.20|badly formed |invalid recipientGatewayId        |422   |
+   |          |claim        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.31|badly formed |unsupported                       |415   |
+   |          |parameter    |gatewayDefaultSignatureAlgorithm  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.32|badly formed |unsupported networkLockType       |415   |
+   |          |parameter    |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.33|badly formed |unsupported                       |415   |
+   |          |parameter    |networkLockExpirationTime         |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.34|badly formed |unsupported gatewayLoggingProfile |415   |
+   |          |parameter    |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.1.35|badly formed |unsupported                       |415   |
+   |          |parameter    |gatewayAccessControlProfile       |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.2.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.2.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.2.3 |badly formed |mismatch hashTransferInitClaim    |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Transfer Commence                 |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.3.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.3.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.3.3 |badly formed |mismatch hashTransferInitClaim    |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.3.4 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |ACK Commence                      |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.4.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.4.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_1.4.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Lock Assertion                    |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.3 |badly formed |unsupported                       |415   |
+   |          |message      |lockAssertionClaimFormat          |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.4 |badly formed |unsupported                       |415   |
+   |          |message      |lockAssertionExpiration           |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.5 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.7 |semantic     |asset not found                   |404   |
+   |          |error        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.8 |semantic     |asset already locked              |409   |
+   |          |error        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.2.9 |semantic     |asset lock expired                |410   |
+   |          |error        |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Lock Assertion Receipt            |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.4.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.4.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_2.4.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Commit Preparation                |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.1.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.1.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.1.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Commit Ready                      |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.3.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.3.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.3.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.3.4 |badly formed |unsupported                       |415   |
+   |          |message      |mintAssertionClaimFormat          |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Commit Final Assertion            |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.5.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.5.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.5.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.5.4 |badly formed |unsupported                       |415   |
+   |          |message      |burnAssertionClaimFormat          |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Commit Final Ack Receipt          |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.7.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.7.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.7.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.7.4 |badly formed |unsupported                       |415   |
+   |          |message      |assignmentAssertionClaimFormat    |      |
+   +----------+-------------+----------------------------------+------+
+   |Category: |             |Transfer Complete                 |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.9.1 |badly formed |mismatch transferContextId        |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.9.2 |badly formed |mismatch sessionId                |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.9.3 |badly formed |mismatch hashPrevMessage          |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
+   |err_3.9.4 |badly formed |mismatch hashTransferCommence     |404   |
+   |          |message      |                                  |      |
+   +----------+-------------+----------------------------------+------+
 
-                                  Table 1
+                                 Table 1
 
 12.5.  Effectiveness of Session Aborts
 
@@ -2367,8 +2356,7 @@ Table of Contents
               extendable-output functions", August 2015,
               <https://doi.org/10.6028/nist.fips.202>.
 
-   [REQ-LEVEL]
-              Bradner, S., "Key words for use in RFCs to Indicate
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
@@ -2407,6 +2395,10 @@ Table of Contents
    [RFC7519]  Jones, M., Bradley, J., and N. Sakimura, "JSON Web Token
               (JWT)", RFC 7519, DOI 10.17487/RFC7519, May 2015,
               <https://www.rfc-editor.org/rfc/rfc7519>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
    [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
               Interchange Format", STD 90, RFC 8259,

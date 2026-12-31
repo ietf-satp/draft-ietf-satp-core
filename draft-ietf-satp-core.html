@@ -1050,7 +1050,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Hargreaves, et al.</td>
-<td class="center">Expires 19 June 2027</td>
+<td class="center">Expires 4 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1063,12 +1063,12 @@ svg {
 <dd class="internet-draft">draft-ietf-satp-core-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-16" class="published">16 December 2026</time>
+<time datetime="2026-12-31" class="published">31 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-04">4 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1138,7 +1138,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 4 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1462,13 +1462,13 @@ An example of credentials includes X.509 certificates.<a href="#section-1-11" cl
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-used-in-this-do" class="section-name selfRef">Conventions used in this document</a>
       </h2>
 <div id="conventions">
-<p id="section-2-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL"
-in this document are to be interpreted as described in RFC 2119 <span>[<a href="#REQ-LEVEL" class="cite xref">REQ-LEVEL</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.
+These words may also appear in this document in
+lower case as plain English words, absent their normative meanings.<a href="#section-2-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-2-2">In this document, these words will appear with that interpretation
-only when in ALL CAPS. Lower case uses of these words are not to be
-interpreted as carrying significance described in RFC 2119.<a href="#section-2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="terminology">
@@ -1634,7 +1634,7 @@ These are described in section <a href="#satp-message-signatures" class="auto in
             <p id="section-4.5-2.3.1">Gateway-owner identity public key pair: This is the key-pair that identifies the owner (e.g., legal entity) who is the legal owner of a gateway.<a href="#section-4.5-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-4.5-3">When peer gateways deliver public-keys, these are expressed in JSON Web Key (JWK) format <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span>.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+<p id="section-4.5-3">When peer gateways deliver public keys, these are expressed in JSON Web Key (JWK) format <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span>.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
 <p id="section-4.5-4">This document assumes that the relevant X.509 certificates are associated with these keys. However, the mechanism to obtain X.509 certificates is outside the scope of this specification.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
 <p id="section-4.5-5">The gateway secure channel establishment also uses a public key-pair, but this is not at the SATP protocol level. See section <a href="#transport-secure-channel" class="auto internal xref">6.3</a>.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
 </section>
@@ -1663,9 +1663,10 @@ These are described in section <a href="#satp-message-signatures" class="auto in
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-message-structure-and-encod" class="section-name selfRef">Message structure and encoding</a>
         </h3>
 <div id="satp-message-encoding">
-<p id="section-5.2-1">All SATP messages exchanged between gateways MUST use the JSON format <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-1">All SATP messages exchanged between gateways <span class="bcp14">MUST</span> use the JSON format <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-5.2-2">All JSON structures MUST be in canonical form as described in <span>[<a href="#RFC8785" class="cite xref">RFC8785</a>]</span> before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">All JSON structures <span class="bcp14">MUST</span> be in canonical form as described in <span>[<a href="#RFC8785" class="cite xref">RFC8785</a>]</span> before transmitting, hashing, or signing. This ensures that hashing and signing is reproducible.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2-3">Note that JSON structures in the examples in this document may contain strings that are abbreviated, as indicated by '...'.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
 <div id="structures-encoded-as-base64-strings">
 <section id="section-5.2.1">
           <h4 id="name-structures-encoded-as-base6">
@@ -1685,16 +1686,16 @@ is converted to canonical form <span>[<a href="#RFC8785" class="cite xref">RFC87
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-satp-message-digital-hashes" class="section-name selfRef">SATP Message Digital Hashes, Signatures, and Key Types</a>
         </h3>
 <div id="satp-message-signatures">
-<p id="section-5.3-1">All SATP messages exchanged between gateways MUST be signed <span>[<a href="#ECDSA" class="cite xref">ECDSA</a>]</span>, using the JSON Web Signatures mechanism <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">All SATP messages exchanged between gateways <span class="bcp14">MUST</span> be signed <span>[<a href="#ECDSA" class="cite xref">ECDSA</a>]</span>, using the JSON Web Signatures mechanism <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-5.3-2">Signature algorithms used by gateways for SATP messages MUST be selected from the JSON Web Algorithms (JWA)
+<p id="section-5.3-2">Signature algorithms used by gateways for SATP messages <span class="bcp14">MUST</span> be selected from the JSON Web Algorithms (JWA)
 specification <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span> and <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">The key types defined in JSON Web Key (JWK) specification <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> SHOULD be used.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">A gateway MUST implement ML-DSA-44 <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span> for signatures.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
-<p id="section-5.3-5">A Gateway MUST implement SHAKE256 <span>[<a href="#FIPS-202" class="cite xref">FIPS-202</a>]</span> with the full 64 bytes digest encoded as 128 hexadecimal characters for all hashes
+<p id="section-5.3-3">The key types defined in JSON Web Key (JWK) specification <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> <span class="bcp14">SHOULD</span> be used.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.3-4">A gateway <span class="bcp14">MUST</span> implement ML-DSA-44 <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span> for signatures.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-5">A Gateway <span class="bcp14">MUST</span> implement SHAKE256 <span>[<a href="#FIPS-202" class="cite xref">FIPS-202</a>]</span> with the full 64 bytes digest encoded as 128 hexadecimal characters for all hashes
 in this specification. Note that the digests are abbreviated in the examples in this specification.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
-<p id="section-5.3-6">When a more secure algorithm is recommended by IETF or NIST, a gateway SHOULD plan to support it.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
-<p id="section-5.3-7">A gateway MAY support other algorithms. Algorithms SHOULD be restricted to "Fully-Specified Algorithms" as defined in <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>.
+<p id="section-5.3-6">When a more secure algorithm is recommended by IETF or NIST, a gateway <span class="bcp14">SHOULD</span> plan to support it.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.3-7">A gateway <span class="bcp14">MAY</span> support other algorithms. Algorithms <span class="bcp14">SHOULD</span> be restricted to "Fully-Specified Algorithms" as defined in <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>.
 If gateways support other algorithms, the choice and key-type must be agreed upon between the gateways prior to the commencement
 of the SATP protocol session. The algorithms name ('alg' entry in the IANA "JSON Web Signature and Encryption Algorithms" registry)
 is included within the Transfer Initialization Claim body in the Transfer Proposal Message.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
@@ -1713,7 +1714,7 @@ is included within the Transfer Initialization Claim body in the Transfer Propos
 <div id="satp-protocol-version">
 <p id="section-5.4.1-1">This refers to SATP protocol Version, encoded as "major.minor" (separated by a period symbol).<a href="#section-5.4.1-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-5.4.1-2">The current version is "1.0" defined in this specification. Implementations not understanding a future option value should raise an err_1.1.4 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>)  and cease the negotiation.<a href="#section-5.4.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.4.1-2">The current version is "1.0" defined in this specification. Implementations not understanding a future protocol version should raise an err_1.1.4 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>)  and cease the negotiation.<a href="#section-5.4.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="message-type">
@@ -1831,7 +1832,7 @@ This selection is confirmed by peer gateways in the Transfer Initialization Clai
 <a href="#section-5.4.8" class="section-number selfRef">5.4.8. </a><a href="#name-client-credential-types-sup" class="section-name selfRef">Client Credential Types Supported by Gateways</a>
           </h4>
 <div id="client-credentials">
-<p id="section-5.4.8-1">SATP Gateways MUST support JSON Web Tokens (JWT) <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> with OAUth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).<a href="#section-5.4.8-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.8-1">SATP Gateways <span class="bcp14">MUST</span> support JSON Web Tokens (JWT) <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> with OAUth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span> as the minimal credential type for authenticating incoming API calls from Client Applications (see Figure 1).<a href="#section-5.4.8-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-5.4.8-2">A gateway may support additional credential mechanisms, which may be advertised by the gateway through different mechanisms (e.g., a config file at a well-known endpoint). However, these mechanisms are out of scope for the current specification.<a href="#section-5.4.8-2" class="pilcrow">¶</a></p>
 </section>
@@ -1841,10 +1842,10 @@ This selection is confirmed by peer gateways in the Transfer Initialization Clai
           <h4 id="name-gateway-identifier">
 <a href="#section-5.4.9" class="section-number selfRef">5.4.9. </a><a href="#name-gateway-identifier" class="section-name selfRef">Gateway Identifier</a>
           </h4>
-<p id="section-5.4.9-1">This is the unique identifier of the gateway service.  The gateway identifier MUST be uniquely bound to its SATP endpoint (e.g., via X.509 certificates).<a href="#section-5.4.9-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.9-1">This is the unique identifier of the gateway service.  The gateway identifier <span class="bcp14">MUST</span> be uniquely bound to its SATP endpoint (e.g., via X.509 certificates).<a href="#section-5.4.9-1" class="pilcrow">¶</a></p>
 <p id="section-5.4.9-2">This gateway identifier is distinct from the gateway operator business identifier (e.g., legal entity identifier (LEI) number).
 A gateway operator may operate multiple gateways. Each of the gateways
-within an asset network MUST be identified by a unique gateway identifier.<a href="#section-5.4.9-2" class="pilcrow">¶</a></p>
+within an asset network <span class="bcp14">MUST</span> be identified by a unique gateway identifier.<a href="#section-5.4.9-2" class="pilcrow">¶</a></p>
 <p id="section-5.4.9-3">The mechanisms to establish the gateway identifier or the operator identifier are outside the scope of this specification.<a href="#section-5.4.9-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1857,7 +1858,7 @@ within an asset network MUST be identified by a unique gateway identifier.<a hre
 <p id="section-5.4.10-2">For example, the hash of the Transfer Proposal message from the sender gateway is included in the Transfer Commence message.
 Similarly, the hash of the lock-assertion message (from the gateway at the origin network) is included in the
 Lock Assertion Receipt Message (sent in response by the gateway at the destination network).<a href="#section-5.4.10-2" class="pilcrow">¶</a></p>
-<p id="section-5.4.10-3">See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a> for the hash algorithm that MUST be used.<a href="#section-5.4.10-3" class="pilcrow">¶</a></p>
+<p id="section-5.4.10-3">See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a> for the hash algorithm that <span class="bcp14">MUST</span> be used.<a href="#section-5.4.10-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="asset-lock-mechanism-within-a-network">
@@ -1869,9 +1870,9 @@ Lock Assertion Receipt Message (sent in response by the gateway at the destinati
 <p id="section-5.4.11-1">SATP gateways may be providing service to multiple types of asset networks, each of which may utilize different local mechanisms to immobilize (lock) a given asset as a way to provide exclusion in the case of multiple attempts to change the state of the asset.<a href="#section-5.4.11-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-5.4.11-2">The origin network and the destination network may in fact utilize distinct asset locking mechanisms, and the types of mechanisms to immobilize (lock) a given asset may have different convergence (finalization) speeds. Peer gateways must exchange information about the asset locking information in their respective network to enable both gateways to compute an approximate time of convergence (assetLockExpirationTime) and set timers for the transfer of the asset. A timer that expires too soon may result in the SATP protocol terminating too early before reaching the final commitment stage.<a href="#section-5.4.11-2" class="pilcrow">¶</a></p>
-<p id="section-5.4.11-3">Currently, the most common types of mechanisms (networkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.<a href="#section-5.4.11-3" class="pilcrow">¶</a></p>
+<p id="section-5.4.11-3">Currently, the most common types of mechanisms (networkLockType) to temporarily lock an asset in a network are (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK. Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value <span class="bcp14">MUST</span> return error err_1.1.32 (see section <a href="#error-code-table" class="auto internal xref">12.4</a>).<a href="#section-5.4.11-3" class="pilcrow">¶</a></p>
 <p id="section-5.4.11-4">Some examples of the use of lock mechanisms are as follows: Bitcoin <span>[<a href="#BTC" class="cite xref">BTC</a>]</span> utilizes a time-lock for delays in some of its operations (e.g., nLockTime). Ethereum <span>[<a href="#ETH" class="cite xref">ETH</a>]</span> uses a Hash-Lock mechanism for atomic swaps. Ethereum and Ripple <span>[<a href="#XRP" class="cite xref">XRP</a>]</span> use Hashed Time-lock in their contracts (HTLC).<a href="#section-5.4.11-4" class="pilcrow">¶</a></p>
-<p id="section-5.4.11-5">The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format.<a href="#section-5.4.11-5" class="pilcrow">¶</a></p>
+<p id="section-5.4.11-5">The exact definitions of these asset locking mechanisms are network-dependent and are out of the scope of the current work. The only information communicated between the gateways are the networkLockType, the assetLockExpirationTime, and the lockAssertionClaim and its format. There is no negotiation of these parameters between the gateways.<a href="#section-5.4.11-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="assertion-claims-and-formats">
@@ -1897,9 +1898,9 @@ Lock Assertion Receipt Message (sent in response by the gateway at the destinati
 </li>
           </ul>
 <p id="section-5.4.12-3">The format of the assertion claim is specific to the network and is outside the scope of this specification.
-Each gateway MUST provide a format that uses JSON <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>. This default format is denoted as '&lt;OP&gt;_ASSERTION_CLAIM_FORMAT_1',
+Each gateway <span class="bcp14">MUST</span> provide a format that uses JSON <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>. This default format is denoted as '&lt;OP&gt;_ASSERTION_CLAIM_FORMAT_1',
 where '&lt;OP&gt;' is specific to the operation.<a href="#section-5.4.12-3" class="pilcrow">¶</a></p>
-<p id="section-5.4.12-4">A gateway MUST parse an assertion claim it receives but is NOT REQUIRED to validate it or to process its contents.<a href="#section-5.4.12-4" class="pilcrow">¶</a></p>
+<p id="section-5.4.12-4">A gateway <span class="bcp14">MUST</span> parse an assertion claim it receives but is NOT <span class="bcp14">REQUIRED</span> to validate it or to process its contents.<a href="#section-5.4.12-4" class="pilcrow">¶</a></p>
 <p id="section-5.4.12-5">If the sender gateway offers other formats to the recipient gateway,
 the selection must occur prior to the establishment of the session.<a href="#section-5.4.12-5" class="pilcrow">¶</a></p>
 </section>
@@ -1940,8 +1941,8 @@ provides the transport. SATP messages are exchanged as HTTP requests between pee
         <h3 id="name-requests">
 <a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-requests" class="section-name selfRef">Requests</a>
         </h3>
-<p id="section-6.2-1">A gateway MUST use the POST method to send messages to another gateway.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
-<p id="section-6.2-2">Gateways MUST support the use of the POST method to receive messages. It is NOT RECOMMENDED to support the use
+<p id="section-6.2-1">A gateway <span class="bcp14">MUST</span> use the POST method to send messages to another gateway.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2-2">Gateways <span class="bcp14">MUST</span> support the use of the POST method to receive messages. It is <span class="bcp14">NOT RECOMMENDED</span> to support the use
 of the GET method, because the messages may change the state of the protocol and are not idempotent <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <p id="section-6.2-3">All successful POST requests return an empty response with HTTP status code 204. Note that the reply from the gateway
 receiving the request is always a separate request to the original sender gateway, rather than a response to the original
@@ -1953,7 +1954,7 @@ request. This prevents problems with timeouts on requests that take long to proc
 <a href="#section-6.2.1" class="section-number selfRef">6.2.1. </a><a href="#name-payload" class="section-name selfRef">Payload</a>
           </h4>
 <div id="satp-message-format">
-<p id="section-6.2.1-1">All SATP messages exchanged between gateways MUST use the JSON format <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>, and MUST use <code>application/satp+json</code> as the application media type
+<p id="section-6.2.1-1">All SATP messages exchanged between gateways <span class="bcp14">MUST</span> use the JSON format <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>, and <span class="bcp14">MUST</span> use <code>application/satp+json</code> as the application media type
 (<span>[<a href="#RFC6838" class="cite xref">RFC6838</a>]</span>; see section <a href="#satp-iana-consideration" class="auto internal xref">14</a>).<a href="#section-6.2.1-1" class="pilcrow">¶</a></p>
 </div>
 </section>
@@ -1976,10 +1977,10 @@ No additional headers are required by this specification.<a href="#section-6.2.2
         </h3>
 <div id="transport-secure-channel">
 <p id="section-6.3-1">The peer gateways in SATP must establish a TLS session between them prior to starting the transfer initiation stage (Stage-0).
-The TLS session continues until the transfer is completed at the end of the commitment establishment stage (Stage-3). The https URI scheme MUST be used.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+The TLS session continues until the transfer is completed at the end of the commitment establishment stage (Stage-3). The https URI scheme <span class="bcp14">MUST</span> be used.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-6.3-2">TLS 1.3 <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> or later MUST be used.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
-<p id="section-6.3-3">Mutual TLS (mTLS) MUST be used to establish a connection. This means the HTTP server MUST request a certificate from the HTTP client and validate it (<span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>, section 4.4.2]).<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">TLS 1.3 <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> or later <span class="bcp14">MUST</span> be used.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<p id="section-6.3-3">Mutual TLS (mTLS) <span class="bcp14">MUST</span> be used to establish a connection. This means the HTTP server <span class="bcp14">MUST</span> request a certificate from the HTTP client and validate it (<span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>, section 4.4.2]).<a href="#section-6.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="channel-binding">
@@ -1994,7 +1995,7 @@ terminating the lower-layer secure channel.
 It stops attackers from intercepting a lower-layer tunnel (Man-in-the-Middle) and relaying or tunneling authentication
 credentials to a different session.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-6.4-2">Gateways SHOULD implement TLS Channel Binding.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
+<p id="section-6.4-2">Gateways <span class="bcp14">SHOULD</span> implement TLS Channel Binding.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
 <p id="section-6.4-3">If a gateway implements TLS Channel Binding:<a href="#section-6.4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.4-4.1">
@@ -2008,13 +2009,13 @@ The 32-byte result must be base64 encoded <span>[<a href="#RFC4648" class="cite 
             <p id="section-6.4-4.3.1">for each received request, it must obtain the EKM itself as described above and compare the value to the field received in the request.<a href="#section-6.4-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.4">
-            <p id="section-6.4-4.4.1">if there is no match, the recipient gateway MUST raise an err_0.1.4 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>) and terminate the connection.<a href="#section-6.4-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-6.4-4.4.1">if there is no match, the recipient gateway <span class="bcp14">MUST</span> raise an err_0.1.4 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>) and terminate the connection.<a href="#section-6.4-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.4-4.5">
-            <p id="section-6.4-4.5.1">if the received request does not contain the field, the recipient gateway MAY raise an err_0.1.5 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>) and terminate the connection.<a href="#section-6.4-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-6.4-4.5.1">if the received request does not contain the field, the recipient gateway <span class="bcp14">MAY</span> raise an err_0.1.5 error (section <a href="#error-code-table" class="auto internal xref">12.4</a>) and terminate the connection.<a href="#section-6.4-4.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.4-5">If the recipient gateway implements TLS Channel Binding but the sending gateway does not, the recipient gateway MAY still choose to accept
+<p id="section-6.4-5">If the recipient gateway implements TLS Channel Binding but the sending gateway does not, the recipient gateway <span class="bcp14">MAY</span> still choose to accept
 the request, bypassing TLS Channel Binding.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2048,52 +2049,52 @@ Crash recovery is described in <span>[<a href="#BELC" class="cite xref">BELC</a>
 <p id="section-7-6">The reader is directed to <span>[<a href="#ARCH" class="cite xref">ARCH</a>]</span> for further discussion of this model.<a href="#section-7-6" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-7-7">
 <pre>
-       App1  NW1          G1                     G2          NW2    App2
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 1        |            |     |
-        |     |            |                      |            |     |
-        |     |       (1.1)|--Transf. Proposal --&gt;|            |     |
-        |     |            |                      |            |     |
-        |     |            |&lt;--Proposal Receipt---|(1.2)       |     |
-        |     |            |                      |            |     |
-        |     |       (1.3)|---Transf. Commence--&gt;|            |     |
-        |     |            |                      |            |     |
-        |     |            |&lt;----ACK Commence-----|(1.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 2        |            |     |
-        |     |            |                      |            |     |
-        |     |&lt;---Lock----|(2.1)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (2.2)|----Lock-Assertion---&gt;|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (2.3)|--Record---&gt;|     |
-        |     |            |                      |            |     |
-        |     |            |&lt;--Assertion Receipt--|(2.4)       |     |
-        |     |            |                      |            |     |
-      ..|.....|............|......................|............|.....|..
-        |     |            |       Stage 3        |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.1)|----Commit Prepare---&gt;|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.2)|----Mint---&gt;|     |
-        |     |            |                      |            |     |
-        |     |            |&lt;----Commit Ready-----|(3.3)       |     |
-        |     |            |                      |            |     |
-        |     |&lt;---Burn----|(3.4)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.5)|-----Commit Final----&gt;|            |     |
-        |     |            |                      |            |     |
-        |     |            |                 (3.6)|---Assign--&gt;|     |
-        |     |            |                      |            |     |
-        |     |            |&lt;-----ACK Final-------|(3.7)       |     |
-        |     |            |                      |            |     |
-        |     |            |                      |            |     |
-        |     |&lt;--Record---|(3.8)                 |            |     |
-        |     |            |                      |            |     |
-        |     |       (3.9)|--Transfer Complete--&gt;|            |     |
-      ..|.....|............|......................|............|.....|..
-                                Figure 2
+    App1  NW1          G1                     G2          NW2    App2
+  ..|.....|............|......................|............|.....|..
+    |     |            |       Stage 1        |            |     |
+    |     |            |                      |            |     |
+    |     |       (1.1)|--Transf. Proposal --&gt;|            |     |
+    |     |            |                      |            |     |
+    |     |            |&lt;--Proposal Receipt---|(1.2)       |     |
+    |     |            |                      |            |     |
+    |     |       (1.3)|---Transf. Commence--&gt;|            |     |
+    |     |            |                      |            |     |
+    |     |            |&lt;----ACK Commence-----|(1.4)       |     |
+    |     |            |                      |            |     |
+  ..|.....|............|......................|............|.....|..
+    |     |            |       Stage 2        |            |     |
+    |     |            |                      |            |     |
+    |     |&lt;---Lock----|(2.1)                 |            |     |
+    |     |            |                      |            |     |
+    |     |       (2.2)|----Lock-Assertion---&gt;|            |     |
+    |     |            |                      |            |     |
+    |     |            |                 (2.3)|--Record---&gt;|     |
+    |     |            |                      |            |     |
+    |     |            |&lt;--Assertion Receipt--|(2.4)       |     |
+    |     |            |                      |            |     |
+  ..|.....|............|......................|............|.....|..
+    |     |            |       Stage 3        |            |     |
+    |     |            |                      |            |     |
+    |     |       (3.1)|----Commit Prepare---&gt;|            |     |
+    |     |            |                      |            |     |
+    |     |            |                 (3.2)|----Mint---&gt;|     |
+    |     |            |                      |            |     |
+    |     |            |&lt;----Commit Ready-----|(3.3)       |     |
+    |     |            |                      |            |     |
+    |     |&lt;---Burn----|(3.4)                 |            |     |
+    |     |            |                      |            |     |
+    |     |       (3.5)|-----Commit Final----&gt;|            |     |
+    |     |            |                      |            |     |
+    |     |            |                 (3.6)|---Assign--&gt;|     |
+    |     |            |                      |            |     |
+    |     |            |&lt;-----ACK Final-------|(3.7)       |     |
+    |     |            |                      |            |     |
+    |     |            |                      |            |     |
+    |     |&lt;--Record---|(3.8)                 |            |     |
+    |     |            |                      |            |     |
+    |     |       (3.9)|--Transfer Complete--&gt;|            |     |
+  ..|.....|............|......................|............|.....|..
+                            Figure 2
 </pre><a href="#section-7-7" class="pilcrow">¶</a>
 </div>
 </section>
@@ -2111,7 +2112,7 @@ The types of information required by both the sender and recipient are use-case 
 <p id="section-8-2">The verifications include, but are not limited to, the following:<a href="#section-8-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-8-3.1">
-          <p id="section-8-3.1.1">Verification of the gateway signature public key: The sender gateway and recipient gateway MUST validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X.509 certificates of these keys.<a href="#section-8-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-8-3.1.1">Verification of the gateway signature public key: The sender gateway and recipient gateway <span class="bcp14">MUST</span> validate their respective signature public keys that will later be used to sign assertions and claims. This may include validating the X.509 certificates of these keys.<a href="#section-8-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-8-3.2">
           <p id="section-8-3.2.1">Gateway owner verification:
@@ -2119,7 +2120,7 @@ This is the verification of the identity (e.g., LEI) of the owners of the gatewa
 </li>
         <li class="normal" id="section-8-3.3">
           <p id="section-8-3.3.1">Originator and beneficiary identity verification:
-This is the identity and public-key of the entity (originator)
+This is the identity and public key of the entity (originator)
 in the origin network seeking to transfer the asset to
 another entity (beneficiary) in the destination network.<a href="#section-8-3.3.1" class="pilcrow">¶</a></p>
 </li>
@@ -2153,80 +2154,89 @@ must be agreed upon between the sender gateway and the recipient gateway.<a href
 <p id="section-9.1-3">The Transfer Initialization Claim consists of the following:<a href="#section-9.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.1-4.1">
-            <p id="section-9.1-4.1.1">digitalAssetId REQUIRED: This is the globally unique identifier for the digital asset located in the origin network.<a href="#section-9.1-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.1.1">digitalAssetId <span class="bcp14">REQUIRED</span>: This is the globally unique identifier for the digital asset located in the origin network.<a href="#section-9.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.2">
-            <p id="section-9.1-4.2.1">assetProfileId REQUIRED: This is the globally unique identifier for the asset-profile definition (document) on which the digital asset was issued.<a href="#section-9.1-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.2.1">assetProfileId <span class="bcp14">REQUIRED</span>: This is the globally unique identifier for the asset-profile definition (document) on which the digital asset was issued.<a href="#section-9.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.3">
-            <p id="section-9.1-4.3.1">networkLockType REQUIRED: The default locking mechanism used for an asset. These can be (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.<a href="#section-9.1-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.3.1">networkLockType <span class="bcp14">REQUIRED</span>: The default locking mechanism used for an asset. These can be (i) TIME_LOCK, (ii) HASH_LOCK, (iii) HASH_TIME_LOCK.<a href="#section-9.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.4">
-            <p id="section-9.1-4.4.1">assetLockExpirationTime OPTIONAL: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.<a href="#section-9.1-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.4.1">assetLockExpirationTime <span class="bcp14">OPTIONAL</span>: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.<a href="#section-9.1-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.5">
-            <p id="section-9.1-4.5.1">verifiedOriginatorEntityId REQUIRED: This is the identity data of the originator entity (person or organization) in the origin network. This information MUST be verified by the sender gateway.<a href="#section-9.1-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.5.1">verifiedOriginatorEntityId <span class="bcp14">REQUIRED</span>: This is the identity data of the originator entity (person or organization) in the origin network. This information <span class="bcp14">MUST</span> be verified by the sender gateway.<a href="#section-9.1-4.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.6">
-            <p id="section-9.1-4.6.1">verifiedBeneficiaryEntityId REQUIRED: This is the identity data of the beneficiary entity (person or organization) in the destination network. This information MUST be verified by the recipient gateway.<a href="#section-9.1-4.6.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.6.1">verifiedBeneficiaryEntityId <span class="bcp14">REQUIRED</span>: This is the identity data of the beneficiary entity (person or organization) in the destination network. This information <span class="bcp14">MUST</span> be verified by the recipient gateway.<a href="#section-9.1-4.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.7">
-            <p id="section-9.1-4.7.1">originatorPublicKey REQUIRED: This is the public key of the asset owner (originator) in the origin network or system.<a href="#section-9.1-4.7.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.7.1">originatorPublicKey <span class="bcp14">REQUIRED</span>: This is the public key of the asset owner (originator) in the origin network or system.<a href="#section-9.1-4.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.8">
-            <p id="section-9.1-4.8.1">beneficiaryPublicKey REQUIRED: This is the public key of the beneficiary in the destination network.<a href="#section-9.1-4.8.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.8.1">beneficiaryPublicKey <span class="bcp14">REQUIRED</span>: This is the public key of the beneficiary in the destination network.<a href="#section-9.1-4.8.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.9">
-            <p id="section-9.1-4.9.1">senderGatewaySignaturePublicKey REQUIRED: This is the public key of the key-pair used by the sender gateway to sign assertions and receipts.<a href="#section-9.1-4.9.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.9.1">senderGatewaySignaturePublicKey <span class="bcp14">REQUIRED</span>: This is the public key of the key-pair used by the sender gateway to sign assertions and receipts.<a href="#section-9.1-4.9.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.10">
-            <p id="section-9.1-4.10.1">recipientGatewaySignaturePublicKey REQUIRED: This is the public key of the key-pair used by the recipient gateway to sign assertions and receipts.<a href="#section-9.1-4.10.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.10.1">recipientGatewaySignaturePublicKey <span class="bcp14">REQUIRED</span>: This is the public key of the key-pair used by the recipient gateway to sign assertions and receipts.<a href="#section-9.1-4.10.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.11">
-            <p id="section-9.1-4.11.1">senderGatewayId REQUIRED: This is the identifier of the sender gateway.<a href="#section-9.1-4.11.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.11.1">senderGatewayId <span class="bcp14">REQUIRED</span>: This is the identifier of the sender gateway.<a href="#section-9.1-4.11.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.12">
-            <p id="section-9.1-4.12.1">recipientGatewayId REQUIRED: This is the identifier of the recipient gateway.<a href="#section-9.1-4.12.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.12.1">recipientGatewayId <span class="bcp14">REQUIRED</span>: This is the identifier of the recipient gateway.<a href="#section-9.1-4.12.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.13">
-            <p id="section-9.1-4.13.1">senderGatewayNetworkId REQUIRED: This is the identifier of the origin network or system behind the sender gateway.<a href="#section-9.1-4.13.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.13.1">senderGatewayNetworkId <span class="bcp14">REQUIRED</span>: This is the identifier of the origin network or system behind the sender gateway.<a href="#section-9.1-4.13.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.14">
-            <p id="section-9.1-4.14.1">recipientGatewayNetworkId REQUIRED: This is the identifier of the destination network or system behind the recipient gateway.<a href="#section-9.1-4.14.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.14.1">recipientGatewayNetworkId <span class="bcp14">REQUIRED</span>: This is the identifier of the destination network or system behind the recipient gateway.<a href="#section-9.1-4.14.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.15">
-            <p id="section-9.1-4.15.1">senderGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the sender gateway.<a href="#section-9.1-4.15.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.15.1">senderGatewayDeviceIdentityPublicKey <span class="bcp14">OPTIONAL</span>: The device public key of the sender gateway.<a href="#section-9.1-4.15.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.16">
-            <p id="section-9.1-4.16.1">recipientGatewayDeviceIdentityPublicKey OPTIONAL: The device public key of the recipient gateway.<a href="#section-9.1-4.16.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.16.1">recipientGatewayDeviceIdentityPublicKey <span class="bcp14">OPTIONAL</span>: The device public key of the recipient gateway.<a href="#section-9.1-4.16.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.17">
-            <p id="section-9.1-4.17.1">senderGatewayOwnerId OPTIONAL: This is the identity information of the owner or operator of the sender gateway.<a href="#section-9.1-4.17.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.17.1">senderGatewayOwnerId <span class="bcp14">OPTIONAL</span>: This is the identity information of the owner or operator of the sender gateway.<a href="#section-9.1-4.17.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.1-4.18">
-            <p id="section-9.1-4.18.1">recipientGatewayOwnerId OPTIONAL: This is the identity information of the owner or operator of the recipient gateway.<a href="#section-9.1-4.18.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.18.1">recipientGatewayOwnerId <span class="bcp14">OPTIONAL</span>: This is the identity information of the owner or operator of the recipient gateway.<a href="#section-9.1-4.18.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-9.1-5">Here is an example representation in JSON format (with the public keys in JWK being replaced with hexadecimal for brevity):<a href="#section-9.1-5" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9.1-6">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
   "assetProfileId": "38561",
-  "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-  "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-  "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-  "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-  "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
+  "networkLockType": "HASH_TIME_LOCK",
+  "assetLockExpirationTime": 120,
+  "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+    O=Example, L=New York, C=US",
+  "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, \
+    L=San Francisco, C=US",
+  "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe1...",
+  "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8...",
+  "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d0460...",
+  "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a...",
   "senderGatewayId": "GW1",
   "recipientGatewayId": "GW2",
   "senderGatewayNetworkId": "1",
   "recipientGatewayNetworkId": "43114",
-  "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-  "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-  "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-  "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+  "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+  "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+  "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+    O=GatewayOps LTD, L=Austin, C=US",
+  "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+    OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, \
+    L=Austin, C=US"
 }
 </pre><a href="#section-9.1-6" class="pilcrow">¶</a>
 </div>
@@ -2245,17 +2255,17 @@ For example, if the duration of the lock-time (networkLockExpirationTime) in the
 <p id="section-9.2-3">The gateway capabilities list is as follows:<a href="#section-9.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.2-4.1">
-            <p id="section-9.2-4.1.1">gatewayDefaultSignatureAlgorithm REQUIRED: The default digital signature algorithm (algorithm-id)  used by a gateway to sign claims. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.2-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.2-4.1.1">gatewayDefaultSignatureAlgorithm <span class="bcp14">REQUIRED</span>: The default digital signature algorithm (algorithm-id)  used by a gateway to sign claims. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.2-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.2-4.2">
-            <p id="section-9.2-4.2.1">gatewaySupportedSignatureAlgorithms OPTIONAL: The list of other digital signature algorithms (algorithm-id) supported by a gateway to sign claims, as a list of strings.
+            <p id="section-9.2-4.2.1">gatewaySupportedSignatureAlgorithms <span class="bcp14">OPTIONAL</span>: The list of other digital signature algorithms (algorithm-id) supported by a gateway to sign claims, as a list of strings.
 See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.2-4.3">
-            <p id="section-9.2-4.3.1">networkLockType REQUIRED: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field MUST return an appropriate error and cease the negotiation. Note that the networkLockType may be different between networks, as the locking mechanism is local to the network (see section <a href="#lock-mechanism" class="auto internal xref">5.4.11</a>).<a href="#section-9.2-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.2-4.3.1">networkLockType <span class="bcp14">REQUIRED</span>: The default locking mechanism used by a network. The values allowed are "TIME_LOCK", "HASH_LOCK", "HASH_TIME_LOCK". Future updates to this specification may define new values, and implementations not supporting a value or not understanding a value for this field <span class="bcp14">MUST</span> return an appropriate error and cease the negotiation. Note that the networkLockType may be different between networks, as the locking mechanism is local to the network (see section <a href="#lock-mechanism" class="auto internal xref">5.4.11</a>).<a href="#section-9.2-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.2-4.4">
-            <p id="section-9.2-4.4.1">networkLockExpirationTime OPTIONAL: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.<a href="#section-9.2-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.2-4.4.1">networkLockExpirationTime <span class="bcp14">OPTIONAL</span>: The duration of time (in seconds) for an asset lock to expire in the network, if it is a HASH_TIME_LOCK or a TIME_LOCK.<a href="#section-9.2-4.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-9.2-5">Here is an example representation in JSON format:<a href="#section-9.2-5" class="pilcrow">¶</a></p>
@@ -2279,69 +2289,77 @@ See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a
 <div id="satp-stage1-init-transfer-proposal">
 <p id="section-9.3-1">The purpose of this message is for the sender gateway to initiate an asset transfer session with the recipient gateway.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-9.3-2">The sender gateway transmits a proposal message that carries the claim related to the asset to be transferred. This message MUST be signed by the sender gateway.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
+<p id="section-9.3-2">The sender gateway transmits a proposal message that carries the claim related to the asset to be transferred. This message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
 <p id="section-9.3-3">This message is sent from the sender gateway to the Transfer Initialization endpoint at the recipient gateway.<a href="#section-9.3-3" class="pilcrow">¶</a></p>
 <p id="section-9.3-4">The parameters of this message consist of the following:<a href="#section-9.3-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.3-5.1">
-            <p id="section-9.3-5.1.1">version REQUIRED: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-9.3-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.1.1">version <span class="bcp14">REQUIRED</span>: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-9.3-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.2">
-            <p id="section-9.3-5.2.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:transfer-proposal-msg.<a href="#section-9.3-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.2.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:transfer-proposal-msg.<a href="#section-9.3-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.3">
-            <p id="section-9.3-5.3.1">sessionId REQUIRED: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-9.3-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.3.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-9.3-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.4">
-            <p id="section-9.3-5.4.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.3-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.4.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.3-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.5">
-            <p id="section-9.3-5.5.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.3-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.5.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.3-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.6">
-            <p id="section-9.3-5.6.1">transferInitClaimFormat REQUIRED: The default JSON format described in section <a href="#satp-stage1-init-claim" class="auto internal xref">9.1</a> is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".<a href="#section-9.3-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.6.1">transferInitClaimFormat <span class="bcp14">REQUIRED</span>: The default JSON format described in section <a href="#satp-stage1-init-claim" class="auto internal xref">9.1</a> is denoted as "TRANSFER_INIT_CLAIM_FORMAT_1".<a href="#section-9.3-5.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.7">
-            <p id="section-9.3-5.7.1">transferInitClaim REQUIRED: The set of artifacts and parameters as the basis for the current transfer. See <a href="#satp-stage1-init-claim" class="auto internal xref">9.1</a>.<a href="#section-9.3-5.7.1" class="pilcrow">¶</a></p>
+            <p id="section-9.3-5.7.1">transferInitClaim <span class="bcp14">REQUIRED</span>: The set of artifacts and parameters as the basis for the current transfer. See <a href="#satp-stage1-init-claim" class="auto internal xref">9.1</a>.<a href="#section-9.3-5.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.3-5.8">
-            <p id="section-9.3-5.8.1">gatewayAndNetworkCapabilities REQUIRED: The set of origin gateway and network parameters reported by the sender gateway to the recipient gateway.
+            <p id="section-9.3-5.8.1">gatewayAndNetworkCapabilities <span class="bcp14">REQUIRED</span>: The set of origin gateway and network parameters reported by the sender gateway to the recipient gateway.
 JSON structure; see <a href="#satp-stage1-conveyance" class="auto internal xref">9.2</a>.<a href="#section-9.3-5.8.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-9.3-6">Here is an example of the message request body (with the public keys in JWK being replaced with hexadecimal for brevity):<a href="#section-9.3-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9.3-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-proposal-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "transferInitClaimFormat": "TRANSFER_INIT_CLAIM_FORMAT_1",
   "transferInitClaim": {
-      "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
-      "assetProfileId": "38561",
-      "networkLockType": "HASH_TIME_LOCK",
-      "assetLockExpirationTime": 120,
-      "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, O=Example, L=New York, C=US",
-      "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, O=Case, L=San Francisco, C=US",
-      "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879abe14db5060dde466dd1e4a31ff75e44",
-      "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0cb8ea5afc99e6074a5997284756fc9ae",
-      "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf99a7da32e84f00383b5765fd7701528e660449ba5ef260",
-      "senderGatewayId": "GW1",
-      "recipientGatewayId": "GW2",
-      "senderGatewayNetworkId": "1",
-      "recipientGatewayNetworkId": "43114",
-      "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457dd4683a297ea3d78bab35f8b2583df55d9df8c69604d0e73",
-      "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154cff45ea533a9d8a94349d65a45573e4de6ad6495b6e834312b",
-      "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems, O=GatewayOps LTD, L=Austin, C=US",
-      "recipientGatewayOwnerId": "CN=BridgeSolutions, OU=BridgeSolutions Engineering, O=BridgeSolutions LTD, L=Austin, C=US"
+    "digitalAssetId": "2c949e3c-5edb-4a2c-9ef4-20de64b9960d",
+    "assetProfileId": "38561",
+    "networkLockType": "HASH_TIME_LOCK",
+    "assetLockExpirationTime": 120,
+    "verifiedOriginatorEntityId": "CN=Alice, OU=Example Org Unit, \
+      O=Example, L=New York, C=US",
+    "verifiedBeneficiaryEntityId": "CN=Bob, OU=Case Org Unit, \
+      O=Case, L=San Francisco, C=US",
+    "originatorPublicKey": "0304b9f34d3898b27f85b3d88fa069a879ab...",
+    "beneficiaryPublicKey": "02a7bc058e1c6f3a79601d046069c9b6d0c...",
+    "senderGatewaySignaturePublicKey": "02a7bc058e1c6f3a79601d04...",
+    "recipientGatewaySignaturePublicKey": "0243b12ada6515ada3bf9...",
+    "senderGatewayId": "GW1",
+    "recipientGatewayId": "GW2",
+    "senderGatewayNetworkId": "1",
+    "recipientGatewayNetworkId": "43114",
+    "senderGatewayDeviceIdentityPublicKey": "0245785e34b4a7b457d...",
+    "recipientGatewayDeviceIdentityPublicKey": "03763f0bc48ff154...",
+    "senderGatewayOwnerId": "CN=GatewayOps, OU=GatewayOps Systems,\
+      O=GatewayOps LTD, L=Austin, C=US",
+    "recipientGatewayOwnerId": "CN=BridgeSolutions, \
+      OU=BridgeSolutions       Engineering, O=BridgeSolutions LTD, \
+      L=Austin, C=US"
   },
   "gatewayAndNetworkCapabilities": {
       "gatewayDefaultSignatureAlgorithm": "ML-DSA-44",
-      "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44", "Ed25519"],
+      "gatewaySupportedSignatureAlgorithms": ["ML-DSA-44","Ed25519"],
       "networkLockType": "HASH_TIME_LOCK",
       "networkLockExpirationTime": 120
   }
@@ -2359,38 +2377,41 @@ JSON structure; see <a href="#satp-stage1-conveyance" class="auto internal xref"
 <p id="section-9.4-1">The purpose of this message is for the recipient gateway to indicate explicit
 acceptance of the parameters in the claim part of the transfer proposal message.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-9.4-2">The message MUST be signed by the recipient gateway.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
+<p id="section-9.4-2">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
 <p id="section-9.4-3">The message is sent from the recipient gateway to the Transfer Proposal endpoint at the sender gateway, as a separate http POST.<a href="#section-9.4-3" class="pilcrow">¶</a></p>
 <p id="section-9.4-4">The parameters of this message consist of the following:<a href="#section-9.4-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.4-5.1">
-            <p id="section-9.4-5.1.1">version REQUIRED: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-9.4-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.1.1">version <span class="bcp14">REQUIRED</span>: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-9.4-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.2">
-            <p id="section-9.4-5.2.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:proposal-receipt-msg.<a href="#section-9.4-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.2.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:proposal-receipt-msg.<a href="#section-9.4-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.3">
-            <p id="section-9.4-5.3.1">sessionId REQUIRED: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-9.4-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.3.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-9.4-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.4">
-            <p id="section-9.4-5.4.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.4-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.4.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.4-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.5">
-            <p id="section-9.4-5.5.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.4-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.5.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.4-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.6">
-            <p id="section-9.4-5.6.1">hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim received in the Transfer Proposal Message.<a href="#section-9.4-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.6.1">hashTransferInitClaim <span class="bcp14">REQUIRED</span>: Hash of the Transfer Initialization Claim received in the Transfer Proposal Message.<a href="#section-9.4-5.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-5.7">
-            <p id="section-9.4-5.7.1">timestamp REQUIRED: timestamp referring to when the Initialization Request Message was received.<a href="#section-9.4-5.7.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-5.7.1">timestamp <span class="bcp14">REQUIRED</span>: timestamp referring to when the Initialization Request Message was received.<a href="#section-9.4-5.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-9.4-6">Here is an example of the message request body (with the 128 character hash digest abbreviated):<a href="#section-9.4-6" class="pilcrow">¶</a></p>
+<p id="section-9.4-6">Here is an example of the message request body (with abbreviated key and digest strings):<a href="#section-9.4-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9.4-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "version": "1.0",
-  "messageType": "urn:ietf:params:satp:core:msgtype:proposal-receipt-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    proposal-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2412,9 +2433,9 @@ rejection of the previous message received from the sender gateway.<a href="#sec
 </div>
 <p id="section-9.5-2">This message can be sent as a separate http POST at any time in the session
 and is taken to mean an immediate termination of the session.<a href="#section-9.5-2" class="pilcrow">¶</a></p>
-<p id="section-9.5-3">The recipient gateway MUST include error details using the Problem Details format defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>
+<p id="section-9.5-3">The recipient gateway <span class="bcp14">MUST</span> include error details using the Problem Details format defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>
 (see section <a href="#satp-protocol-errors-section" class="auto internal xref">12.3</a>).<a href="#section-9.5-3" class="pilcrow">¶</a></p>
-<p id="section-9.5-4">The message MUST be signed by the recipient gateway.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
+<p id="section-9.5-4">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="transfer-commence-message">
@@ -2425,7 +2446,7 @@ and is taken to mean an immediate termination of the session.<a href="#section-9
 <div id="satp-transfer-commence-sec">
 <p id="section-9.6-1">The purpose of this message is for the sender gateway to signal to
 the recipient gateway that the sender gateway is ready to start the transfer of the
-digital asset. This message MUST be signed by the sender gateway.<a href="#section-9.6-1" class="pilcrow">¶</a></p>
+digital asset. This message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-9.6-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-9.6-2">The sender gateway sends this message as a response to the Transfer Proposal Receipt Message previously
 received from the recipient gateway.<a href="#section-9.6-2" class="pilcrow">¶</a></p>
@@ -2433,30 +2454,33 @@ received from the recipient gateway.<a href="#section-9.6-2" class="pilcrow">¶<
 <p id="section-9.6-4">The parameters of this message consist of the following:<a href="#section-9.6-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.6-5.1">
-            <p id="section-9.6-5.1.1">messageType REQUIRED: MUST be the value urn:ietf:params:satp:core:msgtype:transfer-commence-msg.<a href="#section-9.6-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.6-5.1.1">messageType <span class="bcp14">REQUIRED</span>: <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:transfer-commence-msg.<a href="#section-9.6-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.6-5.2">
-            <p id="section-9.6-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-9.6-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.6-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-9.6-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.6-5.3">
-            <p id="section-9.6-5.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.6-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.6-5.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.6-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.6-5.4">
-            <p id="section-9.6-5.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.6-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.6-5.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.6-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.6-5.5">
-            <p id="section-9.6-5.5.1">hashTransferInitClaim REQUIRED: Hash of the Transfer Initialization Claim in the Transfer Proposal message.<a href="#section-9.6-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-9.6-5.5.1">hashTransferInitClaim <span class="bcp14">REQUIRED</span>: Hash of the Transfer Initialization Claim in the Transfer Proposal message.<a href="#section-9.6-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.6-5.6">
-            <p id="section-9.6-5.6.1">hashPrevMessage REQUIRED.  The cryptographic hash of the last message, in this case the
+            <p id="section-9.6-5.6.1">hashPrevMessage <span class="bcp14">REQUIRED</span>.  The cryptographic hash of the last message, in this case the
 Transfer Proposal Receipt message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.6-5.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-9.6-6">For example, the sender gateway sends the following request  (with the 128 character hash digest abbreviated):<a href="#section-9.6-6" class="pilcrow">¶</a></p>
+<p id="section-9.6-6">For example, the sender gateway sends the following request  (with abbreviated key and digest strings):<a href="#section-9.6-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9.6-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:transfer-commence-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2478,30 +2502,33 @@ to proceed with the asset transfer, based on the artifacts
 found in the previous Transfer Proposal Message.<a href="#section-9.7-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-9.7-2">This message is sent by the recipient gateway to the Transfer Commence endpoint at the sender gateway, as a separate http POST.<a href="#section-9.7-2" class="pilcrow">¶</a></p>
-<p id="section-9.7-3">The message MUST be signed by the recipient gateway.<a href="#section-9.7-3" class="pilcrow">¶</a></p>
+<p id="section-9.7-3">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-9.7-3" class="pilcrow">¶</a></p>
 <p id="section-9.7-4">The parameters of this message consist of the following:<a href="#section-9.7-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-9.7-5.1">
-            <p id="section-9.7-5.1.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:ack-commence-msg<a href="#section-9.7-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-9.7-5.1.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:ack-commence-msg<a href="#section-9.7-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.7-5.2">
-            <p id="section-9.7-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-9.7-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.7-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-9.7-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.7-5.3">
-            <p id="section-9.7-5.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.7-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-9.7-5.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-9.7-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.7-5.4">
-            <p id="section-9.7-5.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.7-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.7-5.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-9.7-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.7-5.5">
-            <p id="section-9.7-5.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.7-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-9.7-5.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message, in this case the Transfer Commence Message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-9.7-5.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-9.7-6">An example of a success response could be as follows  (with the 128 character hash digest abbreviated):<a href="#section-9.7-6" class="pilcrow">¶</a></p>
+<p id="section-9.7-6">An example of a success response could be as follows  (with abbreviated key and digest strings):<a href="#section-9.7-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9.7-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commence-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    ack-commence-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2536,38 +2563,40 @@ network (e.g., to prevent double-spending).<a href="#section-10.1-1" class="pilc
 </div>
 <p id="section-10.1-2">The format of the claim is dependent on the network or system
 of the sender gateway and is outside the scope of this specification.
-See section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>. The recipient gateway MUST process the claim (payload) prior to the next step.<a href="#section-10.1-2" class="pilcrow">¶</a></p>
-<p id="section-10.1-3">The message MUST be signed by the sender gateway.<a href="#section-10.1-3" class="pilcrow">¶</a></p>
+See section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>.<a href="#section-10.1-2" class="pilcrow">¶</a></p>
+<p id="section-10.1-3">The message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-10.1-3" class="pilcrow">¶</a></p>
 <p id="section-10.1-4">The parameters of this message consist of the following:<a href="#section-10.1-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-10.1-5.1">
-            <p id="section-10.1-5.1.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:lock-assert-msg.<a href="#section-10.1-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.1.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:lock-assert-msg.<a href="#section-10.1-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.2">
-            <p id="section-10.1-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-10.1-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-10.1-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.3">
-            <p id="section-10.1-5.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-10.1-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-10.1-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.4">
-            <p id="section-10.1-5.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-10.1-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-10.1-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.5">
-            <p id="section-10.1-5.5.1">lockAssertionClaimFormat REQUIRED. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".<a href="#section-10.1-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.5.1">lockAssertionClaimFormat <span class="bcp14">REQUIRED</span>. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "LOCK_ASSERTION_CLAIM_FORMAT_1".<a href="#section-10.1-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.6">
-            <p id="section-10.1-5.6.1">lockAssertionClaim REQUIRED: The lock assertion claim or statement by the sender gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-10.1-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.6.1">lockAssertionClaim <span class="bcp14">REQUIRED</span>: The lock assertion claim or statement by the sender gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-10.1-5.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.7">
-            <p id="section-10.1-5.7.1">lockAssertionExpiration OPTIONAL. The expiration date and time <span>[<a href="#DATETIME" class="cite xref">DATETIME</a>]</span> of the lock or escrow upon the asset on the origin network.<a href="#section-10.1-5.7.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.7.1">lockAssertionExpiration <span class="bcp14">OPTIONAL</span>. The expiration date and time <span>[<a href="#DATETIME" class="cite xref">DATETIME</a>]</span> of the lock or escrow upon the asset on the origin network.<a href="#section-10.1-5.7.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.1-5.8">
-            <p id="section-10.1-5.8.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-10.1-5.8.1" class="pilcrow">¶</a></p>
+            <p id="section-10.1-5.8.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-10.1-5.8.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-10.1-6">Example:<a href="#section-10.1-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-10.1-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
@@ -2576,9 +2605,10 @@ See section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>. T
   "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
   "lockAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+        /d7506c78f906c",
       "assetNetworkIdentifier": 1234567,
-      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
       "lockStartTime": "2026-11-23T23:59:59Z",
       "lockDuration": 60,
       "timestamp": "2026-11-22T23:59:59Z"
@@ -2602,30 +2632,33 @@ delivered by the sender gateway in the previous message.<a href="#section-10.2-1
 </div>
 <p id="section-10.2-2">This message is sent from the recipient gateway to the Assertion Receipt endpoint
 at the sender gateway, as a separate http POST.<a href="#section-10.2-2" class="pilcrow">¶</a></p>
-<p id="section-10.2-3">The message MUST be signed by the recipient gateway.<a href="#section-10.2-3" class="pilcrow">¶</a></p>
+<p id="section-10.2-3">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-10.2-3" class="pilcrow">¶</a></p>
 <p id="section-10.2-4">The parameters of this message consist of the following:<a href="#section-10.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-10.2-5.1">
-            <p id="section-10.2-5.1.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:assertion-receipt-msg.<a href="#section-10.2-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-10.2-5.1.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:assertion-receipt-msg.<a href="#section-10.2-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.2-5.2">
-            <p id="section-10.2-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-10.2-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-10.2-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-10.2-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.2-5.3">
-            <p id="section-10.2-5.3.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-10.2-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-10.2-5.3.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-10.2-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.2-5.4">
-            <p id="section-10.2-5.4.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-10.2-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-10.2-5.4.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-10.2-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-10.2-5.5">
-            <p id="section-10.2-5.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-10.2-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-10.2-5.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-10.2-5.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-10.2-6">Example:<a href="#section-10.2-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-10.2-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:assertion-receipt-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    assertion-receipt-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2669,30 +2702,33 @@ This proof may be required for audit verifications post-event.<a href="#section-
 its readiness to begin the commitment of the transfer.<a href="#section-11.1-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-11.1-2">This message is sent from the sender gateway to the Commit Prepare endpoint at the recipient gateway.<a href="#section-11.1-2" class="pilcrow">¶</a></p>
-<p id="section-11.1-3">The message MUST be signed by the sender gateway.<a href="#section-11.1-3" class="pilcrow">¶</a></p>
+<p id="section-11.1-3">The message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-11.1-3" class="pilcrow">¶</a></p>
 <p id="section-11.1-4">The parameters of this message consist of the following:<a href="#section-11.1-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-11.1-5.1">
-            <p id="section-11.1-5.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-prepare-msg<a href="#section-11.1-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.1-5.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:commit-prepare-msg<a href="#section-11.1-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.1-5.2">
-            <p id="section-11.1-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.1-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.1-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.1-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.1-5.3">
-            <p id="section-11.1-5.3.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.1-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-11.1-5.3.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.1-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.1-5.4">
-            <p id="section-11.1-5.4.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.1-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-11.1-5.4.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.1-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.1-5.5">
-            <p id="section-11.1-5.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.1-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-11.1-5.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.1-5.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.1-6">Example:<a href="#section-11.1-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.1-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-prepare-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-prepare-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2715,36 +2751,39 @@ network;
 and (iii) that the recipient gateway is ready to proceed to the next step.<a href="#section-11.2-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-11.2-2">This message is sent from the recipient gateway to the Commit Ready endpoint at the sender gateway, as a separate http POST.<a href="#section-11.2-2" class="pilcrow">¶</a></p>
-<p id="section-11.2-3">The message MUST be signed by the recipient gateway.<a href="#section-11.2-3" class="pilcrow">¶</a></p>
+<p id="section-11.2-3">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-11.2-3" class="pilcrow">¶</a></p>
 <p id="section-11.2-4">The parameters of this message consist of the following:<a href="#section-11.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-11.2-5.1">
-            <p id="section-11.2-5.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-ready-msg.<a href="#section-11.2-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:commit-ready-msg.<a href="#section-11.2-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.2">
-            <p id="section-11.2-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by sender gateway in the Initialization Request Message.<a href="#section-11.2-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by sender gateway in the Initialization Request Message.<a href="#section-11.2-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.3">
-            <p id="section-11.2-5.3.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.2-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.3.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.2-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.4">
-            <p id="section-11.2-5.4.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.2-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.4.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.2-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.5">
-            <p id="section-11.2-5.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.2-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.2-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.6">
-            <p id="section-11.2-5.6.1">mintAssertionClaimFormat REQUIRED. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.2-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.6.1">mintAssertionClaimFormat <span class="bcp14">REQUIRED</span>. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "MINT_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.2-5.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.2-5.7">
-            <p id="section-11.2-5.7.1">mintAssertionClaim REQUIRED: The mint assertion claim or statement by the recipient gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-11.2-5.7.1" class="pilcrow">¶</a></p>
+            <p id="section-11.2-5.7.1">mintAssertionClaim <span class="bcp14">REQUIRED</span>: The mint assertion claim or statement by the recipient gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-11.2-5.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.2-6">Example:<a href="#section-11.2-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.2-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-ready-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-ready-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2752,9 +2791,10 @@ and (iii) that the recipient gateway is ready to proceed to the next step.<a hre
   "mintAssertionClaimFormat": "MINT_ASSERTION_CLAIM_FORMAT_1",
   "mintAssertionClaim": {
       "gatewayIdentifier": "34def123-cdg1-7863-d345-a45e873c14f3",
-      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+        /D4a2e9Eb",
       "assetNetworkIdentifier": 777888999,
-      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
       "mintTime": "2026-11-22T23:59:59Z",
       "timestamp": "2026-11-23T23:59:59Z"
   }
@@ -2773,40 +2813,43 @@ and (iii) that the recipient gateway is ready to proceed to the next step.<a hre
 that the sender gateway has completed the extinguishment (burn)
 of the asset in the origin network.<a href="#section-11.3-1" class="pilcrow">¶</a></p>
 </div>
-<p id="section-11.3-2">The message MUST contain a standalone claim related
+<p id="section-11.3-2">The message <span class="bcp14">MUST</span> contain a standalone claim related
 to the extinguishment of the asset by the sender gateway.
-The standalone claim MUST be signed by the sender gateway.<a href="#section-11.3-2" class="pilcrow">¶</a></p>
+The standalone claim <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-11.3-2" class="pilcrow">¶</a></p>
 <p id="section-11.3-3">This message is sent from the sender gateway to the Commit Final Assertion endpoint at the recipient gateway.<a href="#section-11.3-3" class="pilcrow">¶</a></p>
-<p id="section-11.3-4">The message MUST be signed by the sender gateway.<a href="#section-11.3-4" class="pilcrow">¶</a></p>
+<p id="section-11.3-4">The message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-11.3-4" class="pilcrow">¶</a></p>
 <p id="section-11.3-5">The parameters of this message consist of the following:<a href="#section-11.3-5" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-11.3-6.1">
-            <p id="section-11.3-6.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-final-msg.<a href="#section-11.3-6.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:commit-final-msg.<a href="#section-11.3-6.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.2">
-            <p id="section-11.3-6.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.3-6.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.3-6.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.3">
-            <p id="section-11.3-6.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.3-6.3.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.3-6.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.4">
-            <p id="section-11.3-6.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.3-6.4.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.3-6.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.5">
-            <p id="section-11.3-6.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.3-6.5.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.3-6.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.6">
-            <p id="section-11.3-6.6.1">burnAssertionClaimFormat REQUIRED. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.3-6.6.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.6.1">burnAssertionClaimFormat <span class="bcp14">REQUIRED</span>. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "BURN_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.3-6.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.3-6.7">
-            <p id="section-11.3-6.7.1">burnAssertionClaim REQUIRED: The burn assertion claim or statement by the sender gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-11.3-6.7.1" class="pilcrow">¶</a></p>
+            <p id="section-11.3-6.7.1">burnAssertionClaim <span class="bcp14">REQUIRED</span>: The burn assertion claim or statement by the sender gateway (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-11.3-6.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.3-7">Example:<a href="#section-11.3-7" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.3-8">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-final-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
@@ -2814,9 +2857,10 @@ The standalone claim MUST be signed by the sender gateway.<a href="#section-11.3
   "burnAssertionClaimFormat": "BURN_ASSERTION_CLAIM_FORMAT_1",
   "burnAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "gatewayStaticAddress": "https://satpgateways.xmploper.com\
+        /d7506c78f906c",
       "assetNetworkIdentifier": 1234567,
-      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3...",
       "burnTime": "2026-11-22T23:59:59Z",
       "timestamp": "2026-11-23T23:59:59Z"
   }
@@ -2836,48 +2880,53 @@ completed the assignment of the newly minted asset to
 the intended beneficiary at the destination network.<a href="#section-11.4-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-11.4-2">This message is sent from the recipient gateway to the Commit Final Receipt endpoint at the sender gateway, as a separate http POST.<a href="#section-11.4-2" class="pilcrow">¶</a></p>
-<p id="section-11.4-3">The message MUST be signed by the recipient gateway.<a href="#section-11.4-3" class="pilcrow">¶</a></p>
+<p id="section-11.4-3">The message <span class="bcp14">MUST</span> be signed by the recipient gateway.<a href="#section-11.4-3" class="pilcrow">¶</a></p>
 <p id="section-11.4-4">The parameters of this message consist of the following:<a href="#section-11.4-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-11.4-5.1">
-            <p id="section-11.4-5.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:ack-commit-final-msg.<a href="#section-11.4-5.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:ack-commit-final-msg.<a href="#section-11.4-5.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.2">
-            <p id="section-11.4-5.2.1">sessionId REQUIRED: A unique identifier chosen earlier by sender gateway in the Initialization Request Message.<a href="#section-11.4-5.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by sender gateway in the Initialization Request Message.<a href="#section-11.4-5.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.3">
-            <p id="section-11.4-5.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.4-5.3.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.4-5.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.4">
-            <p id="section-11.4-5.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.4-5.4.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.4-5.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.5">
-            <p id="section-11.4-5.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.4-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-11.4-5.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.6">
-            <p id="section-11.4-5.6.1">assignmentAssertionClaimFormat REQUIRED. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.4-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-11.4-5.6.1">assignmentAssertionClaimFormat <span class="bcp14">REQUIRED</span>. The default format described in section <a href="#assertion-claims" class="auto internal xref">5.4.12</a> is denoted as "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1".<a href="#section-11.4-5.6.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.4-5.7">
-            <p id="section-11.4-5.7.1">assignmentAssertionClaim REQUIRED: The claim or statement by the recipient gateway that the asset has been assigned by the recipient
+            <p id="section-11.4-5.7.1">assignmentAssertionClaim <span class="bcp14">REQUIRED</span>: The claim or statement by the recipient gateway that the asset has been assigned by the recipient
 gateway to the intended beneficiary (see section <a href="#assertion-claims" class="auto internal xref">5.4.12</a>).<a href="#section-11.4-5.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.4-6">Example:<a href="#section-11.4-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.4-7">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    ack-commit-final-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
   "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-  "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
+  "assignmentAssertionClaimFormat": \
+    "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
   "assignmentAssertionClaim": {
       "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
-      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "gatewayStaticAddress": "https://satpgateways.remoteoper.com\
+        /D4a2e9Eb",
       "assetNetworkIdentifier": 777888999,
-      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
-      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e...",
+      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b3...",
       "assignmentTime": "2026-11-20T23:59:59Z",
       "timestamp": "2026-11-22T23:59:59Z"
   }
@@ -2899,38 +2948,41 @@ expected from the sender gateway regarding this transfer instance.<a href="#sect
 </div>
 <p id="section-11.5-2">The message closes the first message of Stage 2 (Transfer Commence Message).<a href="#section-11.5-2" class="pilcrow">¶</a></p>
 <p id="section-11.5-3">This message is sent from the sender gateway to the Transfer Complete endpoint at the recipient gateway.<a href="#section-11.5-3" class="pilcrow">¶</a></p>
-<p id="section-11.5-4">The message MUST be signed by the sender gateway.<a href="#section-11.5-4" class="pilcrow">¶</a></p>
+<p id="section-11.5-4">The message <span class="bcp14">MUST</span> be signed by the sender gateway.<a href="#section-11.5-4" class="pilcrow">¶</a></p>
 <p id="section-11.5-5">The parameters of this message consist of the following:<a href="#section-11.5-5" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-11.5-6.1">
-            <p id="section-11.5-6.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg.<a href="#section-11.5-6.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg.<a href="#section-11.5-6.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.5-6.2">
-            <p id="section-11.5-6.2.1">sessionId REQUIRED: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.5-6.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.2.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen earlier by the sender gateway in the Initialization Request Message.<a href="#section-11.5-6.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.5-6.3">
-            <p id="section-11.5-6.3.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.5-6.3.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.3.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer.<a href="#section-11.5-6.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.5-6.4">
-            <p id="section-11.5-6.4.1">tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.5-6.4.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.4.1">tlsUniqueSession <span class="bcp14">OPTIONAL</span>: Channel binding unique session key material, base64 encoded. See section <a href="#tls-channel-binding" class="auto internal xref">6.4</a>.<a href="#section-11.5-6.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.5-6.5">
-            <p id="section-11.5-6.5.1">hashPrevMessage REQUIRED. The cryptographic hash of the last message.<a href="#section-11.5-6.5.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>. The cryptographic hash of the last message.<a href="#section-11.5-6.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.5-6.6">
-            <p id="section-11.5-6.6.1">hashTransferCommence REQUIRED: The hash of the Transfer Commence message at the start of Stage 2.<a href="#section-11.5-6.6.1" class="pilcrow">¶</a></p>
+            <p id="section-11.5-6.6.1">hashTransferCommence <span class="bcp14">REQUIRED</span>: The hash of the Transfer Commence message at the start of Stage 2.<a href="#section-11.5-6.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.5-7">Example:<a href="#section-11.5-7" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.5-8">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
-  "messageType": "urn:ietf:params:satp:core:msgtype:commit-transfer-complete-msg",
+  "messageType": "urn:ietf:params:satp:core:msgtype:\
+    commit-transfer-complete-msg",
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
-  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
-  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e7085122367..."
+  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd5...",
+  "hashTransferCommence": "4ba76c69265f4215b4e2d2f24fe56e708512..."
 }
 </pre><a href="#section-11.5-8" class="pilcrow">¶</a>
 </div>
@@ -2958,10 +3010,10 @@ expected from the sender gateway regarding this transfer instance.<a href="#sect
 </div>
 <ul class="normal">
 <li class="normal" id="section-11.7-2.1">
-            <p id="section-11.7-2.1.1">messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:session-abort-msg.<a href="#section-11.7-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-11.7-2.1.1">messageType <span class="bcp14">REQUIRED</span>: It <span class="bcp14">MUST</span> be the value urn:ietf:params:satp:core:msgtype:session-abort-msg.<a href="#section-11.7-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-11.7-2.2">
-            <p id="section-11.7-2.2.1">sessionId REQUIRED: This is the current session in which the abort occurs.<a href="#section-11.7-2.2.1" class="pilcrow">¶</a></p>
+            <p id="section-11.7-2.2.1">sessionId <span class="bcp14">REQUIRED</span>: This is the current session in which the abort occurs.<a href="#section-11.7-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-11.7-3">The effect of session aborts on the state of the asset is discussed below.<a href="#section-11.7-3" class="pilcrow">¶</a></p>
@@ -3003,7 +3055,7 @@ These may be addressed in a future version of SATP, or be defined in a separate 
 <p id="section-12.1-2">The message type used for application-initiated session termination: session-abort-msg.<a href="#section-12.1-2" class="pilcrow">¶</a></p>
 <p id="section-12.1-3">The message type used to indicate protocol errors: error-msg.<a href="#section-12.1-3" class="pilcrow">¶</a></p>
 <p id="section-12.1-4">A gateway can transmit the session abort message at any point in the SATP protocol flow. The gateway will send no further messages.<a href="#section-12.1-4" class="pilcrow">¶</a></p>
-<p id="section-12.1-5">Any data received after the session termination message MUST be ignored.<a href="#section-12.1-5" class="pilcrow">¶</a></p>
+<p id="section-12.1-5">Any data received after the session termination message <span class="bcp14">MUST</span> be ignored.<a href="#section-12.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="connection-errors">
@@ -3016,9 +3068,9 @@ These may be addressed in a future version of SATP, or be defined in a separate 
 </div>
 <p id="section-12.2-2">(a) connectionError: There is an error in the TLS session establishment<a href="#section-12.2-2" class="pilcrow">¶</a></p>
 <p id="section-12.2-3">(b) badCertificate: The gateway TLS certificate was corrupt, contained signatures that did not verify correctly, etc.  (Some common TLS level errors: unsupported_certificate, certificate_revoked, certificate_expired, certificate_unknown, unknown_ca).<a href="#section-12.2-3" class="pilcrow">¶</a></p>
-<p id="section-12.2-4">Connection errors resulting in the timeout of the session MUST result in the termination of the transfer session.<a href="#section-12.2-4" class="pilcrow">¶</a></p>
-<p id="section-12.2-5">The gateway experiencing the timeout SHOULD attempt to send a Session Abort Message (see section <a href="#satp-session-abort-msg-section" class="auto internal xref">11.7</a>.<a href="#section-12.2-5" class="pilcrow">¶</a></p>
-<p id="section-12.2-6">In the case of a transfer session termination, gateways SHOULD release their local computing resources and release asset-locks in their respective networks.<a href="#section-12.2-6" class="pilcrow">¶</a></p>
+<p id="section-12.2-4">Connection errors resulting in the timeout of the session <span class="bcp14">MUST</span> result in the termination of the transfer session.<a href="#section-12.2-4" class="pilcrow">¶</a></p>
+<p id="section-12.2-5">The gateway experiencing the timeout <span class="bcp14">SHOULD</span> attempt to send a Session Abort Message (see section <a href="#satp-session-abort-msg-section" class="auto internal xref">11.7</a>.<a href="#section-12.2-5" class="pilcrow">¶</a></p>
+<p id="section-12.2-6">In the case of a transfer session termination, gateways <span class="bcp14">SHOULD</span> release their local computing resources and release asset-locks in their respective networks.<a href="#section-12.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="satp-protocol-errors">
@@ -3031,57 +3083,59 @@ These may be addressed in a future version of SATP, or be defined in a separate 
 </div>
 <p id="section-12.3-2">Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
 the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
-The gateways MUST verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
+The gateways <span class="bcp14">MUST</span> verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section <a href="#satp-Stage0-section" class="auto internal xref">8</a> on the Identity and Asset Verification Stage.<a href="#section-12.3-2" class="pilcrow">¶</a></p>
-<p id="section-12.3-3">SATP error messages MUST be encoded as Problem Details objects as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>, with content type <code>application/problem+json</code>. The <code>type</code> field of the Problem Details object MUST be set to a URN of the form <code>urn:ietf:params:satp:core:error:&lt;code&gt;</code>, where <code>&lt;code&gt;</code> is the error code from the error code table in section <a href="#error-code-table" class="auto internal xref">12.4</a>. The <code>status</code> field MUST match the HTTP status of the response carrying the error and MUST be consistent with the HTTP Status column in the table below.<a href="#section-12.3-3" class="pilcrow">¶</a></p>
+<p id="section-12.3-3">SATP error messages <span class="bcp14">MUST</span> be encoded as Problem Details objects as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>, with content type <code>application/problem+json</code>. The <code>type</code> field of the Problem Details object <span class="bcp14">MUST</span> be set to a URN of the form <code>urn:ietf:params:satp:core:error:&lt;code&gt;</code>, where <code>&lt;code&gt;</code> is the error code from the error code table in section <a href="#error-code-table" class="auto internal xref">12.4</a>. The <code>status</code> field <span class="bcp14">MUST</span> match the HTTP status of the response carrying the error and <span class="bcp14">MUST</span> be consistent with the HTTP Status column in the table below.<a href="#section-12.3-3" class="pilcrow">¶</a></p>
 <p id="section-12.3-4">Error messages are not signed, and there is no channel binding, so signature and channel binding issues can always be reported.<a href="#section-12.3-4" class="pilcrow">¶</a></p>
 <p id="section-12.3-5">The parameters of error messages consist of the following:<a href="#section-12.3-5" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.3-6.1">
-            <p id="section-12.3-6.1.1">messageType REQUIRED: urn:ietf:params:satp:core:msgtype:error-msg<a href="#section-12.3-6.1.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-6.1.1">messageType <span class="bcp14">REQUIRED</span>: urn:ietf:params:satp:core:msgtype:error-msg<a href="#section-12.3-6.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-6.2">
-            <p id="section-12.3-6.2.1">type REQUIRED: A URI reference identifying the error type causing the rejection, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. MUST be a URN of the form
+            <p id="section-12.3-6.2.1">type <span class="bcp14">REQUIRED</span>: A URI reference identifying the error type causing the rejection, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. <span class="bcp14">MUST</span> be a URN of the form
 <code>urn:ietf:params:satp:core:error:&lt;code&gt;</code> where <code>&lt;code&gt;</code> is the error code from the SATP error code table (see section <a href="#error-code-table" class="auto internal xref">12.4</a>).<a href="#section-12.3-6.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-6.3">
-            <p id="section-12.3-6.3.1">status REQUIRED: The HTTP status code for this error as an integer, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. MUST match the HTTP response status and be consistent with the HTTP Status column of the protocol error codes (see section <a href="#error-code-table" class="auto internal xref">12.4</a>).<a href="#section-12.3-6.3.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-6.3.1">status <span class="bcp14">REQUIRED</span>: The HTTP status code for this error as an integer, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. <span class="bcp14">MUST</span> match the HTTP response status and be consistent with the HTTP Status column of the protocol error codes (see section <a href="#error-code-table" class="auto internal xref">12.4</a>).<a href="#section-12.3-6.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-6.4">
-            <p id="section-12.3-6.4.1">title REQUIRED: A short, human-readable summary of the error type, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. SHOULD correspond to the Description
+            <p id="section-12.3-6.4.1">title <span class="bcp14">REQUIRED</span>: A short, human-readable summary of the error type, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. <span class="bcp14">SHOULD</span> correspond to the Description
 column of the protocol error codes (see section <a href="#error-code-table" class="auto internal xref">12.4</a>).<a href="#section-12.3-6.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-6.5">
-            <p id="section-12.3-6.5.1">detail OPTIONAL: A human-readable explanation specific to this occurrence of the error, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>.<a href="#section-12.3-6.5.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-6.5.1">detail <span class="bcp14">OPTIONAL</span>: A human-readable explanation specific to this occurrence of the error, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>.<a href="#section-12.3-6.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-6.6">
-            <p id="section-12.3-6.6.1">version REQUIRED: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-12.3-6.6.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-6.6.1">version <span class="bcp14">REQUIRED</span>: SATP protocol Version, as a string "major.minor"; see section <a href="#satp-protocol-version" class="auto internal xref">5.4.1</a>.<a href="#section-12.3-6.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-12.3-7">This should assist in diagnosing problems when different versions of the standard are used.<a href="#section-12.3-7" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.3-8.1">
-            <p id="section-12.3-8.1.1">sessionId REQUIRED: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-12.3-8.1.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.1.1">sessionId <span class="bcp14">REQUIRED</span>: A unique identifier chosen by the sender gateway to identify the current session.<a href="#section-12.3-8.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-8.2">
-            <p id="section-12.3-8.2.1">transferContextId REQUIRED: A unique identifier used to identify the current transfer session at the application layer. Note that the transferContextId is always included, whereas the instance defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span> is optional, but if supplied, MUST also contain the transferContextId. The transferContextId is used in all messages, whereas instance is specific to error messages.<a href="#section-12.3-8.2.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.2.1">transferContextId <span class="bcp14">REQUIRED</span>: A unique identifier used to identify the current transfer session at the application layer. Note that the transferContextId is always included, whereas the instance defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span> is optional, but if supplied, <span class="bcp14">MUST</span> also contain the transferContextId. The transferContextId is used in all messages, whereas instance is specific to error messages.<a href="#section-12.3-8.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-8.3">
-            <p id="section-12.3-8.3.1">instance OPTIONAL: A URI reference identifying the specific occurrence of the error, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. If supplied, it MUST contain the transferContextId.<a href="#section-12.3-8.3.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.3.1">instance <span class="bcp14">OPTIONAL</span>: A URI reference identifying the specific occurrence of the error, as defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>. If supplied, it <span class="bcp14">MUST</span> contain the transferContextId.<a href="#section-12.3-8.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-8.4">
-            <p id="section-12.3-8.4.1">prevMsgType OPTIONAL: The message type of the previous SATP message that triggered the error. This is a SATP-specific extension field (see <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>).<a href="#section-12.3-8.4.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.4.1">prevMsgType <span class="bcp14">OPTIONAL</span>: The message type of the previous SATP message that triggered the error. This is a SATP-specific extension field (see <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>).<a href="#section-12.3-8.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-8.5">
-            <p id="section-12.3-8.5.1">hashPrevMessage REQUIRED: The cryptographic hash of the last message that caused the rejection to occur. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-12.3-8.5.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.5.1">hashPrevMessage <span class="bcp14">REQUIRED</span>: The cryptographic hash of the last message that caused the rejection to occur. See section <a href="#satp-message-signatures" class="auto internal xref">5.3</a>.<a href="#section-12.3-8.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.3-8.6">
-            <p id="section-12.3-8.6.1">timestamp REQUIRED: timestamp of this message.<a href="#section-12.3-8.6.1" class="pilcrow">¶</a></p>
+            <p id="section-12.3-8.6.1">timestamp <span class="bcp14">REQUIRED</span>: timestamp of this message.<a href="#section-12.3-8.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-12.3-9">Here is an example of the error message body:<a href="#section-12.3-9" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-12.3-10">
 <pre>
+NOTE: '\' line wrapping per RFC 8792
+
 {
   "messageType": "urn:ietf:params:satp:core:msgtype:error-msg",
   "type": "urn:ietf:params:satp:core:error:err_1.1.11",
@@ -3091,8 +3145,9 @@ column of the protocol error codes (see section <a href="#error-code-table" clas
   "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
   "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
   "instance": "89e04e71-bba2-4363-933c-262f42ec07a0",
-  "prevMsgType": "urn:ietf:params:satp:core:msgtype:transfer-proposal-msg",
-  "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f367db96198690151f4758ca6e",
+  "prevMsgType": "urn:ietf:params:satp:core:msgtype:\
+    transfer-proposal-msg",
+  "hashPrevMessage": "154dfaf0406038641e7e59509febf41d9d5d80f36...",
   "timestamp": "2024-10-03T12:02+00Z"
 }
 </pre><a href="#section-12.3-10" class="pilcrow">¶</a>
@@ -3110,7 +3165,7 @@ in this document.<a href="#section-12.4-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-12.4-2">Many of the errors due to invalid identifiers (e.g., invalid transferContextId, invalid digitalAssetId) may arise within
 the execution of the SATP protocol because these identifiers depart from those agreed upon in the Transfer Initialization Claim in the transfer proposal message.
-The gateways MUST verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
+The gateways <span class="bcp14">MUST</span> verify the validity of these identifiers during the set-up stage (Stage-0), which is beyond the scope of the current specification.
 See section <a href="#satp-Stage0-section" class="auto internal xref">8</a> on the Identity and Asset Verification Stage.<a href="#section-12.4-2" class="pilcrow">¶</a></p>
 <p id="section-12.4-3">In the following table, each entry consists of:<a href="#section-12.4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -3118,7 +3173,7 @@ See section <a href="#satp-Stage0-section" class="auto internal xref">8</a> on t
             <p id="section-12.4-4.1.1">Code: The enumeration string (e.g., err_3.3.1)<a href="#section-12.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.4-4.2">
-            <p id="section-12.4-4.2.1">Category: The protocol stage or message type (e.g., Commit Ready errors)<a href="#section-12.4-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-12.4-4.2.1">Category (subsections): The protocol stage or message type (e.g., Commit Ready errors)<a href="#section-12.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-12.4-4.3">
             <p id="section-12.4-4.3.1">Type: The error type (e.g., badly formed message)<a href="#section-12.4-4.3.1" class="pilcrow">¶</a></p>
@@ -3135,7 +3190,6 @@ See section <a href="#satp-Stage0-section" class="auto internal xref">8</a> on t
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">Code</th>
-              <th class="text-left" rowspan="1" colspan="1">Category</th>
               <th class="text-left" rowspan="1" colspan="1">Type</th>
               <th class="text-left" rowspan="1" colspan="1">Description</th>
               <th class="text-left" rowspan="1" colspan="1">HTTP Status</th>
@@ -3143,449 +3197,451 @@ See section <a href="#satp-Stage0-section" class="auto internal xref">8</a> on t
           </thead>
           <tbody>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">General</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_0.1.1</td>
-              <td class="text-left" rowspan="1" colspan="1">General errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">invalid message type</td>
               <td class="text-left" rowspan="1" colspan="1">400</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_0.1.2</td>
-              <td class="text-left" rowspan="1" colspan="1">General errors</td>
               <td class="text-left" rowspan="1" colspan="1">authorization error</td>
               <td class="text-left" rowspan="1" colspan="1">insufficient permissions</td>
               <td class="text-left" rowspan="1" colspan="1">403</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_0.1.3</td>
-              <td class="text-left" rowspan="1" colspan="1">General errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">bad signature</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_0.1.4</td>
-              <td class="text-left" rowspan="1" colspan="1">General errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatched channel binding</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_0.1.5</td>
-              <td class="text-left" rowspan="1" colspan="1">General errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">channel binding required</td>
               <td class="text-left" rowspan="1" colspan="1">403</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">invalid transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">invalid sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">incorrect transferInitClaimFormat</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">incompatible protocol version</td>
               <td class="text-left" rowspan="1" colspan="1">426</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.11</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid digitalAssetId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.12</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid assetProfileId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.13</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid verifiedOriginatorEntityId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.14</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid verifiedBeneficiaryEntityId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.15</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid originatorPublicKey</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.16</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid beneficiaryPublicKey</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.17</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid senderGatewaySignaturePublicKey</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.18</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid recipientGatewaySignaturePublicKey</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.19</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid senderGatewayId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.20</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed claim</td>
               <td class="text-left" rowspan="1" colspan="1">invalid recipientGatewayId</td>
               <td class="text-left" rowspan="1" colspan="1">422</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.31</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed parameter</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported gatewayDefaultSignatureAlgorithm</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.32</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed parameter</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported networkLockType</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.33</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed parameter</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported networkLockExpirationTime</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.34</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed parameter</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported gatewayLoggingProfile</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.1.35</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed parameter</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported gatewayAccessControlProfile</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.2.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.2.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.2.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Proposal/Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashTransferInitClaim</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Transfer Commence</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.3.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.3.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.3.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashTransferInitClaim</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.3.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">ACK Commence</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.4.1</td>
-              <td class="text-left" rowspan="1" colspan="1">ACK Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.4.2</td>
-              <td class="text-left" rowspan="1" colspan="1">ACK Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_1.4.3</td>
-              <td class="text-left" rowspan="1" colspan="1">ACK Commence errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Lock Assertion</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported lockAssertionClaimFormat</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported lockAssertionExpiration</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.5</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.7</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">semantic error</td>
               <td class="text-left" rowspan="1" colspan="1">asset not found</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.8</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">semantic error</td>
               <td class="text-left" rowspan="1" colspan="1">asset already locked</td>
               <td class="text-left" rowspan="1" colspan="1">409</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.2.9</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">semantic error</td>
               <td class="text-left" rowspan="1" colspan="1">asset lock expired</td>
               <td class="text-left" rowspan="1" colspan="1">410</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Lock Assertion Receipt</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.4.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.4.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_2.4.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Lock Assertion Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Commit Preparation</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.1.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Preparation errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.1.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Preparation errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.1.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Preparation errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Commit Ready</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.3.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Ready errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.3.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Ready errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.3.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Ready errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.3.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Ready errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported mintAssertionClaimFormat</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Commit Final Assertion</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.5.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.5.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.5.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.5.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Assertion errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported burnAssertionClaimFormat</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Commit Final Ack Receipt</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.7.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Ack Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.7.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Ack Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.7.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Ack Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.7.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Commit Final Ack Receipt errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">unsupported assignmentAssertionClaimFormat</td>
               <td class="text-left" rowspan="1" colspan="1">415</td>
             </tr>
             <tr>
+              <td class="text-left" rowspan="1" colspan="1">Category:</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+              <td class="text-left" rowspan="1" colspan="1">Transfer Complete</td>
+              <td class="text-left" rowspan="1" colspan="1"> </td>
+            </tr>
+            <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.9.1</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Complete errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch transferContextId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.9.2</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Complete errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch sessionId</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.9.3</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Complete errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashPrevMessage</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">err_3.9.4</td>
-              <td class="text-left" rowspan="1" colspan="1">Transfer Complete errors</td>
               <td class="text-left" rowspan="1" colspan="1">badly formed message</td>
               <td class="text-left" rowspan="1" colspan="1">mismatch hashTransferCommence</td>
               <td class="text-left" rowspan="1" colspan="1">404</td>
@@ -3634,7 +3690,7 @@ the asset in the origin network, and (ii) the ack-prepare-msg where the recipien
           <p id="section-13-2.3.1">Protection of gateway keys: It is crucial to protect the cryptographic keys utilized by gateways. This includes keys for secure session establishment and keys utilized for signing SATP messages. Loss of gateway keys may incur financial loss on the part of the gateway operator. Gateway implementations should consider using tamper-resistant hardware to store and manage the keys required for gateway operations.<a href="#section-13-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-13-2.4">
-          <p id="section-13-2.4.1">Gateway identification: Mechanisms MUST be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such as X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span> and Verifiable Credentials <span>[<a href="#W3CVC" class="cite xref">W3CVC</a>]</span> may be applied for gateway identification.<a href="#section-13-2.4.1" class="pilcrow">¶</a></p>
+          <p id="section-13-2.4.1">Gateway identification: Mechanisms <span class="bcp14">MUST</span> be utilized to provide unique identifiers to gateway implementations to ensure global uniqueness and reachability. Existing identification mechanisms such as X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span> and Verifiable Credentials <span>[<a href="#W3CVC" class="cite xref">W3CVC</a>]</span> may be applied for gateway identification.<a href="#section-13-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-13-2.5">
           <p id="section-13-2.5.1">Identification of networks: There needs to be a mechanism for gateways to declare or disclose the asset networks they currently serve. Combined with strong gateway identification, this allows remote gateways to quickly locate suitable gateways to peer with for the purposes of asset transfers.<a href="#section-13-2.5.1" class="pilcrow">¶</a></p>
@@ -3755,7 +3811,7 @@ Weijia Zhang.<a href="#section-15-2" class="pilcrow">¶</a></p>
         <dd>
 <span class="refTitle">"NIST - SHA-3 standard - permutation-based hash and extendable-output functions"</span>, <time datetime="2015-08" class="refDate">August 2015</time>, <span>&lt;<a href="https://doi.org/10.6028/nist.fips.202">https://doi.org/10.6028/nist.fips.202</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="REQ-LEVEL">[REQ-LEVEL]</dt>
+<dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
@@ -3790,6 +3846,10 @@ Weijia Zhang.<a href="#section-15-2" class="pilcrow">¶</a></p>
 <dt id="RFC7519">[RFC7519]</dt>
         <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Token (JWT)"</span>, <span class="seriesInfo">RFC 7519</span>, <span class="seriesInfo">DOI 10.17487/RFC7519</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7519">https://www.rfc-editor.org/rfc/rfc7519</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8259">[RFC8259]</dt>
         <dd>
